@@ -1,0 +1,180 @@
+[
+  {
+    "id": "6798e1767556015e5b28c22d",
+    "name": "REGOL 20W-50 Semi-Synthetic Motor Oil",
+    "type": "passenger",
+    "volume": "4L",
+    "description": "Semi-synthetic motor oil for gasoline and diesel engines. Ideal for older and high-mileage vehicles.",
+    "image": "https://res.cloudinary.com/dixshx2we/image/upload/v1738162819/b1j0jujnkj8dct27dqze.png",
+    "viscosity": "20W-50",
+    "additive": "German additives",
+    "standards": [
+      "API SN",
+      "ACEA A3/B4",
+      "API CF/SL",
+      "VW 501 01/505 00",
+      "MB 229.1"
+    ],
+    "features": [
+      "High viscosity",
+      "Thermal stability",
+      "Sludge protection",
+      "Gasoline & Diesel"
+    ]
+  },
+  {
+    "id": "6798e84e7556015e5b28c296",
+    "name": "REGOL 15W-40 Semi-Synthetic Motor Oil",
+    "type": "passenger",
+    "volume": "4L",
+    "description": "High-performance semi-synthetic oil for reliable engine protection.",
+    "image": "https://res.cloudinary.com/dixshx2we/image/upload/v1738174161/h87go3zts7o2mfbbos5t.png",
+    "viscosity": "15W-40",
+    "additive": "German additives",
+    "standards": ["ACEA A3/B4", "API CF/SL", "VW 501 01/505 00"],
+    "features": [
+      "Wear resistance",
+      "Thermal stability",
+      "Clean engine",
+      "Smooth cold start"
+    ]
+  },
+  {
+    "id": "6798ef737556015e5b28c307",
+    "name": "REGOL 10W-40 Semi-Synthetic Motor Oil",
+    "type": "passenger",
+    "volume": "4L",
+    "description": "Reliable semi-synthetic oil for daily driving and long engine life.",
+    "image": "https://res.cloudinary.com/dixshx2we/image/upload/v1738174133/acpyvbjo1m4a4o7yb2db.png",
+    "viscosity": "10W-40",
+    "additive": "German additives",
+    "standards": ["ACEA A3/B4", "API SL/CF", "VW 501 01/505 00"],
+    "features": [
+      "Deposit control",
+      "Thermal resistance",
+      "Smooth start",
+      "Low friction"
+    ]
+  },
+  {
+    "id": "6798f0787556015e5b28c32d",
+    "name": "REGOL 5W-40 Fully Synthetic Motor Oil",
+    "type": "passenger",
+    "volume": "4L",
+    "description": "Fully synthetic oil for modern high-performance engines.",
+    "image": "https://res.cloudinary.com/dixshx2we/image/upload/v1738174103/o8dzgs9yu38ugcyipcyu.png",
+    "viscosity": "5W-40",
+    "additive": "German additives",
+    "standards": ["API SP", "ILSAC GF-6A", "Dexos1 Gen 3"],
+    "features": [
+      "Fully synthetic",
+      "Fuel economy",
+      "Cold start",
+      "High temperature stability"
+    ]
+  },
+  {
+    "id": "6798f1397556015e5b28c348",
+    "name": "REGOL 5W-30 Fully Synthetic Motor Oil",
+    "type": "passenger",
+    "volume": "4L",
+    "description": "Fuel-saving fully synthetic oil for modern engines.",
+    "image": "https://res.cloudinary.com/dixshx2we/image/upload/v1738174064/udlhjyqmkfzb4wl62csl.png",
+    "viscosity": "5W-30",
+    "additive": "German additives",
+    "standards": ["API SP", "ILSAC GF-6A", "Dexos1 Gen 3"],
+    "features": ["Low fuel consumption", "Low emissions", "Engine cleanliness"]
+  },
+  {
+    "id": "6798f2497556015e5b28c352",
+    "name": "REGOL 0W-20 Fully Synthetic Motor Oil",
+    "type": "passenger",
+    "volume": "4L",
+    "description": "Ultra-low viscosity synthetic oil for maximum efficiency.",
+    "image": "https://res.cloudinary.com/dixshx2we/image/upload/v1738174149/kvdhlxjsafozeqhcr0hi.png",
+    "viscosity": "0W-20",
+    "additive": "German additives",
+    "standards": ["API SP", "ILSAC GF-6A", "Dexos1 Gen 3"],
+    "features": [
+      "Best fuel economy",
+      "Fast lubrication",
+      "Low temperature flow"
+    ]
+  },
+  {
+    "id": "67d3fefb7556015e5b28c4e3",
+    "name": "REGOL 10W-40 Diesel",
+    "type": "diesel",
+    "volume": "20L",
+    "description": "Semi-synthetic heavy-duty oil for commercial diesel engines.",
+    "image": "https://res.cloudinary.com/dixshx2we/image/upload/v1741944905/ryvkalhbfnoncrdam8ub.png",
+    "viscosity": "10W-40",
+    "additive": "German additives",
+    "standards": ["API CI-4", "ACEA E7"],
+    "features": ["Heavy duty", "High thermal stability", "Fuel efficiency"]
+  },
+  {
+    "id": "67d400bd7556015e5b28c4e8",
+    "name": "REGOL 15W-40 Diesel",
+    "type": "diesel",
+    "volume": "20L",
+    "description": "Mineral-based heavy-duty diesel engine oil.",
+    "image": "https://res.cloudinary.com/dixshx2we/image/upload/v1741946994/fuutntmqtz4mz5iamleu.png",
+    "viscosity": "15W-40",
+    "additive": "German additives",
+    "standards": ["API CI-4", "ACEA E7"],
+    "features": ["Long drain intervals", "Extreme condition resistance"]
+  },
+  {
+    "id": "67d404f87556015e5b28c4f2",
+    "name": "REGOL 20W-50 Diesel",
+    "type": "diesel",
+    "volume": "20L",
+    "description": "High-viscosity oil for extreme-load diesel engines.",
+    "image": "https://res.cloudinary.com/dixshx2we/image/upload/v1741948126/xom704gxmhkg7ppspz0u.png",
+    "viscosity": "20W-50",
+    "additive": "German additives",
+    "standards": ["API CI-4", "ACEA E7"],
+    "features": ["Extreme heat protection", "Wear resistance", "Sludge control"]
+  },
+  {
+    "id": "67d405ca7556015e5b28c4f6",
+    "name": "REGOL 25W-50 Diesel",
+    "type": "diesel",
+    "volume": "20L",
+    "description": "Very high-viscosity oil for extreme operating conditions.",
+    "image": "https://res.cloudinary.com/dixshx2we/image/upload/v1741948328/qlymrpkbvgcalmnm24x9.png",
+    "viscosity": "25W-50",
+    "additive": "German additives",
+    "standards": ["API CI-4", "ACEA E7"],
+    "features": ["Maximum engine protection", "Low oil consumption"]
+  },
+  {
+    "id": "67d9057d7556015e5b28c7df",
+    "name": "REGOL 5W-30 Premium",
+    "type": "passenger",
+    "volume": "4L",
+    "description": "Premium synthetic oil with ACEA C5 and API SP.",
+    "image": "https://res.cloudinary.com/dixshx2we/image/upload/v1742275614/ufj5vayqzrf1ceqclqsx.png",
+    "viscosity": "5W-30",
+    "additive": "German additives",
+    "standards": ["API SP", "ACEA C5"],
+    "features": ["Fuel saving", "High temperature stability", "Cold start"]
+  },
+  {
+    "id": "67d906387556015e5b28c7e3",
+    "name": "REGOL 0W-20 Premium",
+    "type": "passenger",
+    "volume": "4L",
+    "description": "Ultra-modern low-viscosity premium synthetic oil.",
+    "image": "https://res.cloudinary.com/dixshx2we/image/upload/v1742276017/wu4ktsrc0ng7pwpfpbxo.png",
+    "viscosity": "0W-20",
+    "additive": "German additives",
+    "standards": ["API SP", "ACEA C5"],
+    "features": [
+      "Best fuel economy",
+      "Low friction",
+      "Modern engine compatible"
+    ]
+  }
+]
