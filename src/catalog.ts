@@ -6,6 +6,7 @@ export type FilterableProduct = {
   standards: string[];
   volume: string;
   series: string;
+  searchTerms?: string[];
 };
 export type Filters = {
   query: string;
@@ -36,6 +37,7 @@ export function filterProducts<T extends FilterableProduct>(
       p.volume,
       p.series,
       ...p.standards,
+      ...(p.searchTerms ?? []),
     ]
       .join(" ")
       .toLocaleLowerCase();

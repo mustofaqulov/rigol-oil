@@ -20,9 +20,16 @@ import {
   ExternalLink,
   Flame,
   MoveRight,
+  Moon,
+  Sun,
+  Globe,
 } from "lucide-react";
 import { products, featured, type Product } from "./data/products";
 import { emptyFilters, filterProducts, type Filters } from "./catalog";
+
+import { usePreferences } from "./i18n/Preferences";
+import { type Language, type Translator } from "./i18n/core";
+import { buildSpecificationText } from "./specification";
 
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 function getRoute() {
@@ -43,6 +50,9 @@ function Logo() {
   );
 }
 function App() {
+  const { t, language, setLanguage, theme, setTheme, countProducts } =
+    usePreferences();
+
   const [route, setRoute] = useState(getRoute);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [finderOpen, setFinderOpen] = useState(false);
@@ -69,8 +79,20 @@ function App() {
             "/biz-haqimizda": "Brend haqida",
           } as Record<string, string>
         )[route];
-    document.title = `${title || "Sahifa topilmadi"} | Rigol Oil`;
-  }, [route]);
+    document.title = `${t(title || "Sahifa topilmadi")} | Rigol Oil`;
+    document
+      .querySelector('meta[property="og:title"]')
+      ?.setAttribute("content", document.title);
+    const description = t(
+      "Motor moylari katalogi. 12 ta mahsulot, 4L va 20L qadoqlar, batafsil texnik ma’lumotlar.",
+    );
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", description);
+    document
+      .querySelector('meta[property="og:description"]')
+      ?.setAttribute("content", description);
+  }, [route, t]);
   useEffect(() => {
     if (notice) {
       const timer = setTimeout(() => setNotice(""), 4000);
@@ -108,23 +130,24 @@ function App() {
           document.getElementById("main-content")?.focus();
         }}
       >
-        Asosiy kontentga o‘tish
+        {t("Asosiy kontentga o‘tish")}{" "}
       </a>
       <div className="announcement">
         <div className="shell">
-          <span>Dvigatelingiz uchun puxta tanlov.</span>
+          <span>{t("Dvigatelingiz uchun puxta tanlov.")}</span>
           <span>
-            Yengil avtomobillar va dizel texnikasi <MoveRight size={14} />
+            {t("Yengil avtomobillar va dizel texnikasi")}{" "}
+            <MoveRight size={14} />
           </span>
         </div>
       </div>
       <header className="header">
         <div className="shell header-inner">
-          <a href="#/" aria-label="Rigol Oil bosh sahifa">
+          <a href="#/" aria-label={t("Rigol Oil bosh sahifa")}>
             <Logo />
           </a>
           <nav
-            aria-label="Asosiy navigatsiya"
+            aria-label={t("Asosiy navigatsiya")}
             className={mobileOpen ? "navigation is-open" : "navigation"}
           >
             {[
@@ -139,7 +162,7 @@ function App() {
                 className={route === url ? "active" : ""}
                 aria-current={route === url ? "page" : undefined}
               >
-                {label}
+                {t(label)}
               </a>
             ))}
             <button
@@ -149,20 +172,49 @@ function App() {
                 setFinderOpen(true);
               }}
             >
-              Moy tanlash <ArrowUpRight size={16} />
+              {t("Moy tanlash")} <ArrowUpRight size={16} />
             </button>
           </nav>
           <div className="header-actions">
-            <span className="language">O‘zbekcha</span>
+            <label className="language-control">
+              <Globe size={15} />
+              <select
+                aria-label={t("Tilni tanlang")}
+                value={language}
+                onChange={(e) => setLanguage(e.target.value as Language)}
+              >
+                <option value="uz" lang="uz">
+                  O‘zbekcha
+                </option>
+                <option value="en" lang="en">
+                  English
+                </option>
+                <option value="ru" lang="ru">
+                  Русский
+                </option>
+              </select>
+            </label>
+            <button
+              className="theme-toggle"
+              aria-label={t(
+                theme === "dark"
+                  ? "Kunduzgi rejimni yoqish"
+                  : "Tungi rejimni yoqish",
+              )}
+              aria-pressed={theme === "dark"}
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            >
+              {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
+            </button>
             <button
               className="button button-small"
               onClick={() => setFinderOpen(true)}
             >
-              Moy tanlash <ArrowUpRight size={17} />
+              {t("Moy tanlash")} <ArrowUpRight size={17} />
             </button>
             <button
               className="menu-button"
-              aria-label={mobileOpen ? "Menyuni yopish" : "Menyuni ochish"}
+              aria-label={t(mobileOpen ? "Menyuni yopish" : "Menyuni ochish")}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen(!mobileOpen)}
             >
@@ -194,51 +246,53 @@ function App() {
       <footer className="footer">
         <div className="shell footer-top">
           <div>
-            <a href="#/" aria-label="Rigol Oil bosh sahifa">
+            <a href="#/" aria-label={t("Rigol Oil bosh sahifa")}>
               <Logo />
             </a>
             <p>
-              Har bir kilometrda ishonch.
-              <br />
-              Dvigatel himoyasi to‘g‘ri tanlovdan boshlanadi.
+              {t("Har bir kilometrda ishonch.")} <br />
+              {t("Dvigatel himoyasi to‘g‘ri tanlovdan boshlanadi.")}{" "}
             </p>
           </div>
           <div>
-            <h3>Kashf eting</h3>
-            <a href="#/katalog">Mahsulotlar katalogi</a>
-            <a href="#/texnologiya">Moy texnologiyasi</a>
-            <a href="#/biz-haqimizda">Biz haqimizda</a>
+            <h3>{t("Kashf eting")}</h3>
+            <a href="#/katalog">{t("Mahsulotlar katalogi")}</a>
+            <a href="#/texnologiya">{t("Moy texnologiyasi")}</a>
+            <a href="#/biz-haqimizda">{t("Biz haqimizda")}</a>
           </div>
           <div>
-            <h3>To‘g‘ri moyni toping</h3>
-            <a href="#/katalog?type=passenger">Yengil avtomobillar uchun</a>
-            <a href="#/katalog?type=diesel">Dizel texnikasi uchun</a>
+            <h3>{t("To‘g‘ri moyni toping")}</h3>
+            <a href="#/katalog?type=passenger">
+              {t("Yengil avtomobillar uchun")}
+            </a>
+            <a href="#/katalog?type=diesel">{t("Dizel texnikasi uchun")}</a>
             <button className="text-button" onClick={() => setFinderOpen(true)}>
-              Tanlash yordamchisi <ArrowUpRight size={15} />
+              {t("Tanlash yordamchisi")} <ArrowUpRight size={15} />
             </button>
           </div>
           <div className="footer-note">
             <Droplets size={26} />
             <p>
-              Moy tanlashda avtomobil ishlab chiqaruvchisining qovushqoqlik va
-              standart talablariga amal qiling.
+              {t(
+                "Moy tanlashda avtomobil ishlab chiqaruvchisining qovushqoqlik va standart talablariga amal qiling.",
+              )}{" "}
             </p>
           </div>
         </div>
         <div className="shell footer-bottom">
           <span>© {new Date().getFullYear()} Rigol Oil</span>
           <span>
-            Mahsulot ma’lumotlari:{" "}
+            {t("Mahsulot ma’lumotlari:")}{" "}
             <a
               href="https://www.regol-oil.com/products"
               target="_blank"
               rel="noreferrer"
             >
-              REGOL katalogi <ExternalLink size={11} />
+              {t("REGOL katalogi")} <ExternalLink size={11} />
             </a>
           </span>
           <a href="#/katalog">
-            Harakat davom etadi. <ArrowUpRight size={14} />
+            {t("Harakat davom etadi.")} <ArrowUpRight size={14} />
           </a>
         </div>
       </footer>
@@ -246,19 +300,19 @@ function App() {
         <div className="compare-bar">
           <Scale size={20} />
           <span>
-            <strong>{compared.length} ta mahsulot</strong>
-            <small>Taqqoslash uchun tanlandi</small>
+            <strong>{countProducts(compared.length)}</strong>
+            <small>{t("Taqqoslash uchun tanlandi")}</small>
           </span>
           <button
             className="button"
             disabled={compared.length < 2}
             onClick={() => setCompareOpen(true)}
           >
-            Taqqoslash <ArrowRight size={17} />
+            {t("Taqqoslash")} <ArrowRight size={17} />
           </button>
           <button
             className="icon-button"
-            aria-label="Taqqoslash ro‘yxatini tozalash"
+            aria-label={t("Taqqoslash ro‘yxatini tozalash")}
             onClick={() => setCompared([])}
           >
             <X size={19} />
@@ -267,27 +321,27 @@ function App() {
       )}
       {notice && (
         <div role="status" className="toast">
-          {notice}
+          {t(notice)}
         </div>
       )}
       <Dialog
         open={finderOpen}
         onClose={() => setFinderOpen(false)}
-        title="Dvigatelingizga mos tanlov"
+        title={t("Dvigatelingizga mos tanlov")}
       >
         <Finder onClose={() => setFinderOpen(false)} />
       </Dialog>
       <Dialog
         open={compareOpen}
         onClose={() => setCompareOpen(false)}
-        title="Mahsulotlarni taqqoslang"
+        title={t("Mahsulotlarni taqqoslang")}
         wide
       >
         <div className="table-scroll">
           <table className="comparison">
             <thead>
               <tr>
-                <th scope="col">Xususiyat</th>
+                <th scope="col">{t("Xususiyat")}</th>
                 {selectedProducts.map((p) => (
                   <th scope="col" key={p.id}>
                     <img src={asset(p.image)} alt="" />
@@ -295,7 +349,7 @@ function App() {
                       href={`#/mahsulot/${p.slug}`}
                       onClick={() => setCompareOpen(false)}
                     >
-                      {p.name}
+                      {t(p.name)}
                     </a>
                   </th>
                 ))}
@@ -310,9 +364,11 @@ function App() {
                 ["Standartlar", (p: Product) => p.standards.join(", ")],
               ].map(([label, value]) => (
                 <tr key={label as string}>
-                  <th scope="row">{label as string}</th>
+                  <th scope="row">{t(label as string)}</th>
                   {selectedProducts.map((p) => (
-                    <td key={p.id}>{(value as (p: Product) => string)(p)}</td>
+                    <td key={p.id}>
+                      {t((value as (p: Product) => string)(p))}
+                    </td>
                   ))}
                 </tr>
               ))}
@@ -320,8 +376,9 @@ function App() {
           </table>
         </div>
         <p className="small-note">
-          Standartlar manba katalogidan olingan. Yakuniy tanlovni avtomobilingiz
-          qo‘llanmasi bilan tekshiring.
+          {t(
+            "Standartlar manba katalogidan olingan. Yakuniy tanlovni avtomobilingiz qo‘llanmasi bilan tekshiring.",
+          )}{" "}
         </p>
       </Dialog>
     </>
@@ -335,6 +392,8 @@ function Home({
   card: (p: Product) => ReactNode;
   openFinder: () => void;
 }) {
+  const { t } = usePreferences();
+
   const [heroIndex, setHeroIndex] = useState(0);
   const heroProducts = [products[4], products[3], products[10]];
   const hero = heroProducts[heroIndex];
@@ -345,33 +404,31 @@ function Home({
           <div className="hero-copy">
             <div className="hero-intro">
               <span className="red-line" />
-              Dvigatelga e’tibor. Yo‘lga ishonch.
+              {t("Dvigatelga e’tibor. Yo‘lga ishonch.")}{" "}
             </div>
             <h1>
-              Har bir
-              <br />
-              kilometrda
-              <br />
-              ishonch.
+              {t("Har bir")} <br />
+              {t("kilometrda")} <br />
+              {t("ishonch.")}{" "}
             </h1>
             <p>
-              Kundalik yo‘llardan katta masofalargacha.
-              <br className="desktop-break" /> Dvigatelingiz uchun to‘g‘ri motor
-              moyini tanlang.
+              {t("Kundalik yo‘llardan katta masofalargacha.")}{" "}
+              <br className="desktop-break" />{" "}
+              {t("Dvigatelingiz uchun to‘g‘ri motor moyini tanlang.")}{" "}
             </p>
             <div className="hero-buttons">
               <a className="button" href="#/katalog">
-                Mahsulotlarni ko‘rish <ArrowUpRight size={20} />
+                {t("Mahsulotlarni ko‘rish")} <ArrowUpRight size={20} />
               </a>
               <button className="hero-secondary" onClick={openFinder}>
-                Moy tanlash <ArrowRight size={18} />
+                {t("Moy tanlash")} <ArrowRight size={18} />
               </button>
             </div>
             <div className="hero-proof">
               <span className="german-stripes" aria-hidden="true" />
               <div>
-                <strong>Nemis qo‘shimchalari</strong>
-                <span>REGOL formulalarining tarkibida</span>
+                <strong>{t("Nemis qo‘shimchalari")}</strong>
+                <span>{t("REGOL formulalarining tarkibida")}</span>
               </div>
             </div>
           </div>
@@ -384,21 +441,23 @@ function Home({
               className="hero-product"
               key={hero.id}
               src={asset(hero.image)}
-              alt={`${hero.name}, ${hero.volume}`}
+              alt={`${t(hero.name)}, ${hero.volume}`}
               fetchPriority="high"
             />
             <div className="hero-product-info">
               <div>
                 <span>
-                  {hero.series === "Premium"
-                    ? "Premium seriya"
-                    : "To‘liq sintetik motor moyi"}
+                  {t(
+                    hero.series === "Premium"
+                      ? "Premium seriya"
+                      : "To‘liq sintetik motor moyi",
+                  )}
                 </span>
                 <strong>REGOL {hero.viscosity}</strong>
               </div>
               <a
                 href={`#/mahsulot/${hero.slug}`}
-                aria-label={`${hero.name} haqida batafsil`}
+                aria-label={t("{name} haqida batafsil", { name: t(hero.name) })}
               >
                 <ArrowUpRight size={24} />
               </a>
@@ -408,7 +467,7 @@ function Home({
                 <button
                   key={p.id}
                   className={i === heroIndex ? "selected" : ""}
-                  aria-label={`${p.viscosity} ${p.series} mahsulotini ko‘rsatish`}
+                  aria-label={`${p.viscosity} ${t(p.series)} mahsulotini ko‘rsatish`}
                   aria-pressed={i === heroIndex}
                   onClick={() => setHeroIndex(i)}
                 >
@@ -421,36 +480,43 @@ function Home({
           </div>
         </div>
         <div className="hero-bottom shell">
-          <span>Motor moylari. Ongli tanlov.</span>
+          <span>{t("Motor moylari. Ongli tanlov.")}</span>
           <a href="#/texnologiya">
-            Himoya qanday ishlaydi? <ArrowDownIcon />
+            {t("Himoya qanday ishlaydi?")} <ArrowDownIcon />
           </a>
         </div>
       </section>
-      <section className="benefit-strip" aria-label="Mahsulot afzalliklari">
+      <section
+        className="benefit-strip"
+        aria-label={t("Mahsulot afzalliklari")}
+      >
         <div className="shell benefit-grid">
           <div>
             <ShieldCheck />
             <span>
-              Dvigatel himoyasi<small>Yeyilish va ishqalanishga qarshi</small>
+              {t("Dvigatel himoyasi")}
+              <small>{t("Yeyilish va ishqalanishga qarshi")}</small>
             </span>
           </div>
           <div>
             <Gauge />
             <span>
-              Barqaror ishlash<small>Kundalik va yuqori yuklamalarda</small>
+              {t("Barqaror ishlash")}
+              <small>{t("Kundalik va yuqori yuklamalarda")}</small>
             </span>
           </div>
           <div>
             <Snowflake />
             <span>
-              Sovuqqa tayyor<small>Mos qovushqoqlikni tanlang</small>
+              {t("Sovuqqa tayyor")}
+              <small>{t("Mos qovushqoqlikni tanlang")}</small>
             </span>
           </div>
           <div>
             <Droplets />
             <span>
-              4L va 20L<small>Vazifangizga mos qadoqlar</small>
+              {t("4L va 20L")}
+              <small>{t("Vazifangizga mos qadoqlar")}</small>
             </span>
           </div>
         </div>
@@ -458,21 +524,19 @@ function Home({
       <section className="section shell">
         <div className="section-heading">
           <div>
-            <span className="section-kicker">Mahsulotlarimiz</span>
+            <span className="section-kicker">{t("Mahsulotlarimiz")}</span>
             <h2>
-              Dvigatelingiz uchun
-              <br />
-              o‘ziga mos formula.
+              {t("Dvigatelingiz uchun")} <br />
+              {t("o‘ziga mos formula.")}{" "}
             </h2>
           </div>
           <div>
             <p>
-              Yengil avtomobil yoki og‘ir texnika.
-              <br />
-              Har bir talab uchun puxta tanlov.
+              {t("Yengil avtomobil yoki og‘ir texnika.")} <br />
+              {t("Har bir talab uchun puxta tanlov.")}{" "}
             </p>
             <a className="underlined-link" href="#/katalog">
-              Barcha mahsulotlar <ArrowUpRight size={19} />
+              {t("Barcha mahsulotlar")} <ArrowUpRight size={19} />
             </a>
           </div>
         </div>
@@ -482,35 +546,33 @@ function Home({
         <a className="application passenger" href="#/katalog?type=passenger">
           <div className="application-top">
             <CarFront size={35} strokeWidth={1.3} />
-            <span>4L qadoq</span>
+            <span>{t("4L qadoq")}</span>
           </div>
           <div>
             <h2>
-              Shahar ritmida.
-              <br />
-              Uzoq yo‘llarda.
+              {t("Shahar ritmida.")} <br />
+              {t("Uzoq yo‘llarda.")}{" "}
             </h2>
-            <p>Yengil avtomobillar uchun motor moylari</p>
+            <p>{t("Yengil avtomobillar uchun motor moylari")}</p>
           </div>
           <span className="application-link">
-            8 ta mahsulotni ko‘rish <ArrowUpRight />
+            {t("8 ta mahsulotni ko‘rish")} <ArrowUpRight />
           </span>
         </a>
         <a className="application diesel" href="#/katalog?type=diesel">
           <div className="application-top">
             <Truck size={35} strokeWidth={1.3} />
-            <span>20L qadoq</span>
+            <span>{t("20L qadoq")}</span>
           </div>
           <div>
             <h2>
-              Katta yuklama.
-              <br />
-              Barqaror himoya.
+              {t("Katta yuklama.")} <br />
+              {t("Barqaror himoya.")}{" "}
             </h2>
-            <p>Dizel dvigatellari va tijorat texnikasi uchun</p>
+            <p>{t("Dizel dvigatellari va tijorat texnikasi uchun")}</p>
           </div>
           <span className="application-link">
-            4 ta mahsulotni ko‘rish <ArrowUpRight />
+            {t("4 ta mahsulotni ko‘rish")} <ArrowUpRight />
           </span>
         </a>
       </section>
@@ -520,39 +582,40 @@ function Home({
           <div className="oil-ring ring-two" />
           <Droplets className="engineering-drop" size={78} strokeWidth={1} />
           <span className="engineering-caption">
-            To‘g‘ri formula.
-            <br />
-            Ishonchli himoya.
+            {t("To‘g‘ri formula.")} <br />
+            {t("Ishonchli himoya.")}{" "}
           </span>
           <span className="engineering-grade">
             SAE <strong>5W-30</strong>
           </span>
         </div>
         <div className="engineering-copy">
-          <span className="section-kicker">Moy ortidagi texnologiya</span>
+          <span className="section-kicker">
+            {t("Moy ortidagi texnologiya")}
+          </span>
           <h2>
-            Kuchli himoya
-            <br />
-            har bir tomchida.
+            {t("Kuchli himoya")} <br />
+            {t("har bir tomchida.")}{" "}
           </h2>
           <p>
-            Motor moyi shunchaki suyuqlik emas. U harakatdagi qismlar orasida
-            himoya qatlami hosil qiladi, ishqalanishni kamaytiradi va
-            dvigatelning toza ishlashiga yordam beradi.
+            {t(
+              "Motor moyi shunchaki suyuqlik emas. U harakatdagi qismlar orasida himoya qatlami hosil qiladi, ishqalanishni kamaytiradi va dvigatelning toza ishlashiga yordam beradi.",
+            )}{" "}
           </p>
           <div className="engineering-points">
             <span>
-              <Check size={17} /> Vazifaga mos qovushqoqlik
+              <Check size={17} /> {t("Vazifaga mos qovushqoqlik")}{" "}
             </span>
             <span>
-              <Check size={17} /> Nemis qo‘shimchalari
+              <Check size={17} /> {t("Nemis qo‘shimchalari")}{" "}
             </span>
             <span>
-              <Check size={17} /> Mahsulotga xos API va ACEA standartlari
+              <Check size={17} />{" "}
+              {t("Mahsulotga xos API va ACEA standartlari")}{" "}
             </span>
           </div>
           <a className="underlined-link" href="#/texnologiya">
-            Texnologiya bilan tanishing <ArrowUpRight size={19} />
+            {t("Texnologiya bilan tanishing")} <ArrowUpRight size={19} />
           </a>
         </div>
       </section>
@@ -572,29 +635,38 @@ function ProductCard({
   selected: boolean;
   toggleCompare: (id: string) => void;
 }) {
+  const { t } = usePreferences();
+
   return (
     <article className="product-card">
       <div className="product-card-visual">
         <span
           className={`product-series ${p.series === "Premium" ? "premium" : ""}`}
         >
-          {p.series === "Motor oil" ? "Motor moyi" : p.series}
+          {t(p.series === "Motor oil" ? "Motor moyi" : p.series)}
         </span>
         <button
           className={`compare-toggle ${selected ? "is-selected" : ""}`}
           onClick={() => toggleCompare(p.id)}
-          aria-label={`${p.name} ${p.volume} ${selected ? "taqqoslashdan olib tashlash" : "taqqoslashga qo‘shish"}`}
+          aria-label={t(
+            selected
+              ? "{name} taqqoslashdan olib tashlash"
+              : "{name} taqqoslashga qo‘shish",
+            { name: `${t(p.name)} ${p.volume}` },
+          )}
           aria-pressed={selected}
         >
           {selected ? <Check size={17} /> : <Plus size={17} />}
         </button>
         <a
           href={`#/mahsulot/${p.slug}`}
-          aria-label={`${p.name} ${p.volume} batafsil`}
+          aria-label={t("{name} haqida batafsil", {
+            name: `${t(p.name)} ${p.volume}`,
+          })}
         >
           <img
             src={asset(p.image)}
-            alt={`${p.name}, ${p.volume}`}
+            alt={`${t(p.name)}, ${p.volume}`}
             loading="lazy"
             width="320"
             height="320"
@@ -604,9 +676,11 @@ function ProductCard({
       </div>
       <div className="product-card-body">
         <span className="product-type">
-          {p.formulation === "Ko‘rsatilmagan"
-            ? "Dizel motor moyi"
-            : p.formulation}
+          {t(
+            p.formulation === "Ko‘rsatilmagan"
+              ? "Dizel motor moyi"
+              : p.formulation,
+          )}
         </span>
         <a className="product-title" href={`#/mahsulot/${p.slug}`}>
           <h3>
@@ -618,13 +692,15 @@ function ProductCard({
         <p>{p.standards.slice(0, 2).join(" / ")}</p>
         <div className="product-card-bottom">
           {p.type === "diesel" ? <Truck size={15} /> : <CarFront size={15} />}{" "}
-          {segment(p.type)}
+          {t(segment(p.type))}
         </div>
       </div>
     </article>
   );
 }
 function Catalog({ card }: { card: (p: Product) => ReactNode }) {
+  const { t, countProducts } = usePreferences();
+
   const readFilters = () => {
     const q = new URLSearchParams(window.location.hash.split("?")[1]);
     return {
@@ -643,7 +719,16 @@ function Catalog({ card }: { card: (p: Product) => ReactNode }) {
   }, []);
   const change = (key: keyof Filters, value: string) =>
     setFilters((prev) => ({ ...prev, [key]: value }));
-  const filtered = filterProducts(products, filters);
+  const searchableProducts = products.map((p) => ({
+    ...p,
+    searchTerms: [
+      t(p.formulation),
+      t(p.series),
+      t(segment(p.type)),
+      t(p.description),
+    ],
+  }));
+  const filtered = filterProducts(searchableProducts, filters);
   const shown =
     sort === "viscosity"
       ? [...filtered].sort(
@@ -653,13 +738,19 @@ function Catalog({ card }: { card: (p: Product) => ReactNode }) {
   return (
     <>
       <PageIntro
-        breadcrumb="Mahsulotlar"
-        title="To‘g‘ri moy. Ishonchli harakat."
-        description="Qovushqoqlik, tarkib yoki standart bo‘yicha qidiring. Dvigatelingiz talablariga mos mahsulotni toping."
+        breadcrumb={t("Mahsulotlar")}
+        title={t("To‘g‘ri moy. Ishonchli harakat.")}
+        description={t(
+          "Qovushqoqlik, tarkib yoki standart bo‘yicha qidiring. Dvigatelingiz talablariga mos mahsulotni toping.",
+        )}
       />
       <section className="shell catalog-section">
         <div className="catalog-toolbar">
-          <div className="segment-tabs" role="group" aria-label="Dvigatel turi">
+          <div
+            className="segment-tabs"
+            role="group"
+            aria-label={t("Dvigatel turi")}
+          >
             {[
               ["all", "Barcha mahsulotlar"],
               ["passenger", "Yengil avtomobil"],
@@ -671,7 +762,7 @@ function Catalog({ card }: { card: (p: Product) => ReactNode }) {
                 aria-pressed={filters.type === value}
                 onClick={() => change("type", value)}
               >
-                {label}
+                {t(label)}
                 <span>
                   {value === "all" ? 12 : value === "passenger" ? 8 : 4}
                 </span>
@@ -683,12 +774,12 @@ function Catalog({ card }: { card: (p: Product) => ReactNode }) {
             <input
               value={filters.query}
               onChange={(e) => change("query", e.target.value)}
-              placeholder="Masalan: 5W-30, API SP"
-              aria-label="Mahsulot qidirish"
+              placeholder={t("Masalan: 5W-30, API SP")}
+              aria-label={t("Mahsulot qidirish")}
             />
             {filters.query && (
               <button
-                aria-label="Qidiruvni tozalash"
+                aria-label={t("Qidiruvni tozalash")}
                 onClick={() => change("query", "")}
               >
                 <X size={16} />
@@ -698,15 +789,15 @@ function Catalog({ card }: { card: (p: Product) => ReactNode }) {
         </div>
         <div className="filter-row">
           <span className="filter-label">
-            <SlidersHorizontal size={17} /> Saralash
+            <SlidersHorizontal size={17} /> {t("Saralash")}{" "}
           </span>
           <label>
-            <span className="sr-only">Qovushqoqlik</span>
+            <span className="sr-only">{t("Qovushqoqlik")}</span>
             <select
               value={filters.viscosity}
               onChange={(e) => change("viscosity", e.target.value)}
             >
-              <option value="all">Barcha qovushqoqliklar</option>
+              <option value="all">{t("Barcha qovushqoqliklar")}</option>
               {[
                 "0W-20",
                 "5W-30",
@@ -716,19 +807,23 @@ function Catalog({ card }: { card: (p: Product) => ReactNode }) {
                 "20W-50",
                 "25W-50",
               ].map((v) => (
-                <option key={v}>{v}</option>
+                <option key={v} value={v}>
+                  {t(v)}
+                </option>
               ))}
             </select>
           </label>
           <label>
-            <span className="sr-only">Tarkib</span>
+            <span className="sr-only">{t("Tarkib")}</span>
             <select
               value={filters.formulation}
               onChange={(e) => change("formulation", e.target.value)}
             >
-              <option value="all">Barcha tarkiblar</option>
+              <option value="all">{t("Barcha tarkiblar")}</option>
               {["To‘liq sintetik", "Yarim sintetik", "Mineral"].map((v) => (
-                <option key={v}>{v}</option>
+                <option key={v} value={v}>
+                  {t(v)}
+                </option>
               ))}
             </select>
           </label>
@@ -739,22 +834,22 @@ function Catalog({ card }: { card: (p: Product) => ReactNode }) {
               setSort("default");
             }}
           >
-            Tozalash
+            {t("Tozalash")}{" "}
           </button>
           <label className="sort-select">
-            <span className="sr-only">Tartiblash</span>
+            <span className="sr-only">{t("Tartiblash")}</span>
             <select value={sort} onChange={(e) => setSort(e.target.value)}>
-              <option value="default">Katalog tartibida</option>
-              <option value="viscosity">Qovushqoqlik bo‘yicha</option>
+              <option value="default">{t("Katalog tartibida")}</option>
+              <option value="viscosity">{t("Qovushqoqlik bo‘yicha")}</option>
             </select>
           </label>
         </div>
         <div className="results-caption">
           <span role="status">
-            <strong>{shown.length}</strong> ta mahsulot topildi
+            {t("{count} topildi", { count: countProducts(shown.length) })}
           </span>
           <span>
-            <Scale size={15} /> Taqqoslash uchun + ni bosing
+            <Scale size={15} /> {t("Taqqoslash uchun + ni bosing")}{" "}
           </span>
         </div>
         {shown.length ? (
@@ -762,16 +857,19 @@ function Catalog({ card }: { card: (p: Product) => ReactNode }) {
         ) : (
           <div className="empty-state">
             <Search size={34} />
-            <h2>Mos mahsulot topilmadi</h2>
-            <p>Boshqa qovushqoqlikni tanlang yoki filtrlarni tozalang.</p>
+            <h2>{t("Mos mahsulot topilmadi")}</h2>
+            <p>
+              {t("Boshqa qovushqoqlikni tanlang yoki filtrlarni tozalang.")}
+            </p>
             <button className="button" onClick={() => setFilters(emptyFilters)}>
-              Filtrlarni tozalash
+              {t("Filtrlarni tozalash")}{" "}
             </button>
           </div>
         )}
         <p className="catalog-disclaimer">
-          Mahsulot standartlari REGOL katalogi asosida berilgan. Moslikni
-          avtomobil ishlab chiqaruvchisining qo‘llanmasi bilan tekshiring.
+          {t(
+            "Mahsulot standartlari REGOL katalogi asosida berilgan. Moslikni avtomobil ishlab chiqaruvchisining qo‘llanmasi bilan tekshiring.",
+          )}{" "}
         </p>
       </section>
     </>
@@ -786,11 +884,13 @@ function PageIntro({
   title: string;
   description: string;
 }) {
+  const { t } = usePreferences();
+
   return (
     <section className="page-intro">
       <div className="shell">
         <div className="breadcrumbs">
-          <a href="#/">Bosh sahifa</a>
+          <a href="#/">{t("Bosh sahifa")}</a>
           <ChevronRight size={13} />
           <span>{breadcrumb}</span>
         </div>
@@ -811,28 +911,30 @@ function ProductDetail({
   toggleCompare: (id: string) => void;
   compared: string[];
 }) {
+  const { t, language } = usePreferences();
+
   if (!p) return <NotFound />;
   return (
     <section className="shell detail-page">
       <div className="breadcrumbs">
-        <a href="#/">Bosh sahifa</a>
+        <a href="#/">{t("Bosh sahifa")}</a>
         <ChevronRight size={13} />
-        <a href="#/katalog">Mahsulotlar</a>
+        <a href="#/katalog">{t("Mahsulotlar")}</a>
         <ChevronRight size={13} />
         <span>
-          {p.viscosity} {p.series}
+          {p.viscosity} {t(p.series)}
         </span>
       </div>
       <div className="detail-grid">
         <div className="detail-image">
-          <span className="product-series">{p.series}</span>
-          <img src={asset(p.image)} alt={p.name} />
+          <span className="product-series">{t(p.series)}</span>
+          <img src={asset(p.image)} alt={t(p.name)} />
           <span className="detail-image-caption">
-            Asl mahsulot qadog‘i · {p.volume}
+            {t("Asl mahsulot qadog‘i ·")} {p.volume}
           </span>
         </div>
         <div className="detail-copy">
-          <span className="section-kicker">{segment(p.type)}</span>
+          <span className="section-kicker">{t(segment(p.type))}</span>
           <h1>
             REGOL
             <br />
@@ -840,23 +942,25 @@ function ProductDetail({
             {p.series === "Premium" && <small>Premium</small>}
           </h1>
           <span className="detail-formulation">
-            {p.formulation === "Ko‘rsatilmagan"
-              ? "Dizel motor moyi"
-              : p.formulation + " motor moyi"}
+            {t(
+              p.formulation === "Ko‘rsatilmagan"
+                ? "Dizel motor moyi"
+                : p.formulation + " motor moyi",
+            )}
           </span>
-          <p>{p.description}</p>
+          <p>{t(p.description)}</p>
           <div className="detail-quick-specs">
             <div>
-              <span>Qovushqoqlik</span>
+              <span>{t("Qovushqoqlik")}</span>
               <strong>{p.viscosity}</strong>
             </div>
             <div>
-              <span>Qadoq hajmi</span>
+              <span>{t("Qadoq hajmi")}</span>
               <strong>{p.volume.replace("L", " L")}</strong>
             </div>
             <div>
-              <span>Qo‘shimchalar</span>
-              <strong>Germaniya</strong>
+              <span>{t("Qo‘shimchalar")}</span>
+              <strong>{t("Germaniya")}</strong>
             </div>
           </div>
           <button className="button" onClick={() => toggleCompare(p.id)}>
@@ -865,37 +969,43 @@ function ProductDetail({
             ) : (
               <Scale size={18} />
             )}{" "}
-            {compared.includes(p.id)
-              ? "Taqqoslashga qo‘shilgan"
-              : "Taqqoslashga qo‘shish"}
+            {t(
+              compared.includes(p.id)
+                ? "Taqqoslashga qo‘shilgan"
+                : "Taqqoslashga qo‘shish",
+            )}
           </button>
-          <button className="download-button" onClick={() => downloadSpecs(p)}>
-            <Download size={17} /> Texnik ma’lumotlarni yuklab olish
+          <button
+            className="download-button"
+            onClick={() => downloadSpecs(p, t, language)}
+          >
+            <Download size={17} /> {t("Texnik ma’lumotlarni yuklab olish")}{" "}
           </button>
         </div>
       </div>
       <div className="detail-information">
         <section>
-          <h2>Ishlash xususiyatlari</h2>
+          <h2>{t("Ishlash xususiyatlari")}</h2>
           <ul className="feature-list">
             {p.features.map((f) => (
               <li key={f}>
                 <Check size={18} />
-                {f}
+                {t(f)}
               </li>
             ))}
           </ul>
         </section>
         <section>
-          <h2>Standartlar va spetsifikatsiyalar</h2>
+          <h2>{t("Standartlar va spetsifikatsiyalar")}</h2>
           <div className="standard-pills">
             {p.standards.map((s) => (
               <span key={s}>{s}</span>
             ))}
           </div>
           <p className="small-note">
-            Standartlar manbada keltirilganidek berilgan; alohida sertifikat
-            yoki rasmiy OEM tasdig‘i sifatida talqin qilinmaydi.
+            {t(
+              "Standartlar manbada keltirilganidek berilgan; alohida sertifikat yoki rasmiy OEM tasdig‘i sifatida talqin qilinmaydi.",
+            )}{" "}
           </p>
           <a
             className="underlined-link source-link"
@@ -903,12 +1013,12 @@ function ProductDetail({
             target="_blank"
             rel="noreferrer"
           >
-            Manbadagi mahsulot sahifasi <ExternalLink size={15} />
+            {t("Manbadagi mahsulot sahifasi")} <ExternalLink size={15} />
           </a>
         </section>
       </div>
       <div className="technical-table">
-        <h2>Texnik ma’lumotlar</h2>
+        <h2>{t("Texnik ma’lumotlar")}</h2>
         <dl>
           {[
             ["Mahsulot nomi", p.name],
@@ -919,17 +1029,17 @@ function ProductDetail({
             ["Qo‘shimchalar", "Nemis qo‘shimchalari"],
           ].map(([k, v]) => (
             <div key={k}>
-              <dt>{k}</dt>
-              <dd>{v}</dd>
+              <dt>{t(k)}</dt>
+              <dd>{t(v)}</dd>
             </div>
           ))}
         </dl>
       </div>
       <div className="related">
         <div className="section-heading">
-          <h2>Shu turdagi mahsulotlar</h2>
+          <h2>{t("Shu turdagi mahsulotlar")}</h2>
           <a className="underlined-link" href={`#/katalog?type=${p.type}`}>
-            Katalogga qaytish <ArrowUpRight size={18} />
+            {t("Katalogga qaytish")} <ArrowUpRight size={18} />
           </a>
         </div>
         <div className="product-grid">
@@ -942,25 +1052,29 @@ function ProductDetail({
     </section>
   );
 }
-function downloadSpecs(p: Product) {
-  const content = `RIGOL OIL — MAHSULOT MA’LUMOTI\n\n${p.name}\n\nTavsif: ${p.description}\nQovushqoqlik: ${p.viscosity}\nTarkib: ${p.formulation}\nQadoq: ${p.volume}\nQo‘llanish: ${segment(p.type)}\n\nStandartlar (manbaga ko‘ra):\n${p.standards.join("\n")}\n\nXususiyatlar:\n${p.features.join("\n")}\n\nManba: ${p.sourceUrl}\nO‘rganilgan sana: 2026-12-15\n\nBu katalog ma’lumoti. Rasmiy TDS yoki sertifikat emas. Avtomobil qo‘llanmasidagi talablarni tekshiring.`;
+function downloadSpecs(p: Product, t: Translator, language: Language) {
+  const content = buildSpecificationText(p, t);
   const blob = new Blob(["\uFEFF" + content], {
     type: "text/plain;charset=utf-8",
   });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `regol-${p.slug}-texnik-malumot.txt`;
+  a.download = `regol-${p.slug}-${language}.txt`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 function Technology({ openFinder }: { openFinder: () => void }) {
+  const { t } = usePreferences();
+
   return (
     <>
       <PageIntro
-        breadcrumb="Texnologiya"
-        title="Dvigatel himoyasi nimadan boshlanadi?"
-        description="Qovushqoqlik, bazaviy moy va qo‘shimchalar. Moy tanlashda tushunish kerak bo‘lgan asosiy jihatlar."
+        breadcrumb={t("Texnologiya")}
+        title={t("Dvigatel himoyasi nimadan boshlanadi?")}
+        description={t(
+          "Qovushqoqlik, bazaviy moy va qo‘shimchalar. Moy tanlashda tushunish kerak bo‘lgan asosiy jihatlar.",
+        )}
       />
       <section className="section shell technology-content">
         <div className="viscosity-explainer">
@@ -972,67 +1086,72 @@ function Technology({ openFinder }: { openFinder: () => void }) {
           <div className="viscosity-columns">
             <div>
               <Snowflake />
-              <h2>Sovuqdagi xususiyat</h2>
+              <h2>{t("Sovuqdagi xususiyat")}</h2>
               <p>
-                “W” qishki sinfni bildiradi. Birinchi raqam moyning past
-                haroratdagi xususiyatlari sinfini ko‘rsatadi.
+                {t(
+                  "“W” qishki sinfni bildiradi. Birinchi raqam moyning past haroratdagi xususiyatlari sinfini ko‘rsatadi.",
+                )}{" "}
               </p>
             </div>
             <div>
               <Flame />
-              <h2>Ish haroratidagi xususiyat</h2>
+              <h2>{t("Ish haroratidagi xususiyat")}</h2>
               <p>
-                Ikkinchi raqam moyning yuqori haroratdagi qovushqoqlik sinfini
-                bildiradi. Uni dvigatel talabi bo‘yicha tanlang.
+                {t(
+                  "Ikkinchi raqam moyning yuqori haroratdagi qovushqoqlik sinfini bildiradi. Uni dvigatel talabi bo‘yicha tanlang.",
+                )}{" "}
               </p>
             </div>
           </div>
           <p className="small-note">
-            SAE belgilari aniq tashqi harorat yoki moy sifati reytingi emas.
-            Avtomobil qo‘llanmasi asosiy mezondir.
+            {t(
+              "SAE belgilari aniq tashqi harorat yoki moy sifati reytingi emas. Avtomobil qo‘llanmasi asosiy mezondir.",
+            )}{" "}
           </p>
         </div>
         <div className="technology-text">
-          <span className="section-kicker">Formula va vazifa</span>
+          <span className="section-kicker">{t("Formula va vazifa")}</span>
           <h2>
-            Bir moy.
-            <br />
-            Bir nechta muhim vazifa.
+            {t("Bir moy.")} <br />
+            {t("Bir nechta muhim vazifa.")}{" "}
           </h2>
           <div className="technology-item">
             <ShieldCheck />
             <div>
-              <h3>Himoya qatlami</h3>
+              <h3>{t("Himoya qatlami")}</h3>
               <p>
-                Moy harakatdagi metall qismlar orasidagi bevosita kontakt va
-                yeyilishni kamaytirishga yordam beradi.
+                {t(
+                  "Moy harakatdagi metall qismlar orasidagi bevosita kontakt va yeyilishni kamaytirishga yordam beradi.",
+                )}{" "}
               </p>
             </div>
           </div>
           <div className="technology-item">
             <Droplets />
             <div>
-              <h3>Tozalik va barqarorlik</h3>
+              <h3>{t("Tozalik va barqarorlik")}</h3>
               <p>
-                Qo‘shimchalar paketi cho‘kindilarni nazorat qilish va moyning
-                ish xususiyatlarini saqlash uchun xizmat qiladi.
+                {t(
+                  "Qo‘shimchalar paketi cho‘kindilarni nazorat qilish va moyning ish xususiyatlarini saqlash uchun xizmat qiladi.",
+                )}{" "}
               </p>
             </div>
           </div>
           <div className="technology-item">
             <Gauge />
             <div>
-              <h3>To‘g‘ri spetsifikatsiya</h3>
+              <h3>{t("To‘g‘ri spetsifikatsiya")}</h3>
               <p>
-                Qovushqoqlik bilan birga API, ACEA va avtomobil ishlab
-                chiqaruvchisi talablarini ham tekshiring.
+                {t(
+                  "Qovushqoqlik bilan birga API, ACEA va avtomobil ishlab chiqaruvchisi talablarini ham tekshiring.",
+                )}{" "}
               </p>
             </div>
           </div>
         </div>
       </section>
       <section className="shell faq-section">
-        <h2>Ko‘p so‘raladigan savollar</h2>
+        <h2>{t("Ko‘p so‘raladigan savollar")}</h2>
         {[
           [
             "To‘liq sintetik va yarim sintetik moyning farqi nima?",
@@ -1053,10 +1172,10 @@ function Technology({ openFinder }: { openFinder: () => void }) {
         ].map(([q, a]) => (
           <details key={q}>
             <summary>
-              {q}
+              {t(q)}
               <Plus size={19} />
             </summary>
-            <p>{a}</p>
+            <p>{t(a)}</p>
           </details>
         ))}
       </section>
@@ -1065,71 +1184,79 @@ function Technology({ openFinder }: { openFinder: () => void }) {
   );
 }
 function About() {
+  const { t } = usePreferences();
+
   return (
     <>
       <PageIntro
-        breadcrumb="Biz haqimizda"
-        title="Harakatga bo‘lgan ishonch."
-        description="Rigol Oil — motor moylari haqida tushunarli ma’lumot va ehtiyojingizga mos tanlov."
+        breadcrumb={t("Biz haqimizda")}
+        title={t("Harakatga bo‘lgan ishonch.")}
+        description={t(
+          "Rigol Oil — motor moylari haqida tushunarli ma’lumot va ehtiyojingizga mos tanlov.",
+        )}
       />
       <section className="section shell about-grid">
         <div>
-          <span className="section-kicker">Bizning yondashuv</span>
+          <span className="section-kicker">{t("Bizning yondashuv")}</span>
           <h2>
-            Dvigatelga e’tibor —<br />
-            detallardan boshlanadi.
+            {t("Dvigatelga e’tibor —")}
+            <br />
+            {t("detallardan boshlanadi.")}{" "}
           </h2>
           <p>
-            Biz ushbu katalogda REGOL motor moylarini bir joyga jamladik: yengil
-            avtomobillar uchun 4 litrli moylardan tijorat dizel texnikasi uchun
-            20 litrli mahsulotlargacha.
+            {t(
+              "Biz ushbu katalogda REGOL motor moylarini bir joyga jamladik: yengil avtomobillar uchun 4 litrli moylardan tijorat dizel texnikasi uchun 20 litrli mahsulotlargacha.",
+            )}{" "}
           </p>
           <p>
-            Maqsadimiz — qovushqoqlik, tarkib va standartlarni aniq ko‘rsatish,
-            mahsulotlarni oson solishtirish va tanlovni tushunarli qilish.
+            {t(
+              "Maqsadimiz — qovushqoqlik, tarkib va standartlarni aniq ko‘rsatish, mahsulotlarni oson solishtirish va tanlovni tushunarli qilish.",
+            )}{" "}
           </p>
           <a className="button" href="#/katalog">
-            Katalog bilan tanishing <ArrowUpRight size={18} />
+            {t("Katalog bilan tanishing")} <ArrowUpRight size={18} />
           </a>
         </div>
         <div className="about-product">
           <img src={asset(products[10].image)} alt="REGOL 5W-30 Premium 4L" />
-          <span>Texnologiyaga asoslangan tanlov.</span>
+          <span>{t("Texnologiyaga asoslangan tanlov.")}</span>
         </div>
       </section>
       <section className="about-values shell">
         <div>
           <ShieldCheck />
-          <h3>Himoyaga e’tibor</h3>
+          <h3>{t("Himoyaga e’tibor")}</h3>
           <p>
-            Yeyilish, harorat va kundalik yuklamalar uchun mahsulotga xos
-            formulalar.
+            {t(
+              "Yeyilish, harorat va kundalik yuklamalar uchun mahsulotga xos formulalar.",
+            )}{" "}
           </p>
         </div>
         <div>
           <Scale />
-          <h3>Ochiq ma’lumot</h3>
+          <h3>{t("Ochiq ma’lumot")}</h3>
           <p>
-            Asl katalogga havolalar, ko‘rsatilgan standartlar va yonma-yon
-            taqqoslash.
+            {t(
+              "Asl katalogga havolalar, ko‘rsatilgan standartlar va yonma-yon taqqoslash.",
+            )}{" "}
           </p>
         </div>
         <div>
           <CarFront />
-          <h3>Vazifaga mos tanlov</h3>
+          <h3>{t("Vazifaga mos tanlov")}</h3>
           <p>
-            Yengil avtomobil va dizel texnikasi uchun alohida mahsulot
-            guruhlari.
+            {t(
+              "Yengil avtomobil va dizel texnikasi uchun alohida mahsulot guruhlari.",
+            )}{" "}
           </p>
         </div>
       </section>
       <section className="source-note shell">
-        <h2>Katalog haqida</h2>
+        <h2>{t("Katalog haqida")}</h2>
         <p>
-          Saytdagi mahsulot tavsiflari REGOL katalogi asosida o‘zbekchaga
-          moslashtirilgan. Qadoq rasmlarida ishlab chiqaruvchining asl REGOL
-          nomi saqlangan. Narx, ombor qoldig‘i va rasmiy distribyutorlik maqomi
-          bu katalogda ko‘rsatilmagan.
+          {t(
+            "Saytdagi mahsulot tavsiflari REGOL katalogi asosida o‘zbek, ingliz va rus tillariga moslashtirilgan. Qadoq rasmlarida ishlab chiqaruvchining asl REGOL nomi saqlangan. Narx, ombor qoldig‘i va rasmiy distribyutorlik maqomi bu katalogda ko‘rsatilmagan.",
+          )}{" "}
         </p>
         <a
           href="https://www.regol-oil.com/about"
@@ -1137,24 +1264,28 @@ function About() {
           target="_blank"
           rel="noreferrer"
         >
-          REGOL haqida asl ma’lumot <ExternalLink size={16} />
+          {t("REGOL haqida asl ma’lumot")} <ExternalLink size={16} />
         </a>
       </section>
     </>
   );
 }
 function FinderBanner({ onClick }: { onClick: () => void }) {
+  const { t } = usePreferences();
+
   return (
     <section className="finder-banner">
       <div className="shell">
         <div>
-          <h2>Qaysi moy mos keladi?</h2>
+          <h2>{t("Qaysi moy mos keladi?")}</h2>
           <p>
-            Dvigatel turi va qo‘llanmada ko‘rsatilgan qovushqoqlikdan boshlang.
+            {t(
+              "Dvigatel turi va qo‘llanmada ko‘rsatilgan qovushqoqlikdan boshlang.",
+            )}{" "}
           </p>
         </div>
         <button className="button button-white" onClick={onClick}>
-          Mos moyni topish <ArrowUpRight size={21} />
+          {t("Mos moyni topish")} <ArrowUpRight size={21} />
         </button>
       </div>
     </section>
@@ -1173,6 +1304,8 @@ function Dialog({
   wide?: boolean;
   children: ReactNode;
 }) {
+  const { t } = usePreferences();
+
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (open) {
@@ -1198,7 +1331,7 @@ function Dialog({
         <h2>{title}</h2>
         <button
           className="icon-button"
-          aria-label="Oynani yopish"
+          aria-label={t("Oynani yopish")}
           onClick={onClose}
         >
           <X />
@@ -1209,6 +1342,8 @@ function Dialog({
   );
 }
 function Finder({ onClose }: { onClose: () => void }) {
+  const { t, countProducts } = usePreferences();
+
   const [type, setType] = useState("passenger");
   const [viscosity, setViscosity] = useState("");
   const matches = products.filter(
@@ -1217,11 +1352,12 @@ function Finder({ onClose }: { onClose: () => void }) {
   return (
     <div className="finder-form">
       <p>
-        Avtomobil qo‘llanmasidagi ma’lumotlarga tayangan holda mahsulotlarni
-        saralang.
+        {t(
+          "Avtomobil qo‘llanmasidagi ma’lumotlarga tayangan holda mahsulotlarni saralang.",
+        )}{" "}
       </p>
       <fieldset>
-        <legend>Dvigatel turi</legend>
+        <legend>{t("Dvigatel turi")}</legend>
         <div className="finder-types">
           {[
             ["passenger", "Yengil avtomobil"],
@@ -1237,18 +1373,18 @@ function Finder({ onClose }: { onClose: () => void }) {
               }}
             >
               {v === "passenger" ? <CarFront /> : <Truck />}
-              {label}
+              {t(label)}
             </button>
           ))}
         </div>
       </fieldset>
       <label className="finder-select">
-        Qo‘llanmada ko‘rsatilgan qovushqoqlik
+        {t("Qo‘llanmada ko‘rsatilgan qovushqoqlik")}{" "}
         <select
           value={viscosity}
           onChange={(e) => setViscosity(e.target.value)}
         >
-          <option value="">Barcha qovushqoqliklar</option>
+          <option value="">{t("Barcha qovushqoqliklar")}</option>
           {[
             ...new Set(
               products.filter((p) => p.type === type).map((p) => p.viscosity),
@@ -1256,36 +1392,43 @@ function Finder({ onClose }: { onClose: () => void }) {
           ]
             .sort((a, b) => parseInt(a) - parseInt(b))
             .map((v) => (
-              <option key={v}>{v}</option>
+              <option key={v} value={v}>
+                {t(v)}
+              </option>
             ))}
         </select>
       </label>
       <p className="finder-result" role="status">
         <Check size={17} />
-        {matches.length} ta mahsulot tanlovingizga mos
+        {t("{count} tanlovingizga mos", {
+          count: countProducts(matches.length),
+        })}
       </p>
       <a
         className="button"
         href={`#/katalog?type=${type}${viscosity ? "&viscosity=" + viscosity : ""}`}
         onClick={onClose}
       >
-        Mahsulotlarni ko‘rish <ArrowRight size={18} />
+        {t("Mahsulotlarni ko‘rish")} <ArrowRight size={18} />
       </a>
       <p className="small-note">
-        Bu filtr avtomobil modeli bo‘yicha moslik kafolati emas. API, ACEA va
-        OEM talablarini ham solishtiring.
+        {t(
+          "Bu filtr avtomobil modeli bo‘yicha moslik kafolati emas. API, ACEA va OEM talablarini ham solishtiring.",
+        )}{" "}
       </p>
     </div>
   );
 }
 function NotFound() {
+  const { t } = usePreferences();
+
   return (
     <section className="shell empty-state not-found">
       <span>404</span>
-      <h1>Sahifa topilmadi</h1>
-      <p>Kerakli mahsulotni katalogdan topishingiz mumkin.</p>
+      <h1>{t("Sahifa topilmadi")}</h1>
+      <p>{t("Kerakli mahsulotni katalogdan topishingiz mumkin.")}</p>
       <a className="button" href="#/katalog">
-        Katalogga o‘tish <ArrowRight size={18} />
+        {t("Katalogga o‘tish")} <ArrowRight size={18} />
       </a>
     </section>
   );

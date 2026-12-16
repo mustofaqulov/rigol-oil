@@ -1,0 +1,457 @@
+/* Preferences remain visible in the header at every breakpoint. */
+.language-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+.language-control select {
+  font-size: 11px;
+  font-weight: 600;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  max-width: 100px;
+  padding: 10px 1px;
+}
+.language-control option {
+  background: #fff;
+  color: #102c46;
+}
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+.theme-toggle:hover {
+  background: var(--pale);
+}
+.header-actions {
+  gap: 17px;
+}
+html[lang="ru"] {
+  --display: "Roboto Condensed", "Arial Narrow", sans-serif;
+}
+html[lang="ru"] .hero h1 {
+  font-size: clamp(60px, 6.2vw, 94px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+}
+html[lang="ru"] .section h2,
+html[lang="ru"] .section-heading h2 {
+  font-size: clamp(32px, 3.5vw, 45px);
+}
+.product-type {
+  line-height: 1.5;
+}
+.filter-row select {
+  max-width: 230px;
+}
+.finder-types button {
+  line-height: 1.6;
+}
+
+html[data-theme="dark"] {
+  --navy: #e1edf5;
+  --muted: #abbcc9;
+  --pale: #203344;
+  --line: #344b5c;
+  background: #0d1b28;
+  color: #e1edf5;
+  color-scheme: dark;
+}
+html[data-theme="dark"] body {
+  background: #0d1b28;
+  color: #e1edf5;
+}
+html[data-theme="dark"] .header {
+  background: #102331f5;
+  border-color: #2b4051;
+}
+html[data-theme="dark"] .announcement,
+html[data-theme="dark"] .benefit-strip {
+  background: #091724;
+}
+html[data-theme="dark"] .navigation > a {
+  color: #b1c3d0;
+}
+html[data-theme="dark"] .navigation > a.active,
+html[data-theme="dark"] .navigation > a:hover {
+  color: #fff;
+}
+html[data-theme="dark"] .language-control option {
+  background: #182d3e;
+  color: #e1edf5;
+}
+html[data-theme="dark"] .hero,
+html[data-theme="dark"] .page-intro {
+  background: #142838;
+}
+/* Source packaging photos stay on a neutral light surface to retain their colours. */
+html[data-theme="dark"] .hero-display {
+  background: #c8d4dd;
+  border-radius: 6px;
+  margin-block: 30px;
+  overflow: hidden;
+  color: #102c46;
+}
+html[data-theme="dark"] .hero-watermark {
+  color: #a7bac8;
+}
+html[data-theme="dark"] .product-halo,
+html[data-theme="dark"] .product-halo:after {
+  border-color: #adbeca;
+}
+html[data-theme="dark"] .hero-product-info {
+  border-color: #9fb3c2;
+}
+html[data-theme="dark"] .hero-product-info span,
+html[data-theme="dark"] .hero-controls button {
+  color: #405d72;
+}
+html[data-theme="dark"] .hero-controls button.selected {
+  color: #102c46;
+}
+html[data-theme="dark"] .hero-product-info > a {
+  background: #dce5eb;
+  border-color: #a1b7c6;
+  color: #102c46;
+}
+html[data-theme="dark"] .hero-controls button > span {
+  background: #6b8498;
+}
+html[data-theme="dark"] .hero-controls button.selected > span {
+  background: #d83239;
+}
+html[data-theme="dark"] .hero-bottom {
+  border-color: #32495b;
+  color: #a9bdcb;
+}
+html[data-theme="dark"] .hero-copy > p,
+html[data-theme="dark"] .hero-proof div span,
+html[data-theme="dark"] .section-kicker,
+html[data-theme="dark"] .product-type,
+html[data-theme="dark"] .product-card-body > p,
+html[data-theme="dark"] .product-card-bottom,
+html[data-theme="dark"] .breadcrumbs,
+html[data-theme="dark"] .page-intro p,
+html[data-theme="dark"] .results-caption,
+html[data-theme="dark"] .catalog-disclaimer,
+html[data-theme="dark"] .detail-formulation,
+html[data-theme="dark"] .detail-copy > p,
+html[data-theme="dark"] .detail-quick-specs span,
+html[data-theme="dark"] .small-note,
+html[data-theme="dark"] .feature-list li,
+html[data-theme="dark"] .technical-table dt,
+html[data-theme="dark"] .viscosity-columns p,
+html[data-theme="dark"] .technology-item p,
+html[data-theme="dark"] .faq-section details p,
+html[data-theme="dark"] .about-grid p,
+html[data-theme="dark"] .about-values p,
+html[data-theme="dark"] .source-note p,
+html[data-theme="dark"] .finder-banner p,
+html[data-theme="dark"] .finder-form > p:first-child {
+  color: #aebfcb;
+}
+html[data-theme="dark"] .product-title svg,
+html[data-theme="dark"] .technology-item > svg,
+html[data-theme="dark"] .about-values svg {
+  color: #91b4ce;
+}
+html[data-theme="dark"] .product-card-bottom {
+  border-color: #344b5c;
+}
+html[data-theme="dark"] .product-card-visual,
+html[data-theme="dark"] .detail-image,
+html[data-theme="dark"] .about-product {
+  background: #c8d4dd;
+  border-color: #96acbc;
+}
+html[data-theme="dark"] .product-series,
+html[data-theme="dark"] .detail-image-caption,
+html[data-theme="dark"] .about-product span {
+  color: #304e64;
+}
+html[data-theme="dark"] .product-series.premium {
+  color: #655022;
+}
+html[data-theme="dark"] .volume-tag {
+  color: #233f53;
+  border-color: #8fa8ba;
+}
+html[data-theme="dark"] .compare-toggle {
+  background: #e4ebf0;
+  color: #17354b;
+  border-color: #93aaba;
+}
+html[data-theme="dark"] .compare-toggle.is-selected,
+html[data-theme="dark"] .compare-toggle:hover {
+  background: #143b58;
+  color: #fff;
+}
+html[data-theme="dark"] .engineering-visual {
+  background: #283f50;
+}
+html[data-theme="dark"] .engineering-grade {
+  color: #b7c9d7;
+}
+html[data-theme="dark"] .engineering-drop {
+  color: #304d61;
+}
+html[data-theme="dark"] .finder-banner {
+  background: #193344;
+  border-color: #344c5e;
+}
+html[data-theme="dark"] .button-white {
+  background: #e0eaf2;
+  color: #142e42;
+}
+html[data-theme="dark"] .button-white:hover {
+  background: #fff;
+}
+html[data-theme="dark"] .underlined-link {
+  border-color: #607a8d;
+}
+html[data-theme="dark"] .footer {
+  background: #091724;
+}
+html[data-theme="dark"] .segment-tabs button {
+  background: #162a3a;
+  color: #b5c7d4;
+}
+html[data-theme="dark"] .segment-tabs button.active {
+  background: #dce8f1;
+  color: #132c40;
+}
+html[data-theme="dark"] .search-input,
+html[data-theme="dark"] .filter-row select,
+html[data-theme="dark"] .finder-select select {
+  background: #182d3e;
+  color: #dbe7f0;
+  border-color: #3d566a;
+}
+html[data-theme="dark"] input {
+  color: #e1edf5;
+}
+html[data-theme="dark"] input::placeholder {
+  color: #9db3c3;
+}
+html[data-theme="dark"] .clear-filters {
+  color: #f09a9b;
+}
+html[data-theme="dark"] .empty-state,
+html[data-theme="dark"] .technical-table dl > div:nth-child(odd),
+html[data-theme="dark"] .viscosity-explainer {
+  background: #182e40;
+}
+html[data-theme="dark"] .standard-pills span {
+  border-color: #456074;
+}
+html[data-theme="dark"] .viscosity-number span:first-child {
+  color: #8fb8d5;
+}
+html[data-theme="dark"] .viscosity-number span:last-child {
+  color: #e59a7c;
+}
+html[data-theme="dark"] .viscosity-number i {
+  color: #68899e;
+}
+html[data-theme="dark"] .compare-bar,
+html[data-theme="dark"] .dialog {
+  background: #142a3b;
+  color: #e1edf5;
+  border-color: #456074;
+  box-shadow: 0 15px 60px #0006;
+}
+html[data-theme="dark"] .compare-bar > span small {
+  color: #adc1cf;
+}
+html[data-theme="dark"] .dialog::backdrop {
+  background: #030b14b8;
+}
+html[data-theme="dark"] .icon-button:hover {
+  background: #2d485c;
+}
+html[data-theme="dark"] .finder-types button {
+  background: #182e40;
+  color: #c1d2df;
+  border-color: #496478;
+}
+html[data-theme="dark"] .finder-types button.selected {
+  background: #294d68;
+  color: #fff;
+  border-color: #88adc7;
+}
+html[data-theme="dark"] .finder-result {
+  color: #83cfb4;
+}
+html[data-theme="dark"] .comparison tbody tr:nth-child(odd) {
+  background: #203a4e;
+}
+html[data-theme="dark"] .comparison tbody th {
+  color: #bed0de;
+}
+html[data-theme="dark"] .comparison thead th img {
+  background: #d8e1e8;
+  border-radius: 5px;
+}
+html[data-theme="dark"] .toast {
+  background: #dce8f1;
+  color: #102c46;
+}
+html[data-theme="dark"] .skip-link {
+  background: #1a354b;
+  color: #fff;
+}
+
+@media (max-width: 1150px) {
+  .header-actions > .button {
+    display: none;
+  }
+  .header-actions {
+    gap: 14px;
+  }
+  .navigation {
+    gap: 20px;
+  }
+}
+@media (max-width: 900px) {
+  .header-inner {
+    gap: 14px;
+  }
+  .navigation {
+    gap: 14px;
+  }
+  .navigation > a {
+    font-size: 11px;
+  }
+  html[lang="ru"] .hero h1 {
+    font-size: clamp(52px, 6.8vw, 68px);
+  }
+}
+@media (max-width: 760px) and (min-width: 651px) {
+  .wordmark {
+    font-size: 26px;
+  }
+  .brand-symbol {
+    margin-right: 7px;
+  }
+  .header-inner {
+    gap: 10px;
+  }
+  .navigation {
+    gap: 10px;
+  }
+  .navigation > a {
+    font-size: 10px;
+  }
+  .header-actions {
+    gap: 7px;
+  }
+  .language-control > svg {
+    display: none;
+  }
+  .language-control select {
+    max-width: 83px;
+    font-size: 10px;
+  }
+  .theme-toggle {
+    width: 32px;
+    height: 32px;
+  }
+}
+@media (max-width: 650px) {
+  .header-inner {
+    gap: 10px;
+  }
+  .header-actions {
+    gap: 10px;
+  }
+  .language-control {
+    gap: 0;
+  }
+  .language-control > svg {
+    display: none;
+  }
+  .language-control select {
+    font-size: 10px;
+    max-width: 88px;
+    min-height: 42px;
+  }
+  .theme-toggle {
+    width: 34px;
+    height: 34px;
+  }
+  .navigation > a {
+    font-size: 14px;
+  }
+  html[lang="ru"] .hero h1 {
+    font-size: clamp(43px, 14.5vw, 66px);
+    letter-spacing: -1.3px;
+  }
+  html[data-theme="dark"] .navigation {
+    background: #102331;
+    border-color: #344b5c;
+  }
+  html[data-theme="dark"] .navigation > a {
+    border-color: #344b5c;
+  }
+  html[data-theme="dark"] .mobile-finder {
+    background: #264760;
+    color: #fff;
+  }
+  html[data-theme="dark"] .hero-display {
+    padding-inline: 12px;
+    margin-top: 24px;
+    margin-bottom: 15px;
+  }
+  .filter-row select {
+    max-width: 100%;
+  }
+  html[lang="ru"] .compare-bar .button {
+    gap: 6px;
+    padding: 10px 9px;
+  }
+  html[lang="ru"] .compare-bar > span small {
+    max-width: 115px;
+    line-height: 1.4;
+  }
+}
+@media (max-width: 380px) {
+  .header .wordmark {
+    font-size: 25px;
+  }
+  .header .brand-symbol {
+    gap: 2px;
+    margin-right: 7px;
+  }
+  .header .brand-symbol i {
+    width: 5px;
+  }
+  .header-actions {
+    gap: 6px;
+  }
+  .language-control select {
+    max-width: 77px;
+    font-size: 9px;
+  }
+  .theme-toggle {
+    width: 31px;
+    height: 31px;
+  }
+  .menu-button {
+    padding: 5px;
+    margin-right: -5px;
+  }
+  .menu-button svg {
+    width: 22px;
+  }
+}

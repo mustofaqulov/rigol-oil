@@ -1,6 +1,24 @@
 <!doctype html>
 <html lang="uz">
   <head>
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("rigol-theme");
+        const theme =
+          savedTheme === "dark" || savedTheme === "light"
+            ? savedTheme
+            : matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+        const language = localStorage.getItem("rigol-language");
+        if (["uz", "en", "ru"].includes(language))
+          document.documentElement.lang = language;
+      } catch {
+        /* The app works without persistent storage. */
+      }
+    </script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

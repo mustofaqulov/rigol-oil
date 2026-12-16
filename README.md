@@ -1,5 +1,13 @@
 # Rigol Oil
 
+## Tillar va mavzular
+
+Sayt o‘zbek, ingliz va rus tillarida ishlaydi. Yuqoridagi til tanlagichi sahifalar, mahsulot tavsiflari, filtrlar, taqqoslash va yuklab olinadigan texnik ma’lumotlar tilini o‘zgartiradi. Til almashtirilganda joriy filtrlar va taqqoslash tanlovi saqlanadi.
+
+Quyosh/oy tugmasi yorug‘ va qorong‘i mavzularni almashtiradi. Birinchi tashrifda qurilmaning mavzusi olinadi; keyingi til va mavzu tanlovlari `localStorage` orqali saqlanadi. Saqlashga ruxsat bo‘lmagan brauzerlarda boshqaruvlar joriy seans davomida ishlaydi.
+
+Tarjimalar: `src/i18n/messages.ts`. Mavzu uslublari: `src/theme.css`. Avtomatik tekshiruvlar: 12 ta test, jumladan tarjima qamrovi, ruscha son shakllari, filtrlarning barqarorligi va tarjima qilingan TXT fayllari.
+
 O‘zbek tilidagi motor moylari sayti. React, TypeScript va Vite asosida qurilgan. REGOL manbasidagi 12 ta mahsulot haqiqiy texnik ma’lumotlari va qadoq rasmlari bilan kiritilgan.
 
 ## Ishga tushirish

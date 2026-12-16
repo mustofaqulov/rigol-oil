@@ -1,9 +1,13 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
+import { PreferencesProvider } from "./i18n/Preferences";
 import "./styles.css";
+import "./theme.css";
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <App />
+    <PreferencesProvider>
+      <App />
+    </PreferencesProvider>
   </React.StrictMode>,
 );

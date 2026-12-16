@@ -1,5 +1,14 @@
 # Tekshiruv — 2026-12-15
 
+## Tillar va dark mode yangilanishi — 2026-12-16
+
+- TypeScript va production build muvaffaqiyatli; 12/12 avtomatik test o‘tdi.
+- Inglizcha va ruscha navigatsiya, mahsulot tavsifi, xususiyatlar, filtrlar, tanlash yordamchisi va taqqoslash jadvali brauzerda tekshirildi.
+- Til almashtirilganda tanlangan tarkib filtri va taqqoslash mahsulotlari saqlanishi tasdiqlandi.
+- Ruscha til va yorug‘ mavzu sahifa qayta yuklanganda saqlandi.
+- Qorong‘i mavzuda desktop, 390px va 320px ko‘rinishlar tekshirildi; mobil katalogda gorizontal chiqib ketish yo‘q.
+- Texnik TXT mazmunining tanlangan tilga mosligi va standartlarning o‘zgarmasligi avtomatik test bilan tekshirildi.
+
 - `npm run build`: muvaffaqiyatli. TypeScript va Vite production build.
 - `npm test`: 5/5 test o‘tdi. Katalog to‘liqligi, birgalikdagi filtrlar, ko‘p so‘zli qidiruv, bo‘sh natija va filtrlarni tozalash.
 - `npm audit`: 0 zaiflik (yakuniy dependency o‘rnatilishida).
