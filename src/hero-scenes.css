@@ -95,8 +95,13 @@ html[data-theme="dark"] .hero-photo-display .hero-controls button.selected {
 html[data-theme="dark"] .hero-photo-display .hero-controls button.selected > span:first-child {
   background: #e93e40;
 }
-.hero-photo-display .hero-control-number {
+.hero-photo-display .hero-controls button > span.hero-control-number,
+html[data-theme="dark"] .hero-photo-display .hero-controls button > span.hero-control-number {
   align-self: flex-start;
+  width: auto;
+  height: auto;
+  background: none;
+  border-radius: 0;
 }
 @media (max-width: 1150px) {
   .hero-photo-display,
