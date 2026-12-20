@@ -1,0 +1,111 @@
+/* Keep the navigation comfortable before the desktop links become cramped. */
+@media (min-width: 651px) and (max-width: 900px) {
+  .header-inner {
+    height: 76px;
+    justify-content: space-between;
+  }
+
+  .header-actions {
+    margin-left: auto;
+    gap: 12px;
+  }
+
+  .menu-button {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    background: transparent;
+  }
+
+  .navigation {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    height: auto;
+    padding: 12px max(24px, calc((100vw - 720px) / 2)) 24px;
+    background: white;
+    border-bottom: 1px solid #dde5eb;
+    box-shadow: 0 16px 28px #102c4617;
+  }
+
+  .navigation.is-open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .navigation > a {
+    padding: 15px 0;
+    font-size: 16px;
+    border-bottom: 1px solid #edf0f3;
+  }
+
+  .navigation > a.active::after { display: none; }
+  .navigation > a.active { color: var(--red); }
+
+  .mobile-finder {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding: 16px;
+    background: var(--navy);
+    color: #fff;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .hero-copy {
+    padding: 52px 0 12px;
+  }
+
+  .hero h1 {
+    max-width: 680px;
+    font-size: clamp(68px, 9vw, 88px);
+  }
+
+  .hero-copy > p {
+    max-width: 55ch;
+    font-size: 17px;
+  }
+
+  .hero-photo-display,
+  html[data-theme="dark"] .hero-photo-display {
+    min-height: 560px;
+    margin: 16px 0 32px;
+  }
+
+  html[data-theme="dark"] .navigation {
+    background: #102331;
+    border-color: #344b5c;
+  }
+
+  html[data-theme="dark"] .navigation > a { border-color: #344b5c; }
+  html[data-theme="dark"] .mobile-finder { background: #264760; }
+}
+
+@media (max-width: 380px) {
+  .header .site-logo { width: 95px; }
+  .header-inner { gap: 4px; }
+  .header-actions { gap: 5px; }
+  .language-control .styled-select > button {
+    min-width: 88px;
+    max-width: 88px;
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+  .menu-button {
+    width: 32px;
+    height: 32px;
+    padding: 3px;
+    margin-right: -3px;
+  }
+}
