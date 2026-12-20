@@ -13,3 +13,4 @@ createRoot(document.getElementById("root")!).render(
 );
 import "./readability.css";
 import "./hero-scenes.css";
+import "./logo.css";

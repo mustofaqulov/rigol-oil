@@ -46,16 +46,15 @@ function getRoute() {
   return (window.location.hash.slice(1) || "/").split("?")[0];
 }
 const segment = (_type: string) => "Yengil avtomobillar";
-function Logo() {
+function Logo({ footer = false }: { footer?: boolean }) {
   return (
-    <span className="wordmark">
-      <span className="brand-symbol" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-      </span>
-      rigol<span className="wordmark-oil">oil</span>
-    </span>
+    <img
+      className={footer ? "site-logo site-logo-footer" : "site-logo"}
+      src={asset(footer ? "regol-logo-dark.webp" : "regol-logo.webp")}
+      alt="REGOL"
+      width={footer ? 500 : 700}
+      height={footer ? 168 : 144}
+    />
   );
 }
 function App() {
@@ -247,7 +246,7 @@ function App() {
         <div className="shell footer-top">
           <div>
             <a href="#/" aria-label={t("Rigol Oil bosh sahifa")}>
-              <Logo />
+              <Logo footer />
             </a>
             <p>
               {t("Har bir kilometrda ishonch.")} <br />

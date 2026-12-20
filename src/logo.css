@@ -1,0 +1,22 @@
+.site-logo {
+  display: block;
+  width: 190px;
+  height: auto;
+  max-width: 100%;
+}
+.site-logo-footer {
+  width: 220px;
+  border-radius: 7px;
+}
+@media (max-width: 1100px) {
+  .header .site-logo { width: 160px; }
+}
+@media (max-width: 900px) {
+  .header .site-logo { width: 138px; }
+}
+@media (max-width: 650px) {
+  .header .site-logo { width: 118px; }
+}
+@media (max-width: 380px) {
+  .header .site-logo { width: 105px; }
+}
