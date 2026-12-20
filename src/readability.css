@@ -1,5 +1,56 @@
 :root {
   --focus: #709bb9;
+  --scroll-track: #edf2f5;
+  --scroll-thumb: #7893a7;
+  --scroll-hover: #365d79;
+}
+html[data-theme="dark"] {
+  --scroll-track: #102432;
+  --scroll-thumb: #52768e;
+  --scroll-hover: #8ab4ce;
+}
+/* Match page, dropdown, modal and horizontal table scrollbars. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+@supports selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: var(--scroll-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+    border: 2px solid var(--scroll-track);
+    border-radius: 20px;
+    min-height: 36px;
+  }
+  ::-webkit-scrollbar-thumb:hover,
+  ::-webkit-scrollbar-thumb:active {
+    background: var(--scroll-hover);
+  }
+}
+@media (forced-colors: active) {
+  * {
+    scrollbar-color: auto;
+    scrollbar-width: auto;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: ButtonText;
+    border-color: Canvas;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: Canvas;
+  }
 }
 button:focus-visible,
 a:focus-visible,
