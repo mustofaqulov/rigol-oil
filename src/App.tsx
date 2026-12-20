@@ -1,5 +1,5 @@
 import { Select, FaqItem } from "./Controls";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -42,6 +42,18 @@ const heroScenes = [
   { image: "hero/winter-15w40.webp", product: products[1] },
   { image: "hero/gold-5w30.webp", product: products[4] },
 ];
+function tilt(event: PointerEvent<HTMLElement>, target: "hero" | "card", degrees: number) {
+  if (event.pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const bounds = event.currentTarget.getBoundingClientRect();
+  const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
+  const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
+  event.currentTarget.style.setProperty(`--${target}-rx`, `${(-y * degrees).toFixed(2)}deg`);
+  event.currentTarget.style.setProperty(`--${target}-ry`, `${(x * degrees).toFixed(2)}deg`);
+}
+function resetTilt(element: HTMLElement, target: "hero" | "card") {
+  element.style.setProperty(`--${target}-rx`, "0deg");
+  element.style.setProperty(`--${target}-ry`, "0deg");
+}
 function getRoute() {
   return (window.location.hash.slice(1) || "/").split("?")[0];
 }
@@ -441,8 +453,13 @@ function Home({
           </div>
           <div
             className="hero-display hero-photo-display"
+            onPointerMove={(event) => tilt(event, "hero", 3)}
+            onPointerLeave={(event) => resetTilt(event.currentTarget, "hero")}
             onMouseEnter={() => setHeroPaused(true)}
-            onMouseLeave={() => setHeroPaused(false)}
+            onMouseLeave={(event) => {
+              resetTilt(event.currentTarget, "hero");
+              setHeroPaused(false);
+            }}
             onFocusCapture={() => setHeroPaused(true)}
             onBlurCapture={(event) => {
               if (!event.currentTarget.contains(event.relatedTarget))
@@ -634,7 +651,11 @@ function ProductCard({
 
   return (
     <article className="product-card">
-      <div className="product-card-visual">
+      <div
+        className="product-card-visual"
+        onPointerMove={(event) => tilt(event, "card", 4)}
+        onPointerLeave={(event) => resetTilt(event.currentTarget, "card")}
+      >
         <span
           className={`product-series ${p.series === "Premium" ? "premium" : ""}`}
         >

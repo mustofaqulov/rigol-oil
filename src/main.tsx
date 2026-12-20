@@ -15,3 +15,4 @@ import "./readability.css";
 import "./hero-scenes.css";
 import "./logo.css";
 import "./responsive.css";
+import "./motion.css";
