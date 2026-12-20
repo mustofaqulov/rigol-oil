@@ -33,6 +33,16 @@ import { type Language, type Translator } from "./i18n/core";
 import { buildSpecificationText } from "./specification";
 
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+const heroScenes = [
+  { image: "hero/spring-5w30.webp", product: products[4] },
+  { image: "hero/summer-5w40.webp", product: products[3] },
+  { image: "hero/coast-0w20.webp", product: products[5] },
+  { image: "hero/thaw-10w40.webp", product: products[2] },
+  { image: "hero/stream-0w20.webp", product: products[5] },
+  { image: "hero/winter-20w50.webp", product: products[0] },
+  { image: "hero/winter-15w40.webp", product: products[1] },
+  { image: "hero/gold-5w30.webp", product: products[4] },
+];
 function getRoute() {
   return (window.location.hash.slice(1) || "/").split("?")[0];
 }
@@ -387,8 +397,17 @@ function Home({
   const { t } = usePreferences();
 
   const [heroIndex, setHeroIndex] = useState(0);
-  const heroProducts = [products[4], products[3], products[10]];
-  const hero = heroProducts[heroIndex];
+  const [heroPaused, setHeroPaused] = useState(false);
+  const hero = heroScenes[heroIndex].product;
+  useEffect(() => {
+    if (heroPaused || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
+    const timer = window.setInterval(
+      () => setHeroIndex((current) => (current + 1) % heroScenes.length),
+      6500,
+    );
+    return () => window.clearInterval(timer);
+  }, [heroPaused]);
   return (
     <>
       <section className="hero">
@@ -424,17 +443,22 @@ function Home({
               </div>
             </div>
           </div>
-          <div className="hero-display">
-            <span className="hero-watermark" aria-hidden="true">
-              {hero.viscosity}
-            </span>
-            <div className="product-halo" />
+          <div
+            className="hero-display hero-photo-display"
+            onMouseEnter={() => setHeroPaused(true)}
+            onMouseLeave={() => setHeroPaused(false)}
+            onFocusCapture={() => setHeroPaused(true)}
+            onBlurCapture={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget))
+                setHeroPaused(false);
+            }}
+          >
             <img
-              className="hero-product"
-              key={hero.id}
-              src={asset(hero.image)}
-              alt={`${t(hero.name)}, ${hero.volume}`}
-              fetchPriority="high"
+              className="hero-scene"
+              key={heroScenes[heroIndex].image}
+              src={asset(heroScenes[heroIndex].image)}
+              alt={`${t(hero.name)} ${hero.volume}`}
+              fetchPriority={heroIndex === 0 ? "high" : undefined}
             />
             <div className="hero-product-info">
               <div>
@@ -455,17 +479,16 @@ function Home({
               </a>
             </div>
             <div className="hero-controls">
-              {heroProducts.map((p, i) => (
+              {heroScenes.map(({ product: p }, i) => (
                 <button
-                  key={p.id}
+                  key={`${p.id}-${i}`}
                   className={i === heroIndex ? "selected" : ""}
-                  aria-label={`${p.viscosity} ${t(p.series)} mahsulotini ko‘rsatish`}
+                  aria-label={`${i + 1}: ${t(p.name)}, ${p.volume}`}
                   aria-pressed={i === heroIndex}
                   onClick={() => setHeroIndex(i)}
                 >
                   <span />
-                  {p.viscosity}
-                  {i === 2 ? " Premium" : ""}
+                  <span className="hero-control-number">{String(i + 1).padStart(2, "0")}</span>
                 </button>
               ))}
             </div>

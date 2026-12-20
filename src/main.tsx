@@ -12,3 +12,4 @@ createRoot(document.getElementById("root")!).render(
   </React.StrictMode>,
 );
 import "./readability.css";
+import "./hero-scenes.css";
