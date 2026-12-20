@@ -45,7 +45,7 @@ const heroScenes = [
 function getRoute() {
   return (window.location.hash.slice(1) || "/").split("?")[0];
 }
-const segment = () => "Yengil avtomobillar";
+const segment = (_type: string) => "Yengil avtomobillar";
 function Logo() {
   return (
     <span className="wordmark">
