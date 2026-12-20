@@ -190,6 +190,10 @@ export const messages: Record<string, readonly [string, string]> = {
     "A passenger car or a heavy-duty vehicle.",
     "Легковой автомобиль или тяжёлая техника.",
   ],
+  "Yengil avtomobillar uchun.": [
+    "For passenger cars.",
+    "Для легковых автомобилей.",
+  ],
   "Har bir talab uchun puxta tanlov.": [
     "A considered choice for every requirement.",
     "Продуманный выбор для любых требований.",
@@ -473,6 +477,11 @@ export const messages: Record<string, readonly [string, string]> = {
       "This catalogue brings REGOL motor oils together: from 4-litre packs for passenger cars to 20-litre products for commercial diesel vehicles.",
       "В этом каталоге собраны моторные масла REGOL: от 4-литровых упаковок для легковых автомобилей до 20-литровых продуктов для коммерческой дизельной техники.",
     ],
+  "Biz ushbu katalogda yengil avtomobillar uchun 8 ta REGOL motor moyini jamladik.":
+    [
+      "This catalogue brings together eight REGOL motor oils for passenger cars.",
+      "В этом каталоге собраны восемь моторных масел REGOL для легковых автомобилей.",
+    ],
   "Maqsadimiz — qovushqoqlik, tarkib va standartlarni aniq ko‘rsatish, mahsulotlarni oson solishtirish va tanlovni tushunarli qilish.":
     [
       "Our aim is to present viscosity, formulation and specifications clearly, make products easy to compare and simplify your choice.",
@@ -501,6 +510,10 @@ export const messages: Record<string, readonly [string, string]> = {
   "Yengil avtomobil va dizel texnikasi uchun alohida mahsulot guruhlari.": [
     "Separate product ranges for passenger cars and diesel vehicles.",
     "Отдельные категории для легковых автомобилей и дизельной техники.",
+  ],
+  "Yengil avtomobillar uchun sakkizta motor moyi.": [
+    "Eight motor oils for passenger cars.",
+    "Восемь моторных масел для легковых автомобилей.",
   ],
   "Katalog haqida": ["About this catalogue", "Об этом каталоге"],
   "Saytdagi mahsulot tavsiflari REGOL katalogi asosida o‘zbek, ingliz va rus tillariga moslashtirilgan. Qadoq rasmlarida ishlab chiqaruvchining asl REGOL nomi saqlangan. Narx, ombor qoldig‘i va rasmiy distribyutorlik maqomi bu katalogda ko‘rsatilmagan.":
@@ -657,5 +670,10 @@ export const messages: Record<string, readonly [string, string]> = {
     [
       "Engine oil catalogue. 12 products in 4L and 20L packs, with detailed technical information.",
       "Каталог моторных масел. 12 продуктов в упаковке 4 и 20 л с подробными характеристиками.",
+    ],
+  "Motor moylari katalogi. 8 ta mahsulot, 4L qadoqlar, batafsil texnik ma’lumotlar.":
+    [
+      "Engine oil catalogue. Eight products in 4L packs, with detailed technical information.",
+      "Каталог моторных масел. Восемь продуктов в упаковке 4 л с подробными характеристиками.",
     ],
 };

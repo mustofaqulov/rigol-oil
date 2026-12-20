@@ -9,7 +9,6 @@ import {
   Gauge,
   ShieldCheck,
   Snowflake,
-  Truck,
   CarFront,
   Menu,
   X,
@@ -46,8 +45,7 @@ const heroScenes = [
 function getRoute() {
   return (window.location.hash.slice(1) || "/").split("?")[0];
 }
-const segment = (type: string) =>
-  type === "diesel" ? "Dizel texnikasi" : "Yengil avtomobillar";
+const segment = () => "Yengil avtomobillar";
 function Logo() {
   return (
     <span className="wordmark">
@@ -95,7 +93,7 @@ function App() {
       .querySelector('meta[property="og:title"]')
       ?.setAttribute("content", document.title);
     const description = t(
-      "Motor moylari katalogi. 12 ta mahsulot, 4L va 20L qadoqlar, batafsil texnik ma’lumotlar.",
+      "Motor moylari katalogi. 8 ta mahsulot, 4L qadoqlar, batafsil texnik ma’lumotlar.",
     );
     document
       .querySelector('meta[name="description"]')
@@ -267,7 +265,6 @@ function App() {
             <a href="#/katalog?type=passenger">
               {t("Yengil avtomobillar uchun")}
             </a>
-            <a href="#/katalog?type=diesel">{t("Dizel texnikasi uchun")}</a>
             <button className="text-button" onClick={() => setFinderOpen(true)}>
               {t("Tanlash yordamchisi")} <ArrowUpRight size={15} />
             </button>
@@ -530,7 +527,7 @@ function Home({
           <div>
             <Droplets />
             <span>
-              {t("4L va 20L")}
+              {t("4L qadoq")}
               <small>{t("Vazifangizga mos qadoqlar")}</small>
             </span>
           </div>
@@ -547,7 +544,7 @@ function Home({
           </div>
           <div>
             <p>
-              {t("Yengil avtomobil yoki og‘ir texnika.")} <br />
+              {t("Yengil avtomobillar uchun.")} <br />
               {t("Har bir talab uchun puxta tanlov.")}{" "}
             </p>
             <a className="underlined-link" href="#/katalog">
@@ -557,7 +554,7 @@ function Home({
         </div>
         <div className="product-grid">{featured.map(card)}</div>
       </section>
-      <section className="applications shell">
+      <section className="applications applications-single shell">
         <a className="application passenger" href="#/katalog?type=passenger">
           <div className="application-top">
             <CarFront size={35} strokeWidth={1.3} />
@@ -572,22 +569,6 @@ function Home({
           </div>
           <span className="application-link">
             {t("8 ta mahsulotni ko‘rish")} <ArrowUpRight />
-          </span>
-        </a>
-        <a className="application diesel" href="#/katalog?type=diesel">
-          <div className="application-top">
-            <Truck size={35} strokeWidth={1.3} />
-            <span>{t("20L qadoq")}</span>
-          </div>
-          <div>
-            <h2>
-              {t("Katta yuklama.")} <br />
-              {t("Barqaror himoya.")}{" "}
-            </h2>
-            <p>{t("Dizel dvigatellari va tijorat texnikasi uchun")}</p>
-          </div>
-          <span className="application-link">
-            {t("4 ta mahsulotni ko‘rish")} <ArrowUpRight />
           </span>
         </a>
       </section>
@@ -691,11 +672,7 @@ function ProductCard({
       </div>
       <div className="product-card-body">
         <span className="product-type">
-          {t(
-            p.formulation === "Ko‘rsatilmagan"
-              ? "Dizel motor moyi"
-              : p.formulation,
-          )}
+          {t(p.formulation)}
         </span>
         <a className="product-title" href={`#/mahsulot/${p.slug}`}>
           <h3>
@@ -706,7 +683,7 @@ function ProductCard({
         </a>
         <p>{p.standards.slice(0, 2).join(" / ")}</p>
         <div className="product-card-bottom">
-          {p.type === "diesel" ? <Truck size={15} /> : <CarFront size={15} />}{" "}
+          <CarFront size={15} />{" "}
           {t(segment(p.type))}
         </div>
       </div>
@@ -720,7 +697,7 @@ function Catalog({ card }: { card: (p: Product) => ReactNode }) {
     const q = new URLSearchParams(window.location.hash.split("?")[1]);
     return {
       ...emptyFilters,
-      type: q.get("type") || "all",
+      type: "all",
       viscosity: q.get("viscosity") || "all",
       query: q.get("q") || "",
     };
@@ -761,29 +738,7 @@ function Catalog({ card }: { card: (p: Product) => ReactNode }) {
       />
       <section className="shell catalog-section">
         <div className="catalog-toolbar">
-          <div
-            className="segment-tabs"
-            role="group"
-            aria-label={t("Dvigatel turi")}
-          >
-            {[
-              ["all", "Barcha mahsulotlar"],
-              ["passenger", "Yengil avtomobil"],
-              ["diesel", "Dizel texnikasi"],
-            ].map(([value, label]) => (
-              <button
-                key={value}
-                className={filters.type === value ? "active" : ""}
-                aria-pressed={filters.type === value}
-                onClick={() => change("type", value)}
-              >
-                {t(label)}
-                <span>
-                  {value === "all" ? 12 : value === "passenger" ? 8 : 4}
-                </span>
-              </button>
-            ))}
-          </div>
+          <div className="catalog-count">{t("Barcha mahsulotlar")} · {products.length}</div>
           <label className="search-input">
             <Search size={19} />
             <input
@@ -821,7 +776,6 @@ function Catalog({ card }: { card: (p: Product) => ReactNode }) {
                 "10W-40",
                 "15W-40",
                 "20W-50",
-                "25W-50",
               ].map((v) => (
                 <option key={v} value={v}>
                   {t(v)}
@@ -837,7 +791,7 @@ function Catalog({ card }: { card: (p: Product) => ReactNode }) {
               onChange={(e) => change("formulation", e.target.value)}
             >
               <option value="all">{t("Barcha tarkiblar")}</option>
-              {["To‘liq sintetik", "Yarim sintetik", "Mineral"].map((v) => (
+              {["To‘liq sintetik", "Yarim sintetik"].map((v) => (
                 <option key={v} value={v}>
                   {t(v)}
                 </option>
@@ -963,11 +917,7 @@ function ProductDetail({
             {p.series === "Premium" && <small>Premium</small>}
           </h1>
           <span className="detail-formulation">
-            {t(
-              p.formulation === "Ko‘rsatilmagan"
-                ? "Dizel motor moyi"
-                : p.formulation + " motor moyi",
-            )}
+            {t(p.formulation + " motor moyi")}
           </span>
           <p>{t(p.description)}</p>
           <div className="detail-quick-specs">
@@ -1220,7 +1170,7 @@ function About() {
           </h2>
           <p>
             {t(
-              "Biz ushbu katalogda REGOL motor moylarini bir joyga jamladik: yengil avtomobillar uchun 4 litrli moylardan tijorat dizel texnikasi uchun 20 litrli mahsulotlargacha.",
+              "Biz ushbu katalogda yengil avtomobillar uchun 8 ta REGOL motor moyini jamladik.",
             )}{" "}
           </p>
           <p>
@@ -1233,7 +1183,7 @@ function About() {
           </a>
         </div>
         <div className="about-product">
-          <img src={asset(products[10].image)} alt="REGOL 5W-30 Premium 4L" />
+          <img src={asset(products[6].image)} alt="REGOL 5W-30 Premium 4L" />
           <span>{t("Texnologiyaga asoslangan tanlov.")}</span>
         </div>
       </section>
@@ -1261,7 +1211,7 @@ function About() {
           <h3>{t("Vazifaga mos tanlov")}</h3>
           <p>
             {t(
-              "Yengil avtomobil va dizel texnikasi uchun alohida mahsulot guruhlari.",
+              "Yengil avtomobillar uchun sakkizta motor moyi.",
             )}{" "}
           </p>
         </div>
@@ -1359,10 +1309,9 @@ function Dialog({
 function Finder({ onClose }: { onClose: () => void }) {
   const { t, countProducts } = usePreferences();
 
-  const [type, setType] = useState("passenger");
   const [viscosity, setViscosity] = useState("");
   const matches = products.filter(
-    (p) => p.type === type && (!viscosity || p.viscosity === viscosity),
+    (p) => !viscosity || p.viscosity === viscosity,
   );
   return (
     <div className="finder-form">
@@ -1371,28 +1320,6 @@ function Finder({ onClose }: { onClose: () => void }) {
           "Avtomobil qo‘llanmasidagi ma’lumotlarga tayangan holda mahsulotlarni saralang.",
         )}{" "}
       </p>
-      <fieldset>
-        <legend>{t("Dvigatel turi")}</legend>
-        <div className="finder-types">
-          {[
-            ["passenger", "Yengil avtomobil"],
-            ["diesel", "Dizel texnikasi"],
-          ].map(([v, label]) => (
-            <button
-              key={v}
-              aria-pressed={type === v}
-              className={type === v ? "selected" : ""}
-              onClick={() => {
-                setType(v);
-                setViscosity("");
-              }}
-            >
-              {v === "passenger" ? <CarFront /> : <Truck />}
-              {t(label)}
-            </button>
-          ))}
-        </div>
-      </fieldset>
       <label className="finder-select">
         {t("Qo‘llanmada ko‘rsatilgan qovushqoqlik")}{" "}
         <Select
@@ -1401,11 +1328,7 @@ function Finder({ onClose }: { onClose: () => void }) {
           onChange={(e) => setViscosity(e.target.value)}
         >
           <option value="">{t("Barcha qovushqoqliklar")}</option>
-          {[
-            ...new Set(
-              products.filter((p) => p.type === type).map((p) => p.viscosity),
-            ),
-          ]
+          {[...new Set(products.map((p) => p.viscosity))]
             .sort((a, b) => parseInt(a) - parseInt(b))
             .map((v) => (
               <option key={v} value={v}>
@@ -1422,7 +1345,7 @@ function Finder({ onClose }: { onClose: () => void }) {
       </p>
       <a
         className="button"
-        href={`#/katalog?type=${type}${viscosity ? "&viscosity=" + viscosity : ""}`}
+        href={`#/katalog${viscosity ? "?viscosity=" + viscosity : ""}`}
         onClick={onClose}
       >
         {t("Mahsulotlarni ko‘rish")} <ArrowRight size={18} />

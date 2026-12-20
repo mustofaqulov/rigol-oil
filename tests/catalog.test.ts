@@ -19,33 +19,33 @@ const catalog = records.map((p: { name: string }) => ({
   series: p.name.includes("Premium") ? "Premium" : "Motor oil",
 }));
 
-test("source catalog contains all 12 unique products and their packaged sizes", () => {
-  assert.equal(records.length, 12);
-  assert.equal(new Set(records.map((p: { id: string }) => p.id)).size, 12);
+test("catalog contains only the eight supplied 4L products", () => {
+  assert.equal(records.length, 8);
+  assert.equal(new Set(records.map((p: { id: string }) => p.id)).size, 8);
   assert.equal(
     records.filter((p: { type: string }) => p.type === "passenger").length,
     8,
   );
   assert.equal(
     records.filter((p: { type: string }) => p.type === "diesel").length,
-    4,
+    0,
   );
   for (const p of records) {
-    assert.equal(p.volume, p.type === "diesel" ? "20L" : "4L");
+    assert.equal(p.volume, "4L");
     assert.ok(p.standards.length);
     assert.ok(
       existsSync(new URL(`../public/images/${p.id}.webp`, import.meta.url)),
     );
   }
 });
-test("combined engine and viscosity filters isolate the correct product", () => {
+test("viscosity filter isolates the correct product", () => {
   const result = filterProducts(catalog, {
     ...emptyFilters,
-    type: "diesel",
+    type: "passenger",
     viscosity: "10W-40",
   });
   assert.equal(result.length, 1);
-  assert.equal(result[0].id, "67d3fefb7556015e5b28c4e3");
+  assert.equal(result[0].id, "6798ef737556015e5b28c307");
 });
 test("search handles case, whitespace and multiple specification terms", () => {
   const result = filterProducts(catalog, {
@@ -61,8 +61,7 @@ test("incompatible filters and unknown search produce an empty result", () => {
   assert.equal(
     filterProducts(catalog, {
       ...emptyFilters,
-      type: "diesel",
-      viscosity: "0W-20",
+      viscosity: "25W-50",
     }).length,
     0,
   );
@@ -74,7 +73,7 @@ test("incompatible filters and unknown search produce an empty result", () => {
 });
 test("cleared filters restore all results without changing the source", () => {
   const original = JSON.stringify(catalog);
-  assert.equal(filterProducts(catalog, emptyFilters).length, 12);
+  assert.equal(filterProducts(catalog, emptyFilters).length, 8);
   filterProducts(catalog, { ...emptyFilters, formulation: "To‘liq sintetik" });
   assert.equal(JSON.stringify(catalog), original);
 });

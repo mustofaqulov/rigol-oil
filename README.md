@@ -8,7 +8,7 @@ Quyosh/oy tugmasi yorug‘ va qorong‘i mavzularni almashtiradi. Birinchi tashr
 
 Tarjimalar: `src/i18n/messages.ts`. Mavzu uslublari: `src/theme.css`. Avtomatik tekshiruvlar: 12 ta test, jumladan tarjima qamrovi, ruscha son shakllari, filtrlarning barqarorligi va tarjima qilingan TXT fayllari.
 
-O‘zbek tilidagi motor moylari sayti. React, TypeScript va Vite asosida qurilgan. REGOL manbasidagi 12 ta mahsulot haqiqiy texnik ma’lumotlari va qadoq rasmlari bilan kiritilgan.
+O‘zbek tilidagi motor moylari sayti. React, TypeScript va Vite asosida qurilgan. Foydalanuvchi taqdim etgan rasmlarga mos 8 ta mahsulot katalogga kiritilgan; texnik ma’lumotlar dastlabki REGOL katalogidan olingan.
 
 ## Ishga tushirish
 
@@ -27,11 +27,11 @@ npm run preview
 
 ## Imkoniyatlar
 
-- O‘zbekcha bosh sahifa, katalog, 12 ta mahsulot sahifasi, texnologiya va brend sahifalari.
+- O‘zbekcha bosh sahifa, katalog, 8 ta mahsulot sahifasi, texnologiya va brend sahifalari.
 - Nomi, SAE qovushqoqligi va standart bo‘yicha qidiruv.
-- Dvigatel turi, qovushqoqlik va tarkib bo‘yicha birgalikda ishlaydigan filtrlar.
+- Qovushqoqlik va tarkib bo‘yicha birgalikda ishlaydigan filtrlar.
 - 2–3 ta mahsulotni yonma-yon taqqoslash.
-- Dvigatel turi va qovushqoqlik bo‘yicha tanlash yordamchisi.
+- Qovushqoqlik bo‘yicha tanlash yordamchisi.
 - Har bir mahsulot uchun UTF-8 TXT texnik ma’lumotini yuklab olish.
 - Mobil menyu, klaviatura bilan boshqarish, fokus indikatorlari, native dialog va reduced-motion qo‘llovi.
 - Siqilgan lokal WebP rasmlar; mobil va planshet ko‘rinishlari.
@@ -45,9 +45,9 @@ npm run preview
 
 2026-12-15 kuni https://www.regol-oil.com/home, `/about`, `/products` va mahsulot ma’lumotlari o‘rganildi. Har bir mahsulot sahifasida o‘zining asl manbasiga havola bor. Batafsil manba xaritasi: [docs/SOURCES.md](docs/SOURCES.md).
 
-Sayt brendi buyurtma bo‘yicha **Rigol Oil**. Mahsulotlarning haqiqiy **REGOL** nomi va qadoqlari o‘zgartirilmagan. Rasmlar asl katalogning Cloudinary manbalaridan olingan, faqat o‘lcham va WebP siqish orqali optimallashtirilgan. Bu repozitoriy uchinchi tomon tasvirlari yoki savdo belgilariga egalik huquqini da’vo qilmaydi.
+Sayt brendi buyurtma bo‘yicha **Rigol Oil**. Mahsulotlarning **REGOL** nomi saqlangan. Foydalanuvchi bergan 8 ta qadoq rasmi WebP formatida optimallashtirilgan. Bu repozitoriy uchinchi tomon tasvirlari yoki savdo belgilariga egalik huquqini da’vo qilmaydi.
 
-Mahsulot standartlari asl katalogdagi holicha berilgan. Ular mustaqil tekshirilgan OEM tasdig‘i yoki sertifikat sifatida ko‘rsatilmaydi. 20W-50 va 25W-50 dizel mahsulotlarining bazaviy tarkibi manbada aniq berilmagani uchun “Ko‘rsatilmagan” deb belgilangan. Mahsulot rasmlari bilan katalog standartlari orasida farq bo‘lishi mumkin; haqiqiy xarid uchun ishlab chiqaruvchining amaldagi TDS hujjatini tekshirish kerak.
+Mahsulot standartlari dastlabki katalogdagi holicha berilgan. Ular mustaqil tekshirilgan OEM tasdig‘i yoki sertifikat sifatida ko‘rsatilmaydi. Yangi rasmlardagi 15W-40 va 20W-50 yorliqlari bilan avvalgi katalogdagi tarkib tavsifi bir biridan farq qiladi; mahsulot ma’lumotlari kelgach, ushbu tavsiflar aniqlashtirilishi kerak.
 
 Narxlar, telefon, manzil, ombor qoldig‘i va distribyutorlik maqomi berilmagan. Ular o‘ylab topilmadi. Sayt katalog sifatida ishlaydi; savat, to‘lov, buyurtma yuborish yoki serverga bog‘langan forma mavjud emas. Tanlash yordamchisi avtomobil modeli bo‘yicha moslikni kafolatlamaydi.
 

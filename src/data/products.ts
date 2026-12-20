@@ -23,10 +23,6 @@ const descriptions = [
   "Zamonaviy, yuqori unumdorlikdagi dvigatellar uchun to‘liq sintetik motor moyi.",
   "Zamonaviy dvigatellarda yonilg‘i tejamkorligi va toza ishlash uchun to‘liq sintetik moy.",
   "Samaradorlikka yo‘naltirilgan, juda past qovushqoqlikdagi sintetik motor moyi.",
-  "Yuk avtomobillari va tijorat dizel dvigatellari uchun yarim sintetik moy.",
-  "Og‘ir yuklama ostida ishlaydigan dizel dvigatellari uchun mineral asosli moy.",
-  "Yuqori yuklama ostidagi dizel dvigatellari uchun yuqori qovushqoqlikdagi moy.",
-  "Murakkab ish sharoitidagi dizel dvigatellari uchun juda yuqori qovushqoqlikdagi moy.",
   "API SP va ACEA C5 standartlari ko‘rsatilgan premium sintetik motor moyi.",
   "Zamonaviy dvigatellar uchun past qovushqoqlikdagi premium sintetik motor moyi.",
 ];
@@ -70,15 +66,11 @@ export const products: Product[] = sourceProducts.map((p, i) => ({
   image: `images/${p.id}.webp`,
   features: p.features.map((f) => featureTranslations[f] || f),
   formulation:
-    i < 3 || i === 6
+    i < 3
       ? "Yarim sintetik"
-      : i === 7
-        ? "Mineral"
-        : i === 8 || i === 9
-          ? "Ko‘rsatilmagan"
-          : "To‘liq sintetik",
-  series: i > 9 ? "Premium" : p.type === "diesel" ? "Diesel" : "Motor oil",
-  slug: `${p.viscosity.toLowerCase()}-${i > 9 ? "premium" : p.type}`,
+      : "To‘liq sintetik",
+  series: i >= 6 ? "Premium" : "Motor oil",
+  slug: `${p.viscosity.toLowerCase()}-${i >= 6 ? "premium" : p.type}`,
   sourceUrl: `https://www.regol-oil.com/product/${p.id}`,
 }));
 export const featured = [products[4], products[3], products[2], products[6]];

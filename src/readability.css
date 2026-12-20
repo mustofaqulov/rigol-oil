@@ -241,6 +241,15 @@ p {
   font-size: 15px;
   padding: 13px 16px;
 }
+.catalog-count {
+  align-self: center;
+  color: var(--navy);
+  font-size: 17px;
+  font-weight: 700;
+}
+.applications-single {
+  grid-template-columns: 1fr;
+}
 .segment-tabs button span {
   font-size: 14px;
 }
