@@ -7,7 +7,7 @@
   flex-shrink: 0;
 }
 .language-control select {
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
   color: inherit;
   background: transparent;
@@ -331,7 +331,7 @@ html[data-theme="dark"] .skip-link {
     gap: 14px;
   }
   .navigation > a {
-    font-size: 11px;
+    font-size: 14px;
   }
   html[lang="ru"] .hero h1 {
     font-size: clamp(52px, 6.8vw, 68px);
@@ -351,7 +351,7 @@ html[data-theme="dark"] .skip-link {
     gap: 10px;
   }
   .navigation > a {
-    font-size: 10px;
+    font-size: 14px;
   }
   .header-actions {
     gap: 7px;
@@ -361,7 +361,7 @@ html[data-theme="dark"] .skip-link {
   }
   .language-control select {
     max-width: 83px;
-    font-size: 10px;
+    font-size: 14px;
   }
   .theme-toggle {
     width: 32px;
@@ -382,7 +382,7 @@ html[data-theme="dark"] .skip-link {
     display: none;
   }
   .language-control select {
-    font-size: 10px;
+    font-size: 14px;
     max-width: 88px;
     min-height: 42px;
   }
@@ -441,7 +441,7 @@ html[data-theme="dark"] .skip-link {
   }
   .language-control select {
     max-width: 77px;
-    font-size: 9px;
+    font-size: 14px;
   }
   .theme-toggle {
     width: 31px;

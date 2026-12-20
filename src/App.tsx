@@ -1,3 +1,4 @@
+import { Select, FaqItem } from "./Controls";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowUpRight,
@@ -132,15 +133,6 @@ function App() {
       >
         {t("Asosiy kontentga o‘tish")}{" "}
       </a>
-      <div className="announcement">
-        <div className="shell">
-          <span>{t("Dvigatelingiz uchun puxta tanlov.")}</span>
-          <span>
-            {t("Yengil avtomobillar va dizel texnikasi")}{" "}
-            <MoveRight size={14} />
-          </span>
-        </div>
-      </div>
       <header className="header">
         <div className="shell header-inner">
           <a href="#/" aria-label={t("Rigol Oil bosh sahifa")}>
@@ -178,7 +170,7 @@ function App() {
           <div className="header-actions">
             <label className="language-control">
               <Globe size={15} />
-              <select
+              <Select
                 aria-label={t("Tilni tanlang")}
                 value={language}
                 onChange={(e) => setLanguage(e.target.value as Language)}
@@ -192,7 +184,7 @@ function App() {
                 <option value="ru" lang="ru">
                   Русский
                 </option>
-              </select>
+              </Select>
             </label>
             <button
               className="theme-toggle"
@@ -793,7 +785,8 @@ function Catalog({ card }: { card: (p: Product) => ReactNode }) {
           </span>
           <label>
             <span className="sr-only">{t("Qovushqoqlik")}</span>
-            <select
+            <Select
+              aria-label={t("Qovushqoqlik")}
               value={filters.viscosity}
               onChange={(e) => change("viscosity", e.target.value)}
             >
@@ -811,11 +804,12 @@ function Catalog({ card }: { card: (p: Product) => ReactNode }) {
                   {t(v)}
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
           <label>
             <span className="sr-only">{t("Tarkib")}</span>
-            <select
+            <Select
+              aria-label={t("Tarkib")}
               value={filters.formulation}
               onChange={(e) => change("formulation", e.target.value)}
             >
@@ -825,7 +819,7 @@ function Catalog({ card }: { card: (p: Product) => ReactNode }) {
                   {t(v)}
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
           <button
             className="clear-filters"
@@ -838,10 +832,14 @@ function Catalog({ card }: { card: (p: Product) => ReactNode }) {
           </button>
           <label className="sort-select">
             <span className="sr-only">{t("Tartiblash")}</span>
-            <select value={sort} onChange={(e) => setSort(e.target.value)}>
+            <Select
+              aria-label={t("Tartiblash")}
+              value={sort}
+              onChange={(e) => setSort(e.target.value)}
+            >
               <option value="default">{t("Katalog tartibida")}</option>
               <option value="viscosity">{t("Qovushqoqlik bo‘yicha")}</option>
-            </select>
+            </Select>
           </label>
         </div>
         <div className="results-caption">
@@ -1170,13 +1168,7 @@ function Technology({ openFinder }: { openFinder: () => void }) {
             "Mahsulot xususiyatlari va standartlar regol-oil.com katalogidan olingan. Har bir mahsulot sahifasida asl manbaga havola bor. Katalog ma’lumotlari sertifikat yoki rasmiy texnik pasport o‘rnini bosmaydi.",
           ],
         ].map(([q, a]) => (
-          <details key={q}>
-            <summary>
-              {t(q)}
-              <Plus size={19} />
-            </summary>
-            <p>{t(a)}</p>
-          </details>
+          <FaqItem key={q} question={t(q)} answer={t(a)} />
         ))}
       </section>
       <FinderBanner onClick={openFinder} />
@@ -1380,7 +1372,8 @@ function Finder({ onClose }: { onClose: () => void }) {
       </fieldset>
       <label className="finder-select">
         {t("Qo‘llanmada ko‘rsatilgan qovushqoqlik")}{" "}
-        <select
+        <Select
+          aria-label={t("Qo‘llanmada ko‘rsatilgan qovushqoqlik")}
           value={viscosity}
           onChange={(e) => setViscosity(e.target.value)}
         >
@@ -1396,7 +1389,7 @@ function Finder({ onClose }: { onClose: () => void }) {
                 {t(v)}
               </option>
             ))}
-        </select>
+        </Select>
       </label>
       <p className="finder-result" role="status">
         <Check size={17} />

@@ -11,3 +11,4 @@ createRoot(document.getElementById("root")!).render(
     </PreferencesProvider>
   </React.StrictMode>,
 );
+import "./readability.css";

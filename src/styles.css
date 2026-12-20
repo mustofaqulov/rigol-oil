@@ -54,7 +54,7 @@ a:focus-visible,
 select:focus-visible,
 input:focus-visible,
 summary:focus-visible {
-  outline: 3px solid #e93e40;
+  outline: 2px solid #709bb9;
   outline-offset: 5px;
 }
 button {
@@ -113,7 +113,7 @@ a {
 .announcement {
   background: var(--navy);
   color: #e0e7ed;
-  font-size: 11px;
+  font-size: 14px;
   letter-spacing: 0.12px;
 }
 .announcement .shell {
@@ -154,7 +154,7 @@ a {
   margin-left: 5px;
 }
 .brand-dot {
-  font-size: 10px;
+  font-size: 14px;
   align-self: flex-start;
   margin: 3px 0 0 3px;
   letter-spacing: 0;
@@ -183,7 +183,7 @@ a {
   align-items: center;
   gap: 32px;
   height: 100%;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 }
 .navigation > a {
@@ -216,7 +216,7 @@ a {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 11px;
+  font-size: 14px;
 }
 .button {
   display: inline-flex;
@@ -226,7 +226,7 @@ a {
   background: var(--red);
   color: white;
   padding: 18px 23px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   border: 1px solid transparent;
   min-height: 54px;
@@ -240,7 +240,7 @@ a {
   padding: 11px 18px;
   min-height: 44px;
   gap: 18px;
-  font-size: 12px;
+  font-size: 14px;
 }
 .menu-button,
 .mobile-finder {
@@ -266,7 +266,7 @@ a {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   margin-bottom: 25px;
 }
@@ -296,7 +296,7 @@ a {
 }
 .hero-secondary {
   background: none;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   display: flex;
   gap: 20px;
@@ -325,7 +325,7 @@ a {
 .hero-proof strong,
 .hero-proof span:not(.german-stripes) {
   display: block;
-  font-size: 10px;
+  font-size: 14px;
 }
 .hero-proof strong {
   font-weight: 700;
@@ -395,7 +395,7 @@ a {
   margin-top: 5px;
 }
 .hero-product-info span {
-  font-size: 10px;
+  font-size: 14px;
   color: #6a7c89;
 }
 .hero-product-info strong {
@@ -428,7 +428,7 @@ a {
   background: none;
   color: #6a7c89;
   padding: 4px 0;
-  font-size: 10px;
+  font-size: 14px;
 }
 .hero-controls button > span {
   display: block;
@@ -450,7 +450,7 @@ a {
   justify-content: space-between;
   border-top: 1px solid #dce3e8;
   min-height: 48px;
-  font-size: 10px;
+  font-size: 14px;
   color: #78858f;
 }
 .hero-bottom a {
@@ -489,13 +489,13 @@ a {
   stroke-width: 1.4;
 }
 .benefit-grid span {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
 }
 .benefit-grid small {
   display: block;
   color: #98aebf;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 400;
   margin-top: 7px;
 }
@@ -512,7 +512,7 @@ a {
 .section-kicker {
   display: block;
   color: #667987;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
   margin-bottom: 15px;
 }
@@ -526,13 +526,13 @@ a {
   font-weight: 600;
 }
 .section-heading > div:last-child > p {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.9;
   margin-bottom: 18px;
 }
 .underlined-link {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -578,7 +578,7 @@ a {
   position: absolute;
   top: 16px;
   left: 16px;
-  font-size: 9px;
+  font-size: 14px;
   color: #607381;
   z-index: 1;
 }
@@ -605,7 +605,7 @@ a {
   border-color: var(--navy);
 }
 .volume-tag {
-  font-size: 9px;
+  font-size: 14px;
   position: absolute;
   bottom: 13px;
   left: 16px;
@@ -617,7 +617,7 @@ a {
   padding: 20px 0 0;
 }
 .product-type {
-  font-size: 10px;
+  font-size: 14px;
   color: #7a8790;
 }
 .product-title {
@@ -639,7 +639,7 @@ a {
   width: 18px;
 }
 .product-card-body > p {
-  font-size: 10px;
+  font-size: 14px;
   color: #637684;
   min-height: 19px;
 }
@@ -647,7 +647,7 @@ a {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 10px;
+  font-size: 14px;
   color: #7a8790;
   border-top: 1px solid #e5e9ed;
   margin-top: 15px;
@@ -692,7 +692,7 @@ a {
   color: #adc1d1;
 }
 .application-top span {
-  font-size: 10px;
+  font-size: 14px;
   border: 1px solid #69808e;
   padding: 5px 10px;
   border-radius: 3px;
@@ -705,7 +705,7 @@ a {
   margin-top: 28px;
 }
 .application p {
-  font-size: 11px;
+  font-size: 14px;
   color: #b7c9d3;
   margin-top: 13px;
 }
@@ -714,7 +714,7 @@ a {
   align-items: center;
   justify-content: space-between;
   margin-top: 32px;
-  font-size: 11px;
+  font-size: 14px;
   border-top: 1px solid #ffffff25;
   padding-top: 17px;
 }
@@ -772,7 +772,7 @@ a {
   position: absolute;
   bottom: 29px;
   left: 30px;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.6;
   font-weight: 600;
 }
@@ -780,7 +780,7 @@ a {
   position: absolute;
   right: 29px;
   bottom: 30px;
-  font-size: 9px;
+  font-size: 14px;
   text-align: right;
   color: #60788a;
 }
@@ -794,7 +794,7 @@ a {
 .engineering-copy > p {
   margin-top: 24px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
   max-width: 440px;
 }
 .engineering-points {
@@ -806,7 +806,7 @@ a {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 11px;
+  font-size: 14px;
 }
 .engineering-points svg {
   color: #d53c41;
@@ -828,7 +828,7 @@ a {
   font-weight: 600;
 }
 .finder-banner p {
-  font-size: 12px;
+  font-size: 14px;
   color: #637786;
   margin-top: 10px;
 }
@@ -860,24 +860,24 @@ a {
   padding-bottom: 42px;
 }
 .footer-top > div > p {
-  font-size: 10px;
+  font-size: 14px;
   margin-top: 20px;
   color: #94a9ba;
 }
 .footer h3 {
-  font-size: 11px;
+  font-size: 14px;
   color: white;
   font-weight: 600;
   margin-bottom: 21px;
 }
 .footer-top > div > a:not(:first-child) {
   display: block;
-  font-size: 10px;
+  font-size: 14px;
   margin-top: 14px;
 }
 .footer-top > div > h3 + a {
   display: block;
-  font-size: 10px;
+  font-size: 14px;
 }
 .footer a:hover {
   color: white;
@@ -886,7 +886,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-size: 10px;
+  font-size: 14px;
   background: none;
   padding: 0;
   margin-top: 14px;
@@ -910,7 +910,7 @@ a {
   align-items: center;
   border-top: 1px solid #2a4155;
   padding-block: 22px;
-  font-size: 9px;
+  font-size: 14px;
   color: #8ea4b5;
   gap: 20px;
 }
@@ -928,7 +928,7 @@ a {
   padding: 28px 0 52px;
 }
 .breadcrumbs {
-  font-size: 10px;
+  font-size: 14px;
   display: flex;
   align-items: center;
   gap: 11px;
@@ -947,7 +947,7 @@ a {
   max-width: 900px;
 }
 .page-intro p {
-  font-size: 13px;
+  font-size: 14px;
   color: #687d8c;
   max-width: 650px;
   margin-top: 18px;
@@ -973,7 +973,7 @@ a {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
   background: white;
   color: #667a88;
@@ -984,7 +984,7 @@ a {
   color: white;
 }
 .segment-tabs button span {
-  font-size: 9px;
+  font-size: 14px;
   opacity: 0.65;
 }
 .search-input {
@@ -1003,7 +1003,7 @@ a {
   width: 100%;
   outline-offset: 6px;
   background: none;
-  font-size: 11px;
+  font-size: 14px;
 }
 .search-input button {
   display: grid;
@@ -1021,11 +1021,11 @@ a {
   display: flex;
   gap: 10px;
   align-items: center;
-  font-size: 10px;
+  font-size: 14px;
   margin-right: 8px;
 }
 .filter-row select {
-  font-size: 10px;
+  font-size: 14px;
   border: 1px solid var(--line);
   border-radius: 3px;
   background: white;
@@ -1039,7 +1039,7 @@ a {
 .clear-filters {
   background: none;
   padding: 9px 7px;
-  font-size: 10px;
+  font-size: 14px;
   color: #8b4e50;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -1049,7 +1049,7 @@ a {
   align-items: center;
   justify-content: space-between;
   color: #778995;
-  font-size: 10px;
+  font-size: 14px;
   margin: 10px 0 25px;
 }
 .results-caption > span:last-child {
@@ -1068,7 +1068,7 @@ a {
   padding-top: 25px;
   margin-top: 45px;
   color: #7a8c98;
-  font-size: 10px;
+  font-size: 14px;
 }
 .empty-state {
   padding: 75px 20px;
@@ -1083,7 +1083,7 @@ a {
   font-size: 25px;
 }
 .empty-state p {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--muted);
 }
 .empty-state .button {
@@ -1124,7 +1124,7 @@ a {
   display: block;
   text-align: center;
   color: #7c8e9b;
-  font-size: 10px;
+  font-size: 14px;
   padding-bottom: 6px;
 }
 .detail-copy h1 {
@@ -1145,12 +1145,12 @@ a {
 }
 .detail-formulation {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   margin-top: 16px;
   color: #516c7e;
 }
 .detail-copy > p {
-  font-size: 13px;
+  font-size: 14px;
   color: #6c8190;
   margin-top: 20px;
   max-width: 420px;
@@ -1165,7 +1165,7 @@ a {
 }
 .detail-quick-specs span {
   display: block;
-  font-size: 9px;
+  font-size: 14px;
   color: #7a8c99;
 }
 .detail-quick-specs strong {
@@ -1178,7 +1178,7 @@ a {
   align-items: center;
   gap: 10px;
   background: none;
-  font-size: 10px;
+  font-size: 14px;
   margin-top: 18px;
   padding: 5px 0;
 }
@@ -1208,7 +1208,7 @@ a {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: #5b7485;
 }
 .feature-list svg {
@@ -1223,17 +1223,17 @@ a {
   padding: 9px 12px;
   border: 1px solid #d6e0e7;
   border-radius: 3px;
-  font-size: 11px;
+  font-size: 14px;
 }
 .small-note {
-  font-size: 10px;
+  font-size: 14px;
   color: #7a8c99;
   line-height: 1.8;
   margin-top: 20px;
 }
 .source-link {
   margin-top: 18px;
-  font-size: 10px;
+  font-size: 14px;
 }
 .technical-table {
   margin-top: 45px;
@@ -1245,7 +1245,7 @@ a {
 .technical-table dl > div {
   display: flex;
   padding: 15px 18px;
-  font-size: 12px;
+  font-size: 14px;
   gap: 25px;
 }
 .technical-table dl > div:nth-child(odd) {
@@ -1316,11 +1316,11 @@ a {
 }
 .viscosity-columns h2 {
   font-family: Manrope, sans-serif;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.4;
 }
 .viscosity-columns p {
-  font-size: 11px;
+  font-size: 14px;
   color: #6d8393;
   margin-top: 12px;
 }
@@ -1339,11 +1339,11 @@ a {
   margin-top: 3px;
 }
 .technology-item h3 {
-  font-size: 13px;
+  font-size: 14px;
   margin-bottom: 8px;
 }
 .technology-item p {
-  font-size: 12px;
+  font-size: 14px;
   color: #748897;
 }
 .faq-section {
@@ -1368,7 +1368,7 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   list-style: none;
@@ -1380,7 +1380,7 @@ a {
   transform: rotate(45deg);
 }
 .faq-section details p {
-  font-size: 12px;
+  font-size: 14px;
   color: #667e90;
   max-width: 710px;
   margin-top: 18px;
@@ -1393,7 +1393,7 @@ a {
 }
 .about-grid p {
   color: #6b8191;
-  font-size: 13px;
+  font-size: 14px;
   margin-top: 23px;
   max-width: 500px;
 }
@@ -1414,7 +1414,7 @@ a {
 }
 .about-product span {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   color: #6d8292;
   padding-block: 12px;
 }
@@ -1435,7 +1435,7 @@ a {
   margin-bottom: 12px;
 }
 .about-values p {
-  font-size: 12px;
+  font-size: 14px;
   color: #718696;
 }
 .source-note {
@@ -1446,7 +1446,7 @@ a {
   margin-bottom: 18px;
 }
 .source-note p {
-  font-size: 12px;
+  font-size: 14px;
   max-width: 750px;
   color: #768a98;
   margin-bottom: 22px;
@@ -1470,17 +1470,17 @@ a {
 }
 .compare-bar > span strong {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
 }
 .compare-bar > span small {
   display: block;
-  font-size: 9px;
+  font-size: 14px;
   color: #7c909e;
   margin-top: 4px;
 }
 .compare-bar .button {
   min-height: 42px;
-  font-size: 11px;
+  font-size: 14px;
   padding: 11px 17px;
   gap: 18px;
 }
@@ -1502,7 +1502,7 @@ a {
   background: var(--navy);
   color: white;
   padding: 20px;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.7;
   border-radius: 5px;
   z-index: 60;
@@ -1547,7 +1547,7 @@ a {
   margin-right: -8px;
 }
 .finder-form > p:first-child {
-  font-size: 12px;
+  font-size: 14px;
   color: #6a8292;
   margin-bottom: 25px;
 }
@@ -1558,7 +1558,7 @@ a {
 }
 .finder-form legend,
 .finder-select {
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   margin-bottom: 12px;
 }
@@ -1576,7 +1576,7 @@ a {
   background: white;
   border-radius: 3px;
   padding: 18px 8px;
-  font-size: 11px;
+  font-size: 14px;
 }
 .finder-types button.selected {
   background: #eef3f7;
@@ -1597,7 +1597,7 @@ a {
   border: 1px solid #dae3e9;
   border-radius: 3px;
   background: white;
-  font-size: 12px;
+  font-size: 14px;
   color: #425f74;
 }
 .finder-result {
@@ -1605,7 +1605,7 @@ a {
   gap: 9px;
   align-items: center;
   color: #427c6d;
-  font-size: 11px;
+  font-size: 14px;
   margin: 25px 0 18px;
 }
 .finder-form > .button {
@@ -1618,7 +1618,7 @@ a {
 .comparison {
   width: 100%;
   border-collapse: collapse;
-  font-size: 12px;
+  font-size: 14px;
   min-width: 550px;
 }
 .comparison th,
@@ -1642,11 +1642,11 @@ a {
   margin: auto auto 18px;
 }
 .comparison thead th a {
-  font-size: 12px;
+  font-size: 14px;
 }
 .comparison tbody th {
   color: #708797;
-  font-size: 11px;
+  font-size: 14px;
 }
 .comparison tbody tr:nth-child(odd) {
   background: #f3f6f8;
@@ -1713,11 +1713,11 @@ a {
   }
   .hero-buttons .button {
     gap: 18px;
-    font-size: 12px;
+    font-size: 14px;
     padding-inline: 17px;
   }
   .hero-secondary {
-    font-size: 11px;
+    font-size: 14px;
     gap: 12px;
   }
   .hero-controls {
@@ -1728,10 +1728,10 @@ a {
     gap: 10px;
   }
   .benefit-grid span {
-    font-size: 11px;
+    font-size: 14px;
   }
   .benefit-grid small {
-    font-size: 9px;
+    font-size: 14px;
   }
   .product-grid {
     gap: 17px;
@@ -1802,10 +1802,10 @@ a {
   }
   .navigation {
     gap: 18px;
-    font-size: 11px;
+    font-size: 14px;
   }
   .header-actions .button {
-    font-size: 10px;
+    font-size: 14px;
     padding-inline: 12px;
     gap: 10px;
     min-height: 39px;
@@ -1817,14 +1817,14 @@ a {
     padding-top: 48px;
   }
   .hero-intro {
-    font-size: 10px;
+    font-size: 14px;
     gap: 8px;
   }
   .hero h1 {
     font-size: 80px;
   }
   .hero-copy > p {
-    font-size: 12px;
+    font-size: 14px;
   }
   .hero-product {
     width: 350px;
@@ -1844,12 +1844,12 @@ a {
     flex-wrap: wrap;
   }
   .hero-buttons .button {
-    font-size: 11px;
+    font-size: 14px;
     padding: 14px;
     min-height: 47px;
   }
   .hero-secondary {
-    font-size: 10px;
+    font-size: 14px;
   }
   .hero-proof {
     margin-top: 25px;
@@ -1862,7 +1862,7 @@ a {
     flex-wrap: wrap;
   }
   .hero-controls button {
-    font-size: 9px;
+    font-size: 14px;
   }
   .benefit-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1874,10 +1874,10 @@ a {
     padding-left: 0;
   }
   .benefit-grid span {
-    font-size: 12px;
+    font-size: 14px;
   }
   .benefit-grid small {
-    font-size: 10px;
+    font-size: 14px;
   }
   .section {
     padding-block: 65px;
@@ -1901,10 +1901,10 @@ a {
   .product-card-body > p,
   .product-type,
   .product-card-bottom {
-    font-size: 11px;
+    font-size: 14px;
   }
   .product-series {
-    font-size: 10px;
+    font-size: 14px;
   }
   .applications {
     gap: 18px;
@@ -1955,7 +1955,7 @@ a {
     display: none;
   }
   .footer-bottom {
-    font-size: 8px;
+    font-size: 14px;
   }
   .catalog-toolbar {
     align-items: stretch;
@@ -1963,7 +1963,7 @@ a {
     gap: 20px;
   }
   .segment-tabs button {
-    font-size: 12px;
+    font-size: 14px;
     padding: 12px 15px;
   }
   .search-input {
@@ -1986,16 +1986,16 @@ a {
     font-size: 60px;
   }
   .detail-copy > p {
-    font-size: 12px;
+    font-size: 14px;
   }
   .detail-quick-specs {
     gap: 7px;
   }
   .detail-quick-specs strong {
-    font-size: 12px;
+    font-size: 14px;
   }
   .detail-copy .button {
-    font-size: 11px;
+    font-size: 14px;
     gap: 12px;
     padding: 14px;
   }
@@ -2019,7 +2019,7 @@ a {
     margin: auto;
   }
   .technology-item p {
-    font-size: 13px;
+    font-size: 14px;
   }
   .about-grid {
     gap: 35px;
@@ -2036,7 +2036,7 @@ a {
     width: calc(100% - 40px);
   }
   .announcement {
-    font-size: 9px;
+    font-size: 14px;
   }
   .announcement .shell {
     min-height: 28px;
@@ -2108,7 +2108,7 @@ a {
   }
   .hero-intro {
     margin-bottom: 20px;
-    font-size: 10px;
+    font-size: 14px;
   }
   .hero h1 {
     font-size: 78px;
@@ -2116,7 +2116,7 @@ a {
     letter-spacing: -0.7px;
   }
   .hero-copy > p {
-    font-size: 12px;
+    font-size: 14px;
     margin-top: 22px;
     max-width: 330px;
   }
@@ -2125,13 +2125,13 @@ a {
     gap: 24px;
   }
   .hero-buttons .button {
-    font-size: 11px;
+    font-size: 14px;
     padding: 15px 17px;
     min-height: 48px;
     gap: 20px;
   }
   .hero-secondary {
-    font-size: 11px;
+    font-size: 14px;
   }
   .hero-proof {
     display: none;
@@ -2168,7 +2168,7 @@ a {
     font-size: 14px;
   }
   .hero-product-info span {
-    font-size: 9px;
+    font-size: 14px;
   }
   .hero-product-info > a {
     height: 35px;
@@ -2180,11 +2180,11 @@ a {
     gap: 23px;
   }
   .hero-controls button {
-    font-size: 9px;
+    font-size: 14px;
   }
   .hero-bottom {
     min-height: 42px;
-    font-size: 8px;
+    font-size: 14px;
   }
   .hero-bottom a {
     gap: 6px;
@@ -2203,10 +2203,10 @@ a {
     height: 22px;
   }
   .benefit-grid span {
-    font-size: 10px;
+    font-size: 14px;
   }
   .benefit-grid small {
-    font-size: 8px;
+    font-size: 14px;
     line-height: 1.7;
     margin-top: 5px;
     max-width: 125px;
@@ -2227,14 +2227,14 @@ a {
     font-size: 40px;
   }
   .section-kicker {
-    font-size: 10px;
+    font-size: 14px;
     margin-bottom: 12px;
   }
   .section-heading > div:last-child > p {
     display: none;
   }
   .underlined-link {
-    font-size: 11px;
+    font-size: 14px;
     gap: 18px;
   }
   .product-grid {
@@ -2246,7 +2246,7 @@ a {
   .product-series {
     left: 10px;
     top: 12px;
-    font-size: 8px;
+    font-size: 14px;
   }
   .compare-toggle {
     top: 8px;
@@ -2257,17 +2257,17 @@ a {
   .volume-tag {
     left: 10px;
     bottom: 9px;
-    font-size: 8px;
+    font-size: 14px;
     padding: 3px 5px;
   }
   .product-card-body {
     padding-top: 14px;
   }
   .product-type {
-    font-size: 9px;
+    font-size: 14px;
   }
   .product-title h3 {
-    font-size: 13px;
+    font-size: 14px;
     letter-spacing: -0.25px;
   }
   .product-title {
@@ -2278,11 +2278,11 @@ a {
     width: 15px;
   }
   .product-card-body > p {
-    font-size: 8px;
+    font-size: 14px;
     line-height: 1.7;
   }
   .product-card-bottom {
-    font-size: 8px;
+    font-size: 14px;
     gap: 5px;
     margin-top: 10px;
     padding-top: 10px;
@@ -2320,13 +2320,13 @@ a {
     min-height: 370px;
   }
   .engineering-copy > p {
-    font-size: 12px;
+    font-size: 14px;
   }
   .engineering-points {
     gap: 14px;
   }
   .engineering-points span {
-    font-size: 11px;
+    font-size: 14px;
   }
   .finder-banner {
     padding-block: 35px;
@@ -2340,11 +2340,11 @@ a {
     font-size: 36px;
   }
   .finder-banner p {
-    font-size: 11px;
+    font-size: 14px;
     margin-top: 9px;
   }
   .finder-banner .button {
-    font-size: 11px;
+    font-size: 14px;
     padding: 14px 19px;
     min-height: 48px;
   }
@@ -2369,7 +2369,7 @@ a {
     flex-wrap: wrap;
     gap: 15px;
     padding-block: 20px;
-    font-size: 8px;
+    font-size: 14px;
   }
   .footer-bottom > span:nth-child(2) {
     order: 3;
@@ -2380,7 +2380,7 @@ a {
     padding-bottom: 35px;
   }
   .breadcrumbs {
-    font-size: 9px;
+    font-size: 14px;
     margin-bottom: 24px;
     gap: 7px;
   }
@@ -2388,7 +2388,7 @@ a {
     font-size: 43px;
   }
   .page-intro p {
-    font-size: 11px;
+    font-size: 14px;
     margin-top: 17px;
   }
   .catalog-section {
@@ -2400,14 +2400,14 @@ a {
   }
   .segment-tabs button {
     padding: 11px 9px;
-    font-size: 9px;
+    font-size: 14px;
     gap: 5px;
     flex: 1;
     justify-content: center;
     white-space: nowrap;
   }
   .segment-tabs button span {
-    font-size: 8px;
+    font-size: 14px;
   }
   .catalog-toolbar {
     padding-bottom: 20px;
@@ -2428,7 +2428,7 @@ a {
   .filter-row select {
     width: 100%;
     padding: 10px 6px;
-    font-size: 9px;
+    font-size: 14px;
   }
   .clear-filters {
     grid-column: 2;
@@ -2442,11 +2442,11 @@ a {
     margin: 0;
   }
   .results-caption {
-    font-size: 9px;
+    font-size: 14px;
     margin-bottom: 22px;
   }
   .results-caption > span:last-child {
-    font-size: 8px;
+    font-size: 14px;
     gap: 5px;
   }
   .results-caption svg {
@@ -2476,13 +2476,13 @@ a {
     font-size: 68px;
   }
   .detail-copy .section-kicker {
-    font-size: 11px;
+    font-size: 14px;
   }
   .detail-formulation {
-    font-size: 12px;
+    font-size: 14px;
   }
   .detail-copy > p {
-    font-size: 12px;
+    font-size: 14px;
   }
   .detail-quick-specs {
     margin-block: 23px;
@@ -2493,11 +2493,11 @@ a {
   }
   .detail-copy .button {
     padding: 16px 20px;
-    font-size: 12px;
+    font-size: 14px;
     gap: 17px;
   }
   .download-button {
-    font-size: 11px;
+    font-size: 14px;
   }
   .detail-information {
     grid-template-columns: 1fr;
@@ -2510,7 +2510,7 @@ a {
     margin-bottom: 20px;
   }
   .feature-list li {
-    font-size: 11px;
+    font-size: 14px;
   }
   .technical-table {
     margin-top: 35px;
@@ -2519,7 +2519,7 @@ a {
     font-size: 18px;
   }
   .technical-table dl > div {
-    font-size: 10px;
+    font-size: 14px;
     padding: 13px 10px;
     gap: 15px;
   }
@@ -2547,13 +2547,13 @@ a {
     gap: 20px;
   }
   .viscosity-columns h2 {
-    font-size: 12px;
+    font-size: 14px;
   }
   .viscosity-columns p {
-    font-size: 10px;
+    font-size: 14px;
   }
   .viscosity-explainer .small-note {
-    font-size: 9px;
+    font-size: 14px;
   }
   .technology-text > h2 {
     margin-bottom: 25px;
@@ -2562,7 +2562,7 @@ a {
     gap: 14px;
   }
   .technology-item p {
-    font-size: 11px;
+    font-size: 14px;
   }
   .faq-section {
     padding-bottom: 50px;
@@ -2572,18 +2572,18 @@ a {
     margin-bottom: 23px;
   }
   .faq-section summary {
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.6;
   }
   .faq-section details p {
-    font-size: 11px;
+    font-size: 14px;
   }
   .about-grid {
     grid-template-columns: 1fr;
     gap: 30px;
   }
   .about-grid p {
-    font-size: 12px;
+    font-size: 14px;
     margin-top: 20px;
   }
   .about-product img {
@@ -2601,14 +2601,14 @@ a {
     font-size: 16px;
   }
   .about-values p {
-    font-size: 11px;
+    font-size: 14px;
     max-width: 300px;
   }
   .source-note {
     padding-block: 40px 50px;
   }
   .source-note p {
-    font-size: 11px;
+    font-size: 14px;
   }
   .compare-bar {
     bottom: 12px;
@@ -2620,13 +2620,13 @@ a {
     display: none;
   }
   .compare-bar > span strong {
-    font-size: 10px;
+    font-size: 14px;
   }
   .compare-bar > span small {
-    font-size: 8px;
+    font-size: 14px;
   }
   .compare-bar .button {
-    font-size: 10px;
+    font-size: 14px;
     min-height: 38px;
     gap: 10px;
     padding: 9px 12px;
@@ -2646,10 +2646,10 @@ a {
     font-size: 29px;
   }
   .finder-form > p:first-child {
-    font-size: 11px;
+    font-size: 14px;
   }
   .finder-types button {
-    font-size: 10px;
+    font-size: 14px;
     padding: 16px 8px;
     gap: 8px;
   }
@@ -2657,7 +2657,7 @@ a {
     width: 20px;
   }
   .finder-form > .button {
-    font-size: 12px;
+    font-size: 14px;
     padding-inline: 18px;
   }
   .toast {
@@ -2665,7 +2665,7 @@ a {
     left: 12px;
     bottom: 95px;
     max-width: none;
-    font-size: 11px;
+    font-size: 14px;
   }
   .not-found {
     margin-block: 35px;
@@ -2677,7 +2677,7 @@ a {
     font-size: 20px;
   }
   .empty-state p {
-    font-size: 11px;
+    font-size: 14px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
