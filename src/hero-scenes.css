@@ -3,9 +3,9 @@ html[data-theme="dark"] .hero-photo-display {
   position: relative;
   min-height: 660px;
   padding: 0;
-  margin: 0;
+  margin: 24px 0 0;
   overflow: hidden;
-  border-radius: 0;
+  border-radius: 6px;
   background: #173247;
   color: #fff;
 }
