@@ -1236,6 +1236,29 @@ function About() {
           </p>
         </div>
       </section>
+      <section className="label-contacts shell" aria-labelledby="label-contacts-heading">
+        <div className="label-contacts-heading">
+          <span className="section-kicker">{t("Yorliqdagi ma’lumotlar")}</span>
+          <h2 id="label-contacts-heading">{t("Kompaniyalar va aloqa")}</h2>
+          <p>{t("Quyidagi ma’lumotlar taqdim etilgan TERZO mahsuloti yorlig‘idan olingan.")}</p>
+        </div>
+        <div className="label-contacts-grid">
+          <address className="label-contact-card">
+            <h3>GUANGDONG ORUN PETROCHEMICAL CO., LTD</h3>
+            <p>Singapore Business Center</p>
+            <p>9 Kaki Bukit Road 2 #04-16, Singapore</p>
+            <a href="http://www.terzolubricant.com" target="_blank" rel="noreferrer">
+              www.terzolubricant.com <ExternalLink size={16} />
+            </a>
+            <a href="mailto:sale@terzo-tech.com">sale@terzo-tech.com</a>
+          </address>
+          <address className="label-contact-card">
+            <h3>ORUN ENERGY TECHNOLOGY (HK) CO., LTD</h3>
+            <p>Room D5, 5th Floor, Jiyi Factory Building</p>
+            <p>59 Jiyi Street, Kwun Tong, Hong Kong</p>
+          </address>
+        </div>
+      </section>
       <section className="source-note shell">
         <h2>{t("Katalog haqida")}</h2>
         <p>

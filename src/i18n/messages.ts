@@ -1,4 +1,10 @@
 export const messages: Record<string, readonly [string, string]> = {
+  "Yorliqdagi ma’lumotlar": ["Information on the label", "Информация на этикетке"],
+  "Kompaniyalar va aloqa": ["Companies and contacts", "Компании и контакты"],
+  "Quyidagi ma’lumotlar taqdim etilgan TERZO mahsuloti yorlig‘idan olingan.": [
+    "The following details are taken from the supplied TERZO product label.",
+    "Следующие данные взяты с предоставленной этикетки продукта TERZO.",
+  ],
   "REGOL 20W-50 Semi-Synthetic Motor Oil": [
     "REGOL 20W-50 Semi-Synthetic Motor Oil",
     "REGOL 20W-50 — полусинтетическое масло",

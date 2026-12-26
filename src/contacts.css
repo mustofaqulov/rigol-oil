@@ -1,0 +1,70 @@
+.label-contacts {
+  padding-block: 70px;
+}
+
+.label-contacts-heading {
+  max-width: 680px;
+  margin-bottom: 28px;
+}
+
+.label-contacts h2 {
+  font-family: var(--display);
+  font-size: clamp(32px, 3.5vw, 46px);
+  line-height: 1.12;
+  color: var(--navy);
+}
+
+.label-contacts-heading p {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.label-contacts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.label-contact-card {
+  min-width: 0;
+  padding: 28px;
+  background: var(--pale);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-style: normal;
+}
+
+.label-contact-card h3 {
+  color: var(--navy);
+  font-size: 18px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.label-contact-card p,
+.label-contact-card a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.label-contact-card a {
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.label-contact-card a:hover { color: var(--red); }
+
+@media (max-width: 700px) {
+  .label-contacts { padding-block: 48px; }
+  .label-contacts-grid { grid-template-columns: 1fr; }
+  .label-contact-card { padding: 22px; }
+}
