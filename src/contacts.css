@@ -62,6 +62,9 @@
 }
 
 .label-contact-card a:hover { color: var(--red); }
+.label-contact-card p { display: block; }
+.label-contact-card a span { min-width: 0; overflow-wrap: anywhere; }
+.label-contact-card strong { color: var(--navy); font-weight: 700; }
 
 @media (max-width: 700px) {
   .label-contacts { padding-block: 48px; }

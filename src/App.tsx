@@ -1245,12 +1245,12 @@ function About() {
         <div className="label-contacts-grid">
           <address className="label-contact-card">
             <h3>GUANGDONG ORUN PETROCHEMICAL CO., LTD</h3>
-            <p>Singapore Business Center</p>
-            <p>9 Kaki Bukit Road 2 #04-16, Singapore</p>
+            <p>(Singapore Business Center)</p>
+            <p><strong>Add:</strong> 9 kaki Bukit Road 2 #04-16 Singapore</p>
             <a href="http://www.terzolubricant.com" target="_blank" rel="noreferrer">
-              www.terzolubricant.com <ExternalLink size={16} />
+              <span><strong>Net:</strong> http://www.terzolubricant.com</span> <ExternalLink size={16} />
             </a>
-            <a href="mailto:sale@terzo-tech.com">sale@terzo-tech.com</a>
+            <a href="mailto:sale@terzo-tech.com"><span><strong>Email:</strong> sale@terzo-tech.com</span></a>
           </address>
           <address className="label-contact-card">
             <h3>ORUN ENERGY TECHNOLOGY (HK) CO., LTD</h3>
