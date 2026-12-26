@@ -119,10 +119,7 @@ export function Select({
               className={i === active ? "highlighted" : ""}
               onMouseEnter={() => setActive(i)}
               onMouseDown={(e) => e.preventDefault()}
-              onClick={(e) => {
-                e.preventDefault();
-                choose(i);
-              }}
+              onClick={() => choose(i)}
             >
               <span>{o.label}</span>
               {o.value === value && <Check size={17} />}
