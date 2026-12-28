@@ -17,7 +17,6 @@ import {
   Plus,
   Scale,
   Download,
-  ExternalLink,
   Flame,
   MoveRight,
   Moon,
@@ -1209,7 +1208,7 @@ function About() {
           <h3>{t("Ochiq ma’lumot")}</h3>
           <p>
             {t(
-              "Asl katalogga havolalar, ko‘rsatilgan standartlar va yonma-yon taqqoslash.",
+              "Ko‘rsatilgan standartlar va mahsulotlarni yonma-yon taqqoslash.",
             )}{" "}
           </p>
         </div>
@@ -1234,10 +1233,6 @@ function About() {
             <h3>GUANGDONG ORUN PETROCHEMICAL CO., LTD</h3>
             <p>(Singapore Business Center)</p>
             <p><strong>Add:</strong> 9 kaki Bukit Road 2 #04-16 Singapore</p>
-            <a href="http://www.terzolubricant.com" target="_blank" rel="noreferrer">
-              <span><strong>Net:</strong> http://www.terzolubricant.com</span> <ExternalLink size={16} />
-            </a>
-            <a href="mailto:sale@terzo-tech.com"><span><strong>Email:</strong> sale@terzo-tech.com</span></a>
           </address>
           <address className="label-contact-card">
             <h3>ORUN ENERGY TECHNOLOGY (HK) CO., LTD</h3>

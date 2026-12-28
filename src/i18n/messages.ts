@@ -504,10 +504,10 @@ export const messages: Record<string, readonly [string, string]> = {
     "Индивидуальные формулы с учётом износа, температуры и повседневных нагрузок.",
   ],
   "Ochiq ma’lumot": ["Transparent information", "Открытая информация"],
-  "Asl katalogga havolalar, ko‘rsatilgan standartlar va yonma-yon taqqoslash.":
+  "Ko‘rsatilgan standartlar va mahsulotlarni yonma-yon taqqoslash.":
     [
-      "Links to the original catalogue, listed specifications and side-by-side comparison.",
-      "Ссылки на исходный каталог, заявленные спецификации и наглядное сравнение.",
+      "Listed specifications and side-by-side product comparison.",
+      "Заявленные спецификации и наглядное сравнение товаров.",
     ],
   "Vazifaga mos tanlov": [
     "A choice for your application",
