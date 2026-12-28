@@ -14,7 +14,6 @@ export type Product = {
   formulation: string;
   series: string;
   slug: string;
-  sourceUrl: string;
 };
 const descriptions = [
   "Benzin va dizel dvigatellari uchun yarim sintetik moy. Yoshi katta va ko‘p masofa bosib o‘tgan avtomobillar uchun.",
@@ -71,6 +70,5 @@ export const products: Product[] = sourceProducts.map((p, i) => ({
       : "To‘liq sintetik",
   series: i >= 6 ? "Premium" : "Motor oil",
   slug: `${p.viscosity.toLowerCase()}-${i >= 6 ? "premium" : p.type}`,
-  sourceUrl: `https://www.regol-oil.com/product/${p.id}`,
 }));
 export const featured = [products[4], products[3], products[2], products[6]];

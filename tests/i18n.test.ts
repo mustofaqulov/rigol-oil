@@ -135,7 +135,6 @@ test("downloaded specifications follow the selected language and preserve techni
     type: "passenger",
     standards: ["API SP", "ILSAC GF-6A"],
     features: ["Dvigatel tozaligi"],
-    sourceUrl: "https://www.regol-oil.com/product/6798f1397556015e5b28c348",
   };
   const ru = buildSpecificationText(p, (key, values) =>
     translate("ru", key, values),
@@ -150,6 +149,8 @@ test("downloaded specifications follow the selected language and preserve techni
   );
   assert.match(en, /Viscosity: 5W-30/);
   assert.match(en, /Engine cleanliness/);
+  assert.doesNotMatch(en, /https?:\/\//);
+  assert.doesNotMatch(ru, /https?:\/\//);
 });
 test("invalid saved preferences are rejected", () => {
   assert.ok(isLanguage("uz") && isLanguage("en") && isLanguage("ru"));

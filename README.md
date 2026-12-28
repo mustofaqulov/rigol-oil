@@ -43,7 +43,7 @@ npm run preview
 
 ## Ma’lumot manbalari
 
-2026-12-15 kuni https://www.regol-oil.com/home, `/about`, `/products` va mahsulot ma’lumotlari o‘rganildi. Har bir mahsulot sahifasida o‘zining asl manbasiga havola bor. Batafsil manba xaritasi: [docs/SOURCES.md](docs/SOURCES.md).
+2026-12-15 kuni REGOL brendi, katalogi va mahsulot ma’lumotlari o‘rganildi. Manbalar tavsifi: [docs/SOURCES.md](docs/SOURCES.md).
 
 Sayt brendi buyurtma bo‘yicha **Rigol Oil**. Mahsulotlarning **REGOL** nomi saqlangan. Foydalanuvchi bergan 8 ta qadoq rasmi WebP formatida optimallashtirilgan. Bu repozitoriy uchinchi tomon tasvirlari yoki savdo belgilariga egalik huquqini da’vo qilmaydi.
 

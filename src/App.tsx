@@ -293,13 +293,7 @@ function App() {
           <span>© {new Date().getFullYear()} Rigol Oil</span>
           <span>
             {t("Mahsulot ma’lumotlari:")}{" "}
-            <a
-              href="https://www.regol-oil.com/products"
-              target="_blank"
-              rel="noreferrer"
-            >
-              {t("REGOL katalogi")} <ExternalLink size={11} />
-            </a>
+            {t("REGOL katalogi")}
           </span>
           <a href="#/katalog">
             {t("Harakat davom etadi.")} <ArrowUpRight size={14} />
@@ -999,14 +993,6 @@ function ProductDetail({
               "Standartlar manbada keltirilganidek berilgan; alohida sertifikat yoki rasmiy OEM tasdig‘i sifatida talqin qilinmaydi.",
             )}{" "}
           </p>
-          <a
-            className="underlined-link source-link"
-            href={p.sourceUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {t("Manbadagi mahsulot sahifasi")} <ExternalLink size={15} />
-          </a>
         </section>
       </div>
       <div className="technical-table">
@@ -1159,7 +1145,7 @@ function Technology({ openFinder }: { openFinder: () => void }) {
           ],
           [
             "Katalogdagi standartlar qayerdan olingan?",
-            "Mahsulot xususiyatlari va standartlar regol-oil.com katalogidan olingan. Har bir mahsulot sahifasida asl manbaga havola bor. Katalog ma’lumotlari sertifikat yoki rasmiy texnik pasport o‘rnini bosmaydi.",
+            "Mahsulot xususiyatlari va standartlar REGOL katalogi asosida berilgan. Katalog ma’lumotlari sertifikat yoki rasmiy texnik pasport o‘rnini bosmaydi.",
           ],
         ].map(([q, a]) => (
           <FaqItem key={q} question={t(q)} answer={t(a)} />
@@ -1268,14 +1254,6 @@ function About() {
             "Saytdagi mahsulot tavsiflari REGOL katalogi asosida o‘zbek, ingliz va rus tillariga moslashtirilgan. Qadoq rasmlarida ishlab chiqaruvchining asl REGOL nomi saqlangan. Narx, ombor qoldig‘i va rasmiy distribyutorlik maqomi bu katalogda ko‘rsatilmagan.",
           )}{" "}
         </p>
-        <a
-          href="https://www.regol-oil.com/about"
-          className="underlined-link"
-          target="_blank"
-          rel="noreferrer"
-        >
-          {t("REGOL haqida asl ma’lumot")} <ExternalLink size={16} />
-        </a>
       </section>
     </>
   );

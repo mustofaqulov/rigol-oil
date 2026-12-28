@@ -8,7 +8,6 @@ type SpecificationProduct = {
   type: string;
   standards: string[];
   features: string[];
-  sourceUrl: string;
 };
 export function buildSpecificationText(
   p: SpecificationProduct,
@@ -31,7 +30,7 @@ export function buildSpecificationText(
     `${t("Xususiyatlar")}:`,
     ...p.features.map((f) => t(f)),
     "",
-    `${t("Manba")}: ${p.sourceUrl}`,
+    `${t("Manba")}: ${t("REGOL katalogi")}`,
     `${t("O‘rganilgan sana")}: 2026-12-15`,
     "",
     t(

@@ -458,10 +458,10 @@ export const messages: Record<string, readonly [string, string]> = {
     "Where do the catalogue specifications come from?",
     "Откуда взяты спецификации в каталоге?",
   ],
-  "Mahsulot xususiyatlari va standartlar regol-oil.com katalogidan olingan. Har bir mahsulot sahifasida asl manbaga havola bor. Katalog ma’lumotlari sertifikat yoki rasmiy texnik pasport o‘rnini bosmaydi.":
+  "Mahsulot xususiyatlari va standartlar REGOL katalogi asosida berilgan. Katalog ma’lumotlari sertifikat yoki rasmiy texnik pasport o‘rnini bosmaydi.":
     [
-      "Product properties and specifications come from the regol-oil.com catalogue. Each product page links to the original source. Catalogue information does not replace a certificate or an official technical data sheet.",
-      "Свойства и спецификации взяты из каталога regol-oil.com. На странице каждого товара есть ссылка на источник. Каталог не заменяет сертификат или официальный технический паспорт.",
+      "Product properties and specifications are based on the REGOL catalogue. Catalogue information does not replace a certificate or an official technical data sheet.",
+      "Свойства и спецификации приведены на основе каталога REGOL. Каталог не заменяет сертификат или официальный технический паспорт.",
     ],
   "Harakatga bo‘lgan ishonch.": [
     "Confidence in motion.",

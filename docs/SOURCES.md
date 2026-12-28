@@ -4,10 +4,10 @@ O‘rganilgan sana: 2026-12-15.
 
 | Qism | Manba | Saytda ishlatilishi |
 |---|---|---|
-| Asosiy brend yo‘nalishi | https://www.regol-oil.com/home | Dvigatel himoyasi va yengil avtomobil segmenti |
-| Brend va texnologiya | https://www.regol-oil.com/about | Qo‘shimchalar, himoya va samaradorlik mavzulari |
-| 8 ta mahsulot katalogi | https://www.regol-oil.com/products | Nomlar, qovushqoqlik, qadoq, standartlar, xususiyatlar |
-| Mahsulotlar | `https://www.regol-oil.com/product/{id}` | Har bir sahifadagi manba havolasi |
+| Asosiy brend yo‘nalishi | REGOL bosh sahifasi | Dvigatel himoyasi va yengil avtomobil segmenti |
+| Brend va texnologiya | REGOL brend tavsifi | Qo‘shimchalar, himoya va samaradorlik mavzulari |
+| 8 ta mahsulot katalogi | REGOL katalogi | Nomlar, qovushqoqlik, qadoq, standartlar, xususiyatlar |
+| Mahsulotlar | REGOL mahsulot sahifalari | Mahsulot texnik ma’lumotlari |
 | Qadoq tasvirlari | Foydalanuvchi taqdim etgan rasmlar | Lokal WebP nusxalar |
 
 `source-products.json` manbaning mahsulot ma’lumotlarini saqlaydi; asl saytning dasturiy kodi yoki dizayni ko‘chirilmagan. O‘zbekcha tavsiflar `products.ts` da, funksional sayt mustaqil yozilgan.
