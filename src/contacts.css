@@ -66,6 +66,17 @@
 .label-contact-card a span { min-width: 0; overflow-wrap: anywhere; }
 .label-contact-card strong { color: var(--navy); font-weight: 700; }
 
+.made-in-china {
+  color: var(--navy);
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+}
+.hero-copy .made-in-china { margin: -8px 0 20px; }
+.label-contacts .made-in-china { margin-top: 24px; }
+
 @media (max-width: 700px) {
   .label-contacts { padding-block: 48px; }
   .label-contacts-grid { grid-template-columns: 1fr; }

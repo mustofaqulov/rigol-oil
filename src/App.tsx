@@ -425,6 +425,7 @@ function Home({
               <span className="red-line" />
               {t("Dvigatelga e’tibor. Yo‘lga ishonch.")}{" "}
             </div>
+            <div className="made-in-china">MADE IN CHINA</div>
             <h1>
               {t("Har bir")} <br />
               {t("kilometrda")} <br />
@@ -1258,6 +1259,7 @@ function About() {
             <p>59 Jiyi Street, Kwun Tong, Hong Kong</p>
           </address>
         </div>
+        <div className="made-in-china">MADE IN CHINA</div>
       </section>
       <section className="source-note shell">
         <h2>{t("Katalog haqida")}</h2>
