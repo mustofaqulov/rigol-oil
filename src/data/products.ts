@@ -8,7 +8,7 @@ export type Product = {
   volume: string;
   description: string;
   image: string;
-  detailImage?: string;
+  galleryImages?: string[];
   viscosity: string;
   additive: string;
   source: string;

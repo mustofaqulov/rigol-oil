@@ -9,7 +9,7 @@ Dastlabki katalog o‘rganilgan sana: 2026-12-15.
 | 8 ta mahsulot katalogi | REGOL katalogi | Nomlar, qovushqoqlik, qadoq, standartlar, xususiyatlar |
 | Mahsulotlar | REGOL mahsulot sahifalari | Mahsulot texnik ma’lumotlari |
 | Qadoq tasvirlari | Foydalanuvchi taqdim etgan rasmlar | Lokal WebP nusxalar |
-| 4 ta 20L dizel moyi | Foydalanuvchi taqdim etgan 8 ta qadoq rasmi | Nomi, hajmi, tarkibi va yorliqdagi API CI-4 / ACEA E7 yozuvlari |
+| 4 ta 20L dizel moyi | Foydalanuvchi taqdim etgan 12 ta qadoq rasmi | Nomi, hajmi, tarkibi va yorliqdagi API CI-4 / ACEA E7 yozuvlari |
 
 `source-products.json` dastlabki sakkizta mahsulot ma’lumotini, `supplied-diesel-products.json` esa taqdim etilgan yangi rasmlardagi to‘rtta 20L mahsulotni saqlaydi. Asl saytning dasturiy kodi yoki dizayni ko‘chirilmagan; funksional sayt mustaqil yozilgan.
 

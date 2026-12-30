@@ -5,8 +5,12 @@
     "type": "diesel",
     "volume": "20L",
     "description": "Yuk avtomobillari va tijorat dizel dvigatellari uchun yarim sintetik moy.",
-    "image": "images/diesel-10w40-20l.webp",
-    "detailImage": "images/diesel-10w40-20l-bg.webp",
+    "image": "images/diesel-10w40-20l-new.webp",
+    "galleryImages": [
+      "images/diesel-10w40-20l-new.webp",
+      "images/diesel-10w40-20l.webp",
+      "images/diesel-10w40-20l-bg.webp"
+    ],
     "viscosity": "10W-40",
     "additive": "Italiya",
     "source": "Taqdim etilgan mahsulot yorlig‘i",
@@ -22,8 +26,12 @@
     "type": "diesel",
     "volume": "20L",
     "description": "Og‘ir yuklama ostida ishlaydigan dizel dvigatellari uchun mineral asosli moy.",
-    "image": "images/diesel-15w40-20l.webp",
-    "detailImage": "images/diesel-15w40-20l-bg.webp",
+    "image": "images/diesel-15w40-20l-new.webp",
+    "galleryImages": [
+      "images/diesel-15w40-20l-new.webp",
+      "images/diesel-15w40-20l.webp",
+      "images/diesel-15w40-20l-bg.webp"
+    ],
     "viscosity": "15W-40",
     "additive": "Italiya",
     "source": "Taqdim etilgan mahsulot yorlig‘i",
@@ -39,8 +47,12 @@
     "type": "diesel",
     "volume": "20L",
     "description": "Yuqori yuklama ostidagi dizel dvigatellari uchun yuqori qovushqoqlikdagi moy.",
-    "image": "images/diesel-20w50-20l.webp",
-    "detailImage": "images/diesel-20w50-20l-bg.webp",
+    "image": "images/diesel-20w50-20l-new.webp",
+    "galleryImages": [
+      "images/diesel-20w50-20l-new.webp",
+      "images/diesel-20w50-20l.webp",
+      "images/diesel-20w50-20l-bg.webp"
+    ],
     "viscosity": "20W-50",
     "additive": "Italiya",
     "source": "Taqdim etilgan mahsulot yorlig‘i",
@@ -56,8 +68,12 @@
     "type": "diesel",
     "volume": "20L",
     "description": "Murakkab ish sharoitidagi dizel dvigatellari uchun juda yuqori qovushqoqlikdagi moy.",
-    "image": "images/diesel-25w50-20l.webp",
-    "detailImage": "images/diesel-25w50-20l-bg.webp",
+    "image": "images/diesel-25w50-20l-new.webp",
+    "galleryImages": [
+      "images/diesel-25w50-20l-new.webp",
+      "images/diesel-25w50-20l.webp",
+      "images/diesel-25w50-20l-bg.webp"
+    ],
     "viscosity": "25W-50",
     "additive": "Italiya",
     "source": "Taqdim etilgan mahsulot yorlig‘i",

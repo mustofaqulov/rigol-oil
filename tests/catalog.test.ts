@@ -44,7 +44,11 @@ test("catalog contains eight 4L and four supplied 20L diesel products", () => {
       existsSync(new URL(`../public/${p.type === "diesel" ? p.image : `images/${p.id}.webp`}`, import.meta.url)),
     );
     if (p.type === "diesel") {
-      assert.ok(existsSync(new URL(`../public/${p.detailImage}`, import.meta.url)));
+      assert.equal(p.galleryImages.length, 3);
+      assert.equal(p.galleryImages[0], p.image);
+      for (const image of p.galleryImages) {
+        assert.ok(existsSync(new URL(`../public/${image}`, import.meta.url)));
+      }
       assert.deepEqual(p.standards, ["API CI-4", "ACEA E7"]);
     }
   }

@@ -1,4 +1,5 @@
 export const messages: Record<string, readonly [string, string]> = {
+  "Mahsulot rasmlari": ["Product images", "Изображения товара"],
   "Yorliqdagi ma’lumotlar": ["Information on the label", "Информация на этикетке"],
   "Kompaniyalar va aloqa": ["Companies and contacts", "Компании и контакты"],
   "Quyidagi ma’lumotlar taqdim etilgan TERZO mahsuloti yorlig‘idan olingan.": [

@@ -45,7 +45,7 @@ npm run preview
 
 2026-12-15 kuni REGOL brendi, katalogi va mahsulot ma’lumotlari o‘rganildi. Manbalar tavsifi: [docs/SOURCES.md](docs/SOURCES.md).
 
-Sayt brendi buyurtma bo‘yicha **Rigol Oil**. Mahsulotlarning **REGOL** nomi saqlangan. Foydalanuvchi bergan qadoq rasmlari WebP formatida optimallashtirilgan; 20L mahsulotlarda fonsiz va fonli variantlar ishlatiladi. Bu repozitoriy uchinchi tomon tasvirlari yoki savdo belgilariga egalik huquqini da’vo qilmaydi.
+Sayt brendi buyurtma bo‘yicha **Rigol Oil**. Mahsulotlarning **REGOL** nomi saqlangan. Foydalanuvchi bergan qadoq rasmlari WebP formatida optimallashtirilgan; har bir 20L mahsulotda yangi kanistra rasmi, avvalgi fonsiz va fonli rasmlar galereyada ko‘rsatiladi. Bu repozitoriy uchinchi tomon tasvirlari yoki savdo belgilariga egalik huquqini da’vo qilmaydi.
 
 4L mahsulot standartlari dastlabki katalogdagi holicha berilgan. 20L dizel mahsulotlaridagi API CI-4 va ACEA E7 yozuvlari foydalanuvchi taqdim etgan rasmlardan olindi; ular mustaqil tekshirilgan sertifikat yoki OEM tasdig‘i sifatida ko‘rsatilmaydi. Bir xil qovushqoqlikdagi 4L va 20L mahsulotlar katalogda alohida ko‘rsatiladi.
 

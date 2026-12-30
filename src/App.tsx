@@ -927,6 +927,40 @@ function PageIntro({
     </section>
   );
 }
+function ProductGallery({ product }: { product: Product }) {
+  const { t } = usePreferences();
+  const [selectedImage, setSelectedImage] = useState("");
+  const images = product.galleryImages?.length ? product.galleryImages : [product.image];
+  const currentImage = images.includes(selectedImage) ? selectedImage : images[0];
+
+  return (
+    <div className="detail-gallery">
+      <div className="detail-image">
+        <span className="product-series">{t(product.series)}</span>
+        <img src={asset(currentImage)} alt={`${t(product.name)}, ${product.volume}`} />
+        <span className="detail-image-caption">
+          {t("Asl mahsulot qadog‘i ·")} {product.volume}
+        </span>
+      </div>
+      {images.length > 1 && (
+        <div className="detail-gallery-thumbs" role="group" aria-label={t("Mahsulot rasmlari")}>
+          {images.map((image, index) => (
+            <button
+              type="button"
+              key={image}
+              className={image === currentImage ? "active" : ""}
+              onClick={() => setSelectedImage(image)}
+              aria-pressed={image === currentImage}
+              aria-label={`${t(product.name)}, ${index + 1}/${images.length}`}
+            >
+              <img src={asset(image)} alt="" loading="lazy" />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 function ProductDetail({
   product: p,
   card,
@@ -953,13 +987,7 @@ function ProductDetail({
         </span>
       </div>
       <div className="detail-grid">
-        <div className="detail-image">
-          <span className="product-series">{t(p.series)}</span>
-          <img src={asset(p.detailImage ?? p.image)} alt={`${t(p.name)}, ${p.volume}`} />
-          <span className="detail-image-caption">
-            {t("Asl mahsulot qadog‘i ·")} {p.volume}
-          </span>
-        </div>
+        <ProductGallery product={p} />
         <div className="detail-copy">
           <span className="section-kicker">{t(segment(p.type))}</span>
           <h1>
