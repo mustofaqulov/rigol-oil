@@ -1,4 +1,5 @@
 import sourceProducts from "./source-products.json";
+import suppliedDieselProducts from "./supplied-diesel-products.json";
 
 export type Product = {
   id: string;
@@ -7,8 +8,11 @@ export type Product = {
   volume: string;
   description: string;
   image: string;
+  detailImage?: string;
   viscosity: string;
   additive: string;
+  source: string;
+  sourceDate?: string;
   standards: string[];
   features: string[];
   formulation: string;
@@ -59,16 +63,19 @@ const featureTranslations: Record<string, string> = {
   "Fuel saving": "Yonilg‘i tejamkorligi",
   "Modern engine compatible": "Zamonaviy dvigatellar uchun",
 };
-export const products: Product[] = sourceProducts.map((p, i) => ({
-  ...p,
-  description: descriptions[i],
-  image: `images/${p.id}.webp`,
-  features: p.features.map((f) => featureTranslations[f] || f),
-  formulation:
-    i < 3
-      ? "Yarim sintetik"
-      : "To‘liq sintetik",
-  series: i >= 6 ? "Premium" : "Motor oil",
-  slug: `${p.viscosity.toLowerCase()}-${i >= 6 ? "premium" : p.type}`,
-}));
-export const featured = [products[4], products[3], products[2], products[6]];
+export const products: Product[] = [
+  ...sourceProducts.map((p, i) => ({
+    ...p,
+    description: descriptions[i],
+    image: `images/${p.id}.webp`,
+    additive: "Germaniya",
+    source: "REGOL katalogi",
+    sourceDate: "2026-12-15",
+    features: p.features.map((f) => featureTranslations[f] || f),
+    formulation: i < 3 ? "Yarim sintetik" : "To‘liq sintetik",
+    series: i >= 6 ? "Premium" : "Motor oil",
+    slug: `${p.viscosity.toLowerCase()}-${i >= 6 ? "premium" : p.type}`,
+  })),
+  ...suppliedDieselProducts,
+];
+export const featured = [products[4], products[3], products[6], products[8]];

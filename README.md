@@ -8,7 +8,7 @@ Quyosh/oy tugmasi yorug‘ va qorong‘i mavzularni almashtiradi. Birinchi tashr
 
 Tarjimalar: `src/i18n/messages.ts`. Mavzu uslublari: `src/theme.css`. Avtomatik tekshiruvlar: 12 ta test, jumladan tarjima qamrovi, ruscha son shakllari, filtrlarning barqarorligi va tarjima qilingan TXT fayllari.
 
-O‘zbek tilidagi motor moylari sayti. React, TypeScript va Vite asosida qurilgan. Foydalanuvchi taqdim etgan rasmlarga mos 8 ta mahsulot katalogga kiritilgan; texnik ma’lumotlar dastlabki REGOL katalogidan olingan.
+O‘zbek tilidagi motor moylari sayti. React, TypeScript va Vite asosida qurilgan. Katalogda 8 ta 4L yengil avtomobil moyi va foydalanuvchi taqdim etgan rasmlar asosidagi 4 ta 20L dizel moyi bor.
 
 ## Ishga tushirish
 
@@ -27,7 +27,7 @@ npm run preview
 
 ## Imkoniyatlar
 
-- O‘zbekcha bosh sahifa, katalog, 8 ta mahsulot sahifasi, texnologiya va brend sahifalari.
+- O‘zbekcha bosh sahifa, katalog, 12 ta mahsulot sahifasi, texnologiya va brend sahifalari.
 - Nomi, SAE qovushqoqligi va standart bo‘yicha qidiruv.
 - Qovushqoqlik va tarkib bo‘yicha birgalikda ishlaydigan filtrlar.
 - 2–3 ta mahsulotni yonma-yon taqqoslash.
@@ -39,17 +39,17 @@ npm run preview
 
 ## Tuzilishi
 
-`src/App.tsx` — sahifalar va interaksiyalar. `src/styles.css` — dizayn va responsive holatlar. `src/data/products.ts` — o‘zbekcha tavsiflar. `src/data/source-products.json` — manbada ko‘rsatilgan asl texnik qiymatlar. `src/catalog.ts` — filtr mexanizmi. `public/images/` — optimallashtirilgan rasmlar.
+`src/App.tsx` — sahifalar va interaksiyalar. `src/styles.css` — dizayn va responsive holatlar. `src/data/products.ts` — mahsulotlarni birlashtirish. `src/data/source-products.json` — dastlabki 8 ta mahsulot katalogi. `src/data/supplied-diesel-products.json` — yangi 20L mahsulotlarning yorliqdan olingan ma’lumotlari. `src/catalog.ts` — filtr mexanizmi. `public/images/` — optimallashtirilgan rasmlar.
 
 ## Ma’lumot manbalari
 
 2026-12-15 kuni REGOL brendi, katalogi va mahsulot ma’lumotlari o‘rganildi. Manbalar tavsifi: [docs/SOURCES.md](docs/SOURCES.md).
 
-Sayt brendi buyurtma bo‘yicha **Rigol Oil**. Mahsulotlarning **REGOL** nomi saqlangan. Foydalanuvchi bergan 8 ta qadoq rasmi WebP formatida optimallashtirilgan. Bu repozitoriy uchinchi tomon tasvirlari yoki savdo belgilariga egalik huquqini da’vo qilmaydi.
+Sayt brendi buyurtma bo‘yicha **Rigol Oil**. Mahsulotlarning **REGOL** nomi saqlangan. Foydalanuvchi bergan qadoq rasmlari WebP formatida optimallashtirilgan; 20L mahsulotlarda fonsiz va fonli variantlar ishlatiladi. Bu repozitoriy uchinchi tomon tasvirlari yoki savdo belgilariga egalik huquqini da’vo qilmaydi.
 
-Mahsulot standartlari dastlabki katalogdagi holicha berilgan. Ular mustaqil tekshirilgan OEM tasdig‘i yoki sertifikat sifatida ko‘rsatilmaydi. Yangi rasmlardagi 15W-40 va 20W-50 yorliqlari bilan avvalgi katalogdagi tarkib tavsifi bir biridan farq qiladi; mahsulot ma’lumotlari kelgach, ushbu tavsiflar aniqlashtirilishi kerak.
+4L mahsulot standartlari dastlabki katalogdagi holicha berilgan. 20L dizel mahsulotlaridagi API CI-4 va ACEA E7 yozuvlari foydalanuvchi taqdim etgan rasmlardan olindi; ular mustaqil tekshirilgan sertifikat yoki OEM tasdig‘i sifatida ko‘rsatilmaydi. Bir xil qovushqoqlikdagi 4L va 20L mahsulotlar katalogda alohida ko‘rsatiladi.
 
-Narxlar, telefon, manzil, ombor qoldig‘i va distribyutorlik maqomi berilmagan. Ular o‘ylab topilmadi. Sayt katalog sifatida ishlaydi; savat, to‘lov, buyurtma yuborish yoki serverga bog‘langan forma mavjud emas. Tanlash yordamchisi avtomobil modeli bo‘yicha moslikni kafolatlamaydi.
+Rigol Oil savdo aloqa ma’lumotlari, narxlar, ombor qoldig‘i va distribyutorlik maqomi tasdiqlanmagan. Sayt katalog sifatida ishlaydi; savat, to‘lov, buyurtma yuborish yoki serverga bog‘langan forma mavjud emas. Tanlash yordamchisi texnika modeli bo‘yicha moslikni kafolatlamaydi.
 
 ## Joylashtirish
 

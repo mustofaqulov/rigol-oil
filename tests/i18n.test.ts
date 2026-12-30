@@ -73,6 +73,25 @@ test("all product descriptions and feature labels have both translations", () =>
     ts.forEachChild(node, visit);
   }
   visit(source);
+  const suppliedProducts = JSON.parse(
+    readFileSync(
+      new URL("../src/data/supplied-diesel-products.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  for (const product of suppliedProducts)
+    for (const label of [
+      product.name,
+      product.description,
+      product.additive,
+      product.source,
+      product.formulation,
+      product.series,
+      ...product.features,
+    ]) {
+      assert.ok(messages[label], `Missing supplied product translation: ${label}`);
+      checked++;
+    }
   assert.ok(checked >= 40);
 });
 test("translations preserve interpolation parameters and contain nonempty copy", () => {
@@ -135,6 +154,7 @@ test("downloaded specifications follow the selected language and preserve techni
     type: "passenger",
     standards: ["API SP", "ILSAC GF-6A"],
     features: ["Dvigatel tozaligi"],
+    source: "REGOL katalogi",
   };
   const ru = buildSpecificationText(p, (key, values) =>
     translate("ru", key, values),
@@ -151,6 +171,12 @@ test("downloaded specifications follow the selected language and preserve techni
   assert.match(en, /Engine cleanliness/);
   assert.doesNotMatch(en, /https?:\/\//);
   assert.doesNotMatch(ru, /https?:\/\//);
+  const diesel = buildSpecificationText(
+    { ...p, name: "REGOL 10W-40 Diesel", volume: "20L", source: "Taqdim etilgan mahsulot yorlig‘i" },
+    (key, values) => translate("en", key, values),
+  );
+  assert.match(diesel, /Supplied product label/);
+  assert.match(diesel, /20L/);
 });
 test("invalid saved preferences are rejected", () => {
   assert.ok(isLanguage("uz") && isLanguage("en") && isLanguage("ru"));

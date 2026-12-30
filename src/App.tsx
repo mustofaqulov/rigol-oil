@@ -10,6 +10,7 @@ import {
   ShieldCheck,
   Snowflake,
   CarFront,
+  Truck,
   Menu,
   X,
   Search,
@@ -56,7 +57,8 @@ function resetTilt(element: HTMLElement, target: "hero" | "card") {
 function getRoute() {
   return (window.location.hash.slice(1) || "/").split("?")[0];
 }
-const segment = (_type: string) => "Yengil avtomobillar";
+const segment = (type: string) =>
+  type === "diesel" ? "Dizel texnikasi" : "Yengil avtomobillar";
 function Logo({ footer = false }: { footer?: boolean }) {
   return (
     <img
@@ -103,7 +105,7 @@ function App() {
       .querySelector('meta[property="og:title"]')
       ?.setAttribute("content", document.title);
     const description = t(
-      "Motor moylari katalogi. 8 ta mahsulot, 4L qadoqlar, batafsil texnik ma’lumotlar.",
+      "Motor moylari katalogi. 12 ta mahsulot, 4L va 20L qadoqlar, batafsil texnik ma’lumotlar.",
     );
     document
       .querySelector('meta[name="description"]')
@@ -275,6 +277,9 @@ function App() {
             <a href="#/katalog?type=passenger">
               {t("Yengil avtomobillar uchun")}
             </a>
+            <a href="#/katalog?type=diesel">
+              {t("Dizel texnikasi uchun")}
+            </a>
             <button className="text-button" onClick={() => setFinderOpen(true)}>
               {t("Tanlash yordamchisi")} <ArrowUpRight size={15} />
             </button>
@@ -283,7 +288,7 @@ function App() {
             <Droplets size={26} />
             <p>
               {t(
-                "Moy tanlashda avtomobil ishlab chiqaruvchisining qovushqoqlik va standart talablariga amal qiling.",
+                "Moy tanlashda texnika ishlab chiqaruvchisining qovushqoqlik va standart talablariga amal qiling.",
               )}{" "}
             </p>
           </div>
@@ -292,7 +297,7 @@ function App() {
           <span>© {new Date().getFullYear()} Rigol Oil</span>
           <span>
             {t("Mahsulot ma’lumotlari:")}{" "}
-            {t("REGOL katalogi")}
+            {t("REGOL katalogi va taqdim etilgan yorliqlar")}
           </span>
           <a href="#/katalog">
             {t("Harakat davom etadi.")} <ArrowUpRight size={14} />
@@ -537,7 +542,7 @@ function Home({
           <div>
             <Droplets />
             <span>
-              {t("4L qadoq")}
+              {t("4L va 20L")}
               <small>{t("Vazifangizga mos qadoqlar")}</small>
             </span>
           </div>
@@ -554,7 +559,7 @@ function Home({
           </div>
           <div>
             <p>
-              {t("Yengil avtomobillar uchun.")} <br />
+              {t("Yengil avtomobil yoki og‘ir texnika.")} <br />
               {t("Har bir talab uchun puxta tanlov.")}{" "}
             </p>
             <a className="underlined-link" href="#/katalog">
@@ -564,7 +569,7 @@ function Home({
         </div>
         <div className="product-grid">{featured.map(card)}</div>
       </section>
-      <section className="applications applications-single shell">
+      <section className="applications shell">
         <a className="application passenger" href="#/katalog?type=passenger">
           <div className="application-top">
             <CarFront size={35} strokeWidth={1.3} />
@@ -579,6 +584,22 @@ function Home({
           </div>
           <span className="application-link">
             {t("8 ta mahsulotni ko‘rish")} <ArrowUpRight />
+          </span>
+        </a>
+        <a className="application diesel" href="#/katalog?type=diesel">
+          <div className="application-top">
+            <Truck size={35} strokeWidth={1.3} />
+            <span>{t("20L qadoq")}</span>
+          </div>
+          <div>
+            <h2>
+              {t("Katta yuklama.")} <br />
+              {t("Barqaror himoya.")}
+            </h2>
+            <p>{t("Dizel dvigatellari va tijorat texnikasi uchun")}</p>
+          </div>
+          <span className="application-link">
+            {t("4 ta mahsulotni ko‘rish")} <ArrowUpRight />
           </span>
         </a>
       </section>
@@ -613,7 +634,7 @@ function Home({
               <Check size={17} /> {t("Vazifaga mos qovushqoqlik")}{" "}
             </span>
             <span>
-              <Check size={17} /> {t("Nemis qo‘shimchalari")}{" "}
+              <Check size={17} /> {t("Mahsulotga xos qo‘shimchalar")}{" "}
             </span>
             <span>
               <Check size={17} />{" "}
@@ -692,12 +713,13 @@ function ProductCard({
           <h3>
             REGOL {p.viscosity}
             {p.series === "Premium" ? " Premium" : ""}
+            {p.type === "diesel" ? ` ${t("Dizel")}` : ""}
           </h3>
           <ArrowUpRight size={20} />
         </a>
         <p>{p.standards.slice(0, 2).join(" / ")}</p>
         <div className="product-card-bottom">
-          <CarFront size={15} />{" "}
+          {p.type === "diesel" ? <Truck size={15} /> : <CarFront size={15} />}{" "}
           {t(segment(p.type))}
         </div>
       </div>
@@ -709,9 +731,10 @@ function Catalog({ card }: { card: (p: Product) => ReactNode }) {
 
   const readFilters = () => {
     const q = new URLSearchParams(window.location.hash.split("?")[1]);
+    const type = q.get("type");
     return {
       ...emptyFilters,
-      type: "all",
+      type: type === "passenger" || type === "diesel" ? type : "all",
       viscosity: q.get("viscosity") || "all",
       query: q.get("q") || "",
     };
@@ -752,7 +775,27 @@ function Catalog({ card }: { card: (p: Product) => ReactNode }) {
       />
       <section className="shell catalog-section">
         <div className="catalog-toolbar">
-          <div className="catalog-count">{t("Barcha mahsulotlar")} · {products.length}</div>
+          <div className="segment-tabs" role="group" aria-label={t("Dvigatel turi")}>
+            {([
+              ["all", "Barcha mahsulotlar"],
+              ["passenger", "Yengil avtomobillar"],
+              ["diesel", "Dizel texnikasi"],
+            ] as const).map(([type, label]) => (
+              <button
+                key={type}
+                className={filters.type === type ? "active" : ""}
+                aria-pressed={filters.type === type}
+                onClick={() => change("type", type)}
+              >
+                {t(label)}{" "}
+                <span>
+                  {type === "all"
+                    ? products.length
+                    : products.filter((p) => p.type === type).length}
+                </span>
+              </button>
+            ))}
+          </div>
           <label className="search-input">
             <Search size={19} />
             <input
@@ -783,18 +826,13 @@ function Catalog({ card }: { card: (p: Product) => ReactNode }) {
               onChange={(e) => change("viscosity", e.target.value)}
             >
               <option value="all">{t("Barcha qovushqoqliklar")}</option>
-              {[
-                "0W-20",
-                "5W-30",
-                "5W-40",
-                "10W-40",
-                "15W-40",
-                "20W-50",
-              ].map((v) => (
-                <option key={v} value={v}>
-                  {t(v)}
-                </option>
-              ))}
+              {[...new Set(products.map((p) => p.viscosity))]
+                .sort((a, b) => parseInt(a) - parseInt(b))
+                .map((v) => (
+                  <option key={v} value={v}>
+                    {t(v)}
+                  </option>
+                ))}
             </Select>
           </label>
           <label>
@@ -805,7 +843,7 @@ function Catalog({ card }: { card: (p: Product) => ReactNode }) {
               onChange={(e) => change("formulation", e.target.value)}
             >
               <option value="all">{t("Barcha tarkiblar")}</option>
-              {["To‘liq sintetik", "Yarim sintetik"].map((v) => (
+              {["To‘liq sintetik", "Yarim sintetik", "Mineral"].map((v) => (
                 <option key={v} value={v}>
                   {t(v)}
                 </option>
@@ -857,7 +895,7 @@ function Catalog({ card }: { card: (p: Product) => ReactNode }) {
         )}
         <p className="catalog-disclaimer">
           {t(
-            "Mahsulot standartlari REGOL katalogi asosida berilgan. Moslikni avtomobil ishlab chiqaruvchisining qo‘llanmasi bilan tekshiring.",
+            "Standartlar REGOL katalogi yoki taqdim etilgan mahsulot yorlig‘i asosida keltirilgan. Moslikni texnika ishlab chiqaruvchisining qo‘llanmasi bilan tekshiring.",
           )}{" "}
         </p>
       </section>
@@ -917,7 +955,7 @@ function ProductDetail({
       <div className="detail-grid">
         <div className="detail-image">
           <span className="product-series">{t(p.series)}</span>
-          <img src={asset(p.image)} alt={t(p.name)} />
+          <img src={asset(p.detailImage ?? p.image)} alt={`${t(p.name)}, ${p.volume}`} />
           <span className="detail-image-caption">
             {t("Asl mahsulot qadog‘i ·")} {p.volume}
           </span>
@@ -945,7 +983,7 @@ function ProductDetail({
             </div>
             <div>
               <span>{t("Qo‘shimchalar")}</span>
-              <strong>{t("Germaniya")}</strong>
+              <strong>{t(p.additive)}</strong>
             </div>
           </div>
           <button className="button" onClick={() => toggleCompare(p.id)}>
@@ -1003,7 +1041,7 @@ function ProductDetail({
             ["SAE qovushqoqligi", p.viscosity],
             ["Tarkibi", p.formulation],
             ["Qadoq", p.volume],
-            ["Qo‘shimchalar", "Nemis qo‘shimchalari"],
+            ["Qo‘shimchalar", p.additive],
           ].map(([k, v]) => (
             <div key={k}>
               <dt>{t(k)}</dt>
@@ -1143,8 +1181,8 @@ function Technology({ openFinder }: { openFinder: () => void }) {
             "Har doim ham emas. Bir xil SAE sinfidagi moylarning API, ACEA yoki OEM spetsifikatsiyalari farq qilishi mumkin. Barcha talablarni birgalikda solishtiring.",
           ],
           [
-            "Katalogdagi standartlar qayerdan olingan?",
-            "Mahsulot xususiyatlari va standartlar REGOL katalogi asosida berilgan. Katalog ma’lumotlari sertifikat yoki rasmiy texnik pasport o‘rnini bosmaydi.",
+            "Mahsulot standartlari qayerdan olingan?",
+            "Mahsulot xususiyatlari va standartlar REGOL katalogi yoki taqdim etilgan yorliqlar asosida berilgan. Bu ma’lumotlar sertifikat yoki rasmiy texnik pasport o‘rnini bosmaydi.",
           ],
         ].map(([q, a]) => (
           <FaqItem key={q} question={t(q)} answer={t(a)} />
@@ -1176,7 +1214,7 @@ function About() {
           </h2>
           <p>
             {t(
-              "Biz ushbu katalogda yengil avtomobillar uchun 8 ta REGOL motor moyini jamladik.",
+              "Biz ushbu katalogda REGOL motor moylarini bir joyga jamladik: yengil avtomobillar uchun 4 litrli moylardan tijorat dizel texnikasi uchun 20 litrli mahsulotlargacha.",
             )}{" "}
           </p>
           <p>
@@ -1217,7 +1255,7 @@ function About() {
           <h3>{t("Vazifaga mos tanlov")}</h3>
           <p>
             {t(
-              "Yengil avtomobillar uchun sakkizta motor moyi.",
+              "Yengil avtomobil va dizel texnikasi uchun alohida mahsulot guruhlari.",
             )}{" "}
           </p>
         </div>
@@ -1246,7 +1284,7 @@ function About() {
         <h2>{t("Katalog haqida")}</h2>
         <p>
           {t(
-            "Saytdagi mahsulot tavsiflari REGOL katalogi asosida o‘zbek, ingliz va rus tillariga moslashtirilgan. Qadoq rasmlarida ishlab chiqaruvchining asl REGOL nomi saqlangan. Narx, ombor qoldig‘i va rasmiy distribyutorlik maqomi bu katalogda ko‘rsatilmagan.",
+            "Mahsulot tavsiflari REGOL katalogi va foydalanuvchi taqdim etgan yorliqlar asosida uch tilda berilgan. Qadoq rasmlarida REGOL nomi saqlangan. Narx, ombor qoldig‘i va rasmiy distribyutorlik maqomi ko‘rsatilmagan.",
           )}{" "}
         </p>
       </section>
@@ -1327,17 +1365,34 @@ function Dialog({
 function Finder({ onClose }: { onClose: () => void }) {
   const { t, countProducts } = usePreferences();
 
+  const [type, setType] = useState("");
   const [viscosity, setViscosity] = useState("");
   const matches = products.filter(
-    (p) => !viscosity || p.viscosity === viscosity,
+    (p) => (!type || p.type === type) && (!viscosity || p.viscosity === viscosity),
   );
+  const params = new URLSearchParams();
+  if (type) params.set("type", type);
+  if (viscosity) params.set("viscosity", viscosity);
+  const catalogUrl = `#/katalog${params.size ? `?${params}` : ""}`;
   return (
     <div className="finder-form">
       <p>
         {t(
-          "Avtomobil qo‘llanmasidagi ma’lumotlarga tayangan holda mahsulotlarni saralang.",
+          "Texnika qo‘llanmasidagi ma’lumotlarga tayangan holda mahsulotlarni saralang.",
         )}{" "}
       </p>
+      <label className="finder-select">
+        {t("Dvigatel turi")}
+        <Select
+          aria-label={t("Dvigatel turi")}
+          value={type}
+          onChange={(e) => setType(e.target.value)}
+        >
+          <option value="">{t("Barcha mahsulotlar")}</option>
+          <option value="passenger">{t("Yengil avtomobillar")}</option>
+          <option value="diesel">{t("Dizel texnikasi")}</option>
+        </Select>
+      </label>
       <label className="finder-select">
         {t("Qo‘llanmada ko‘rsatilgan qovushqoqlik")}{" "}
         <Select
@@ -1363,14 +1418,14 @@ function Finder({ onClose }: { onClose: () => void }) {
       </p>
       <a
         className="button"
-        href={`#/katalog${viscosity ? "?viscosity=" + viscosity : ""}`}
+        href={catalogUrl}
         onClick={onClose}
       >
         {t("Mahsulotlarni ko‘rish")} <ArrowRight size={18} />
       </a>
       <p className="small-note">
         {t(
-          "Bu filtr avtomobil modeli bo‘yicha moslik kafolati emas. API, ACEA va OEM talablarini ham solishtiring.",
+          "Bu filtr texnika modeli bo‘yicha moslik kafolati emas. API, ACEA va OEM talablarini ham solishtiring.",
         )}{" "}
       </p>
     </div>

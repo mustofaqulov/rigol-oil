@@ -8,6 +8,8 @@ type SpecificationProduct = {
   type: string;
   standards: string[];
   features: string[];
+  source: string;
+  sourceDate?: string;
 };
 export function buildSpecificationText(
   p: SpecificationProduct,
@@ -30,11 +32,11 @@ export function buildSpecificationText(
     `${t("Xususiyatlar")}:`,
     ...p.features.map((f) => t(f)),
     "",
-    `${t("Manba")}: ${t("REGOL katalogi")}`,
-    `${t("O‘rganilgan sana")}: 2026-12-15`,
+    `${t("Manba")}: ${t(p.source)}`,
+    ...(p.sourceDate ? [`${t("O‘rganilgan sana")}: ${p.sourceDate}`] : []),
     "",
     t(
-      "Bu katalog ma’lumoti. Rasmiy TDS yoki sertifikat emas. Avtomobil qo‘llanmasidagi talablarni tekshiring.",
+      "Bu mahsulot ma’lumoti. Rasmiy TDS yoki sertifikat emas. Texnika qo‘llanmasidagi talablarni tekshiring.",
     ),
   ].join("\n");
 }

@@ -94,13 +94,17 @@ export const messages: Record<string, readonly [string, string]> = {
   ],
   "Dizel texnikasi uchun": ["For diesel vehicles", "Для дизельной техники"],
   "Tanlash yordamchisi": ["Oil selection assistant", "Помощник по подбору"],
-  "Moy tanlashda avtomobil ishlab chiqaruvchisining qovushqoqlik va standart talablariga amal qiling.":
+  "Moy tanlashda texnika ishlab chiqaruvchisining qovushqoqlik va standart talablariga amal qiling.":
     [
-      "Follow your vehicle manufacturer's viscosity and specification requirements when choosing oil.",
-      "При выборе масла соблюдайте требования производителя автомобиля к вязкости и спецификациям.",
+      "Follow the equipment manufacturer's viscosity and specification requirements when choosing oil.",
+      "При выборе масла соблюдайте требования производителя техники к вязкости и спецификациям.",
     ],
   "Mahsulot ma’lumotlari:": ["Product information:", "Информация о продукции:"],
   "REGOL katalogi": ["REGOL catalogue", "Каталог REGOL"],
+  "REGOL katalogi va taqdim etilgan yorliqlar": [
+    "REGOL catalogue and supplied labels",
+    "Каталог REGOL и предоставленные этикетки",
+  ],
   "Harakat davom etadi.": ["Keep moving forward.", "Движение продолжается."],
   "Taqqoslash uchun tanlandi": [
     "Selected for comparison",
@@ -144,6 +148,10 @@ export const messages: Record<string, readonly [string, string]> = {
   ],
   "Mahsulotlarni ko‘rish": ["Explore products", "Смотреть продукцию"],
   "Nemis qo‘shimchalari": ["German additives", "Немецкие присадки"],
+  "Mahsulotga xos qo‘shimchalar": [
+    "Product-specific additives",
+    "Присадки для каждого продукта",
+  ],
   "REGOL formulalarining tarkibida": [
     "In REGOL formulations",
     "В составе формул REGOL",
@@ -249,6 +257,7 @@ export const messages: Record<string, readonly [string, string]> = {
   "Motor moyi": ["Motor oil", "Моторное масло"],
   "Motor oil": ["Motor oil", "Моторное масло"],
   Diesel: ["Diesel", "Дизель"],
+  Dizel: ["Diesel", "Дизель"],
   "Yengil avtomobillar": ["Passenger cars", "Легковые автомобили"],
   "Yengil avtomobil": ["Passenger cars", "Легковые авто"],
   "Dizel texnikasi": ["Diesel vehicles", "Дизельная техника"],
@@ -306,10 +315,10 @@ export const messages: Record<string, readonly [string, string]> = {
     "Выберите другую вязкость или сбросьте фильтры.",
   ],
   "Filtrlarni tozalash": ["Reset filters", "Сбросить фильтры"],
-  "Mahsulot standartlari REGOL katalogi asosida berilgan. Moslikni avtomobil ishlab chiqaruvchisining qo‘llanmasi bilan tekshiring.":
+  "Standartlar REGOL katalogi yoki taqdim etilgan mahsulot yorlig‘i asosida keltirilgan. Moslikni texnika ishlab chiqaruvchisining qo‘llanmasi bilan tekshiring.":
     [
-      "Product specifications are based on the REGOL catalogue. Check compatibility against your vehicle manufacturer's manual.",
-      "Спецификации продукции приведены по каталогу REGOL. Проверьте соответствие руководству производителя автомобиля.",
+      "Specifications are based on the REGOL catalogue or the supplied product label. Check compatibility against the equipment manufacturer's manual.",
+      "Спецификации приведены по каталогу REGOL или предоставленной этикетке продукта. Проверьте соответствие руководству производителя техники.",
     ],
   "Asl mahsulot qadog‘i ·": [
     "Original product packaging ·",
@@ -318,6 +327,11 @@ export const messages: Record<string, readonly [string, string]> = {
   "Qadoq hajmi": ["Pack size", "Объём упаковки"],
   "Qo‘shimchalar": ["Additives", "Присадки"],
   Germaniya: ["Germany", "Германия"],
+  Italiya: ["Italy", "Италия"],
+  "Taqdim etilgan mahsulot yorlig‘i": [
+    "Supplied product label",
+    "Предоставленная этикетка продукта",
+  ],
   "Taqqoslashga qo‘shilgan": ["Added to comparison", "Добавлено к сравнению"],
   "Taqqoslashga qo‘shish": ["Add to comparison", "Добавить к сравнению"],
   "Texnik ma’lumotlarni yuklab olish": [
@@ -356,10 +370,10 @@ export const messages: Record<string, readonly [string, string]> = {
   Xususiyatlar: ["Features", "Свойства"],
   Manba: ["Source", "Источник"],
   "O‘rganilgan sana": ["Source reviewed on", "Дата изучения источника"],
-  "Bu katalog ma’lumoti. Rasmiy TDS yoki sertifikat emas. Avtomobil qo‘llanmasidagi talablarni tekshiring.":
+  "Bu mahsulot ma’lumoti. Rasmiy TDS yoki sertifikat emas. Texnika qo‘llanmasidagi talablarni tekshiring.":
     [
-      "This is catalogue information, not an official TDS or certificate. Check the requirements in your vehicle manual.",
-      "Это информация из каталога, а не официальный TDS или сертификат. Проверьте требования руководства автомобиля.",
+      "This is product information, not an official TDS or certificate. Check the requirements in your equipment manual.",
+      "Это информация о продукте, а не официальный TDS или сертификат. Проверьте требования руководства вашей техники.",
     ],
   "Dvigatel himoyasi nimadan boshlanadi?": [
     "Where does engine protection begin?",
@@ -454,14 +468,14 @@ export const messages: Record<string, readonly [string, string]> = {
       "Not always. Oils with the same SAE grade may have different API, ACEA or OEM specifications. Compare all requirements together.",
       "Не всегда. Масла одного класса SAE могут иметь разные спецификации API, ACEA или OEM. Сопоставляйте все требования вместе.",
     ],
-  "Katalogdagi standartlar qayerdan olingan?": [
-    "Where do the catalogue specifications come from?",
-    "Откуда взяты спецификации в каталоге?",
+  "Mahsulot standartlari qayerdan olingan?": [
+    "Where do the product specifications come from?",
+    "Откуда взяты спецификации продуктов?",
   ],
-  "Mahsulot xususiyatlari va standartlar REGOL katalogi asosida berilgan. Katalog ma’lumotlari sertifikat yoki rasmiy texnik pasport o‘rnini bosmaydi.":
+  "Mahsulot xususiyatlari va standartlar REGOL katalogi yoki taqdim etilgan yorliqlar asosida berilgan. Bu ma’lumotlar sertifikat yoki rasmiy texnik pasport o‘rnini bosmaydi.":
     [
-      "Product properties and specifications are based on the REGOL catalogue. Catalogue information does not replace a certificate or an official technical data sheet.",
-      "Свойства и спецификации приведены на основе каталога REGOL. Каталог не заменяет сертификат или официальный технический паспорт.",
+      "Product properties and specifications are based on the REGOL catalogue or the supplied labels. This information does not replace a certificate or an official technical data sheet.",
+      "Свойства и спецификации приведены на основе каталога REGOL или предоставленных этикеток. Эти сведения не заменяют сертификат или официальный технический паспорт.",
     ],
   "Harakatga bo‘lgan ishonch.": [
     "Confidence in motion.",
@@ -522,10 +536,10 @@ export const messages: Record<string, readonly [string, string]> = {
     "Восемь моторных масел для легковых автомобилей.",
   ],
   "Katalog haqida": ["About this catalogue", "Об этом каталоге"],
-  "Saytdagi mahsulot tavsiflari REGOL katalogi asosida o‘zbek, ingliz va rus tillariga moslashtirilgan. Qadoq rasmlarida ishlab chiqaruvchining asl REGOL nomi saqlangan. Narx, ombor qoldig‘i va rasmiy distribyutorlik maqomi bu katalogda ko‘rsatilmagan.":
+  "Mahsulot tavsiflari REGOL katalogi va foydalanuvchi taqdim etgan yorliqlar asosida uch tilda berilgan. Qadoq rasmlarida REGOL nomi saqlangan. Narx, ombor qoldig‘i va rasmiy distribyutorlik maqomi ko‘rsatilmagan.":
     [
-      "Product descriptions are adapted from the REGOL catalogue and available in Uzbek, English and Russian. Packaging images retain the original REGOL name. Prices, stock availability and official distributor status are not listed in this catalogue.",
-      "Описания подготовлены на основе каталога REGOL и доступны на узбекском, английском и русском языках. На упаковке сохранено оригинальное название REGOL. Цены, наличие и статус официального дистрибьютора в каталоге не указаны.",
+      "Product descriptions are based on the REGOL catalogue and user-supplied labels, and are available in three languages. Packaging images retain the REGOL name. Prices, stock availability and official distributor status are not listed.",
+      "Описания основаны на каталоге REGOL и предоставленных пользователем этикетках и доступны на трёх языках. На упаковке сохранено название REGOL. Цены, наличие и статус официального дистрибьютора не указаны.",
     ],
   "REGOL haqida asl ma’lumot": [
     "Original information about REGOL",
@@ -541,19 +555,19 @@ export const messages: Record<string, readonly [string, string]> = {
   ],
   "Mos moyni topish": ["Find the right oil", "Подобрать масло"],
   "Oynani yopish": ["Close dialog", "Закрыть окно"],
-  "Avtomobil qo‘llanmasidagi ma’lumotlarga tayangan holda mahsulotlarni saralang.":
+  "Texnika qo‘llanmasidagi ma’lumotlarga tayangan holda mahsulotlarni saralang.":
     [
-      "Filter products using the information in your vehicle manual.",
-      "Подбирайте товары на основе данных из руководства автомобиля.",
+      "Filter products using the information in your equipment manual.",
+      "Подбирайте товары на основе данных из руководства вашей техники.",
     ],
   "Qo‘llanmada ko‘rsatilgan qovushqoqlik": [
     "Viscosity specified in your manual",
     "Вязкость, указанная в руководстве",
   ],
-  "Bu filtr avtomobil modeli bo‘yicha moslik kafolati emas. API, ACEA va OEM talablarini ham solishtiring.":
+  "Bu filtr texnika modeli bo‘yicha moslik kafolati emas. API, ACEA va OEM talablarini ham solishtiring.":
     [
-      "This filter does not guarantee compatibility with a particular vehicle model. Compare API, ACEA and OEM requirements too.",
-      "Фильтр не гарантирует совместимость с конкретной моделью автомобиля. Сравните также требования API, ACEA и OEM.",
+      "This filter does not guarantee compatibility with a particular equipment model. Compare API, ACEA and OEM requirements too.",
+      "Фильтр не гарантирует совместимость с конкретной моделью техники. Сравните также требования API, ACEA и OEM.",
     ],
   "Kerakli mahsulotni katalogdan topishingiz mumkin.": [
     "You can find the product you need in the catalogue.",
