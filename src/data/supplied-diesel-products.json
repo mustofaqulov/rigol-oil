@@ -1,7 +1,7 @@
 [
   {
     "id": "rigol-diesel-10w40-20l",
-    "name": "REGOL 10W-40 Diesel",
+    "name": "RIGOL 10W-40 Diesel",
     "type": "diesel",
     "volume": "20L",
     "description": "Yuk avtomobillari va tijorat dizel dvigatellari uchun yarim sintetik moy.",
@@ -22,7 +22,7 @@
   },
   {
     "id": "rigol-diesel-15w40-20l",
-    "name": "REGOL 15W-40 Diesel",
+    "name": "RIGOL 15W-40 Diesel",
     "type": "diesel",
     "volume": "20L",
     "description": "Og‘ir yuklama ostida ishlaydigan dizel dvigatellari uchun mineral asosli moy.",
@@ -43,7 +43,7 @@
   },
   {
     "id": "rigol-diesel-20w50-20l",
-    "name": "REGOL 20W-50 Diesel",
+    "name": "RIGOL 20W-50 Diesel",
     "type": "diesel",
     "volume": "20L",
     "description": "Yuqori yuklama ostidagi dizel dvigatellari uchun yuqori qovushqoqlikdagi moy.",
@@ -64,7 +64,7 @@
   },
   {
     "id": "rigol-diesel-25w50-20l",
-    "name": "REGOL 25W-50 Diesel",
+    "name": "RIGOL 25W-50 Diesel",
     "type": "diesel",
     "volume": "20L",
     "description": "Murakkab ish sharoitidagi dizel dvigatellari uchun juda yuqori qovushqoqlikdagi moy.",

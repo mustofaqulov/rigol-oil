@@ -63,8 +63,8 @@ function Logo({ footer = false }: { footer?: boolean }) {
   return (
     <img
       className={footer ? "site-logo site-logo-footer" : "site-logo"}
-      src={asset(footer ? "regol-logo-dark.webp" : "regol-logo.webp")}
-      alt="REGOL"
+      src={asset(footer ? "rigol-logo-dark.webp" : "rigol-logo.webp")}
+      alt="RIGOL"
       width={footer ? 500 : 700}
       height={footer ? 168 : 144}
     />
@@ -295,10 +295,7 @@ function App() {
         </div>
         <div className="shell footer-bottom">
           <span>© {new Date().getFullYear()} Rigol Oil</span>
-          <span>
-            {t("Mahsulot ma’lumotlari:")}{" "}
-            {t("REGOL katalogi va taqdim etilgan yorliqlar")}
-          </span>
+          <span>{t("Ma’lumotlar katalog va mahsulot yorliqlaridan olingan.")}</span>
           <a href="#/katalog">
             {t("Harakat davom etadi.")} <ArrowUpRight size={14} />
           </a>
@@ -446,7 +443,7 @@ function Home({
               <span className="german-stripes" aria-hidden="true" />
               <div>
                 <strong>{t("Nemis qo‘shimchalari")}</strong>
-                <span>{t("REGOL formulalarining tarkibida")}</span>
+                <span>{t("RIGOL formulalarining tarkibida")}</span>
               </div>
             </div>
           </div>
@@ -481,7 +478,7 @@ function Home({
                       : "To‘liq sintetik motor moyi",
                   )}
                 </span>
-                <strong>REGOL {hero.viscosity}</strong>
+                <strong>RIGOL {hero.viscosity}</strong>
               </div>
               <a
                 href={`#/mahsulot/${hero.slug}`}
@@ -711,7 +708,7 @@ function ProductCard({
         </span>
         <a className="product-title" href={`#/mahsulot/${p.slug}`}>
           <h3>
-            REGOL {p.viscosity}
+            RIGOL {p.viscosity}
             {p.series === "Premium" ? " Premium" : ""}
             {p.type === "diesel" ? ` ${t("Dizel")}` : ""}
           </h3>
@@ -895,7 +892,7 @@ function Catalog({ card }: { card: (p: Product) => ReactNode }) {
         )}
         <p className="catalog-disclaimer">
           {t(
-            "Standartlar REGOL katalogi yoki taqdim etilgan mahsulot yorlig‘i asosida keltirilgan. Moslikni texnika ishlab chiqaruvchisining qo‘llanmasi bilan tekshiring.",
+            "Standartlar katalog yoki taqdim etilgan mahsulot yorlig‘i asosida keltirilgan. Moslikni texnika ishlab chiqaruvchisining qo‘llanmasi bilan tekshiring.",
           )}{" "}
         </p>
       </section>
@@ -991,7 +988,7 @@ function ProductDetail({
         <div className="detail-copy">
           <span className="section-kicker">{t(segment(p.type))}</span>
           <h1>
-            REGOL
+            RIGOL
             <br />
             {p.viscosity}
             {p.series === "Premium" && <small>Premium</small>}
@@ -1103,7 +1100,7 @@ function downloadSpecs(p: Product, t: Translator, language: Language) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `regol-${p.slug}-${language}.txt`;
+  a.download = `rigol-${p.slug}-${language}.txt`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
@@ -1210,7 +1207,7 @@ function Technology({ openFinder }: { openFinder: () => void }) {
           ],
           [
             "Mahsulot standartlari qayerdan olingan?",
-            "Mahsulot xususiyatlari va standartlar REGOL katalogi yoki taqdim etilgan yorliqlar asosida berilgan. Bu ma’lumotlar sertifikat yoki rasmiy texnik pasport o‘rnini bosmaydi.",
+            "Mahsulot xususiyatlari va standartlar katalog yoki taqdim etilgan yorliqlar asosida berilgan. Bu ma’lumotlar sertifikat yoki rasmiy texnik pasport o‘rnini bosmaydi.",
           ],
         ].map(([q, a]) => (
           <FaqItem key={q} question={t(q)} answer={t(a)} />
@@ -1242,7 +1239,7 @@ function About() {
           </h2>
           <p>
             {t(
-              "Biz ushbu katalogda REGOL motor moylarini bir joyga jamladik: yengil avtomobillar uchun 4 litrli moylardan tijorat dizel texnikasi uchun 20 litrli mahsulotlargacha.",
+              "Biz ushbu katalogda RIGOL motor moylarini bir joyga jamladik: yengil avtomobillar uchun 4 litrli moylardan tijorat dizel texnikasi uchun 20 litrli mahsulotlargacha.",
             )}{" "}
           </p>
           <p>
@@ -1255,7 +1252,7 @@ function About() {
           </a>
         </div>
         <div className="about-product">
-          <img src={asset(products[6].image)} alt="REGOL 5W-30 Premium 4L" />
+          <img src={asset(products[6].image)} alt="RIGOL 5W-30 Premium 4L" />
           <span>{t("Texnologiyaga asoslangan tanlov.")}</span>
         </div>
       </section>
@@ -1312,7 +1309,7 @@ function About() {
         <h2>{t("Katalog haqida")}</h2>
         <p>
           {t(
-            "Mahsulot tavsiflari REGOL katalogi va foydalanuvchi taqdim etgan yorliqlar asosida uch tilda berilgan. Qadoq rasmlarida REGOL nomi saqlangan. Narx, ombor qoldig‘i va rasmiy distribyutorlik maqomi ko‘rsatilmagan.",
+            "Mahsulot tavsiflari katalog va qadoqdagi ma’lumotlar asosida uch tilda berilgan. Narx, ombor qoldig‘i va rasmiy distribyutorlik maqomi ko‘rsatilmagan.",
           )}{" "}
         </p>
       </section>

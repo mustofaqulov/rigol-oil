@@ -6,48 +6,48 @@ export const messages: Record<string, readonly [string, string]> = {
     "The following details are taken from the supplied TERZO product label.",
     "Следующие данные взяты с предоставленной этикетки продукта TERZO.",
   ],
-  "REGOL 20W-50 Semi-Synthetic Motor Oil": [
-    "REGOL 20W-50 Semi-Synthetic Motor Oil",
-    "REGOL 20W-50 — полусинтетическое масло",
+  "RIGOL 20W-50 Semi-Synthetic Motor Oil": [
+    "RIGOL 20W-50 Semi-Synthetic Motor Oil",
+    "RIGOL 20W-50 — полусинтетическое масло",
   ],
-  "REGOL 15W-40 Semi-Synthetic Motor Oil": [
-    "REGOL 15W-40 Semi-Synthetic Motor Oil",
-    "REGOL 15W-40 — полусинтетическое масло",
+  "RIGOL 15W-40 Semi-Synthetic Motor Oil": [
+    "RIGOL 15W-40 Semi-Synthetic Motor Oil",
+    "RIGOL 15W-40 — полусинтетическое масло",
   ],
-  "REGOL 10W-40 Semi-Synthetic Motor Oil": [
-    "REGOL 10W-40 Semi-Synthetic Motor Oil",
-    "REGOL 10W-40 — полусинтетическое масло",
+  "RIGOL 10W-40 Semi-Synthetic Motor Oil": [
+    "RIGOL 10W-40 Semi-Synthetic Motor Oil",
+    "RIGOL 10W-40 — полусинтетическое масло",
   ],
-  "REGOL 5W-40 Fully Synthetic Motor Oil": [
-    "REGOL 5W-40 Fully Synthetic Motor Oil",
-    "REGOL 5W-40 — синтетическое масло",
+  "RIGOL 5W-40 Fully Synthetic Motor Oil": [
+    "RIGOL 5W-40 Fully Synthetic Motor Oil",
+    "RIGOL 5W-40 — синтетическое масло",
   ],
-  "REGOL 5W-30 Fully Synthetic Motor Oil": [
-    "REGOL 5W-30 Fully Synthetic Motor Oil",
-    "REGOL 5W-30 — синтетическое масло",
+  "RIGOL 5W-30 Fully Synthetic Motor Oil": [
+    "RIGOL 5W-30 Fully Synthetic Motor Oil",
+    "RIGOL 5W-30 — синтетическое масло",
   ],
-  "REGOL 0W-20 Fully Synthetic Motor Oil": [
-    "REGOL 0W-20 Fully Synthetic Motor Oil",
-    "REGOL 0W-20 — синтетическое масло",
+  "RIGOL 0W-20 Fully Synthetic Motor Oil": [
+    "RIGOL 0W-20 Fully Synthetic Motor Oil",
+    "RIGOL 0W-20 — синтетическое масло",
   ],
-  "REGOL 10W-40 Diesel": [
-    "REGOL 10W-40 Diesel",
-    "REGOL 10W-40 — дизельное масло",
+  "RIGOL 10W-40 Diesel": [
+    "RIGOL 10W-40 Diesel",
+    "RIGOL 10W-40 — дизельное масло",
   ],
-  "REGOL 15W-40 Diesel": [
-    "REGOL 15W-40 Diesel",
-    "REGOL 15W-40 — дизельное масло",
+  "RIGOL 15W-40 Diesel": [
+    "RIGOL 15W-40 Diesel",
+    "RIGOL 15W-40 — дизельное масло",
   ],
-  "REGOL 20W-50 Diesel": [
-    "REGOL 20W-50 Diesel",
-    "REGOL 20W-50 — дизельное масло",
+  "RIGOL 20W-50 Diesel": [
+    "RIGOL 20W-50 Diesel",
+    "RIGOL 20W-50 — дизельное масло",
   ],
-  "REGOL 25W-50 Diesel": [
-    "REGOL 25W-50 Diesel",
-    "REGOL 25W-50 — дизельное масло",
+  "RIGOL 25W-50 Diesel": [
+    "RIGOL 25W-50 Diesel",
+    "RIGOL 25W-50 — дизельное масло",
   ],
-  "REGOL 5W-30 Premium": ["REGOL 5W-30 Premium", "REGOL 5W-30 Premium"],
-  "REGOL 0W-20 Premium": ["REGOL 0W-20 Premium", "REGOL 0W-20 Premium"],
+  "RIGOL 5W-30 Premium": ["RIGOL 5W-30 Premium", "RIGOL 5W-30 Premium"],
+  "RIGOL 0W-20 Premium": ["RIGOL 0W-20 Premium", "RIGOL 0W-20 Premium"],
   "Asosiy kontentga o‘tish": ["Skip to content", "Перейти к содержимому"],
   "Dvigatelingiz uchun puxta tanlov.": [
     "A considered choice for your engine.",
@@ -100,11 +100,9 @@ export const messages: Record<string, readonly [string, string]> = {
       "Follow the equipment manufacturer's viscosity and specification requirements when choosing oil.",
       "При выборе масла соблюдайте требования производителя техники к вязкости и спецификациям.",
     ],
-  "Mahsulot ma’lumotlari:": ["Product information:", "Информация о продукции:"],
-  "REGOL katalogi": ["REGOL catalogue", "Каталог REGOL"],
-  "REGOL katalogi va taqdim etilgan yorliqlar": [
-    "REGOL catalogue and supplied labels",
-    "Каталог REGOL и предоставленные этикетки",
+  "Ma’lumotlar katalog va mahsulot yorliqlaridan olingan.": [
+    "Product information comes from the catalogue and product labels.",
+    "Данные взяты из каталога и с этикеток продукции.",
   ],
   "Harakat davom etadi.": ["Keep moving forward.", "Движение продолжается."],
   "Taqqoslash uchun tanlandi": [
@@ -153,9 +151,9 @@ export const messages: Record<string, readonly [string, string]> = {
     "Product-specific additives",
     "Присадки для каждого продукта",
   ],
-  "REGOL formulalarining tarkibida": [
-    "In REGOL formulations",
-    "В составе формул REGOL",
+  "RIGOL formulalarining tarkibida": [
+    "In RIGOL formulations",
+    "В составе формул RIGOL",
   ],
   "Premium seriya": ["Premium range", "Серия Premium"],
   "To‘liq sintetik motor moyi": [
@@ -316,10 +314,10 @@ export const messages: Record<string, readonly [string, string]> = {
     "Выберите другую вязкость или сбросьте фильтры.",
   ],
   "Filtrlarni tozalash": ["Reset filters", "Сбросить фильтры"],
-  "Standartlar REGOL katalogi yoki taqdim etilgan mahsulot yorlig‘i asosida keltirilgan. Moslikni texnika ishlab chiqaruvchisining qo‘llanmasi bilan tekshiring.":
+  "Standartlar katalog yoki taqdim etilgan mahsulot yorlig‘i asosida keltirilgan. Moslikni texnika ishlab chiqaruvchisining qo‘llanmasi bilan tekshiring.":
     [
-      "Specifications are based on the REGOL catalogue or the supplied product label. Check compatibility against the equipment manufacturer's manual.",
-      "Спецификации приведены по каталогу REGOL или предоставленной этикетке продукта. Проверьте соответствие руководству производителя техники.",
+      "Specifications are based on the catalogue or the supplied product label. Check compatibility against the equipment manufacturer's manual.",
+      "Спецификации приведены по каталогу или предоставленной этикетке продукта. Проверьте соответствие руководству производителя техники.",
     ],
   "Asl mahsulot qadog‘i ·": [
     "Original product packaging ·",
@@ -473,10 +471,10 @@ export const messages: Record<string, readonly [string, string]> = {
     "Where do the product specifications come from?",
     "Откуда взяты спецификации продуктов?",
   ],
-  "Mahsulot xususiyatlari va standartlar REGOL katalogi yoki taqdim etilgan yorliqlar asosida berilgan. Bu ma’lumotlar sertifikat yoki rasmiy texnik pasport o‘rnini bosmaydi.":
+  "Mahsulot xususiyatlari va standartlar katalog yoki taqdim etilgan yorliqlar asosida berilgan. Bu ma’lumotlar sertifikat yoki rasmiy texnik pasport o‘rnini bosmaydi.":
     [
-      "Product properties and specifications are based on the REGOL catalogue or the supplied labels. This information does not replace a certificate or an official technical data sheet.",
-      "Свойства и спецификации приведены на основе каталога REGOL или предоставленных этикеток. Эти сведения не заменяют сертификат или официальный технический паспорт.",
+      "Product properties and specifications are based on the catalogue or the supplied labels. This information does not replace a certificate or an official technical data sheet.",
+      "Свойства и спецификации приведены на основе каталога или предоставленных этикеток. Эти сведения не заменяют сертификат или официальный технический паспорт.",
     ],
   "Harakatga bo‘lgan ishonch.": [
     "Confidence in motion.",
@@ -493,15 +491,10 @@ export const messages: Record<string, readonly [string, string]> = {
     "starts with the details.",
     "начинается с деталей.",
   ],
-  "Biz ushbu katalogda REGOL motor moylarini bir joyga jamladik: yengil avtomobillar uchun 4 litrli moylardan tijorat dizel texnikasi uchun 20 litrli mahsulotlargacha.":
+  "Biz ushbu katalogda RIGOL motor moylarini bir joyga jamladik: yengil avtomobillar uchun 4 litrli moylardan tijorat dizel texnikasi uchun 20 litrli mahsulotlargacha.":
     [
-      "This catalogue brings REGOL motor oils together: from 4-litre packs for passenger cars to 20-litre products for commercial diesel vehicles.",
-      "В этом каталоге собраны моторные масла REGOL: от 4-литровых упаковок для легковых автомобилей до 20-литровых продуктов для коммерческой дизельной техники.",
-    ],
-  "Biz ushbu katalogda yengil avtomobillar uchun 8 ta REGOL motor moyini jamladik.":
-    [
-      "This catalogue brings together eight REGOL motor oils for passenger cars.",
-      "В этом каталоге собраны восемь моторных масел REGOL для легковых автомобилей.",
+      "This catalogue brings RIGOL motor oils together: from 4-litre packs for passenger cars to 20-litre products for commercial diesel vehicles.",
+      "В этом каталоге собраны моторные масла RIGOL: от 4-литровых упаковок для легковых автомобилей до 20-литровых продуктов для коммерческой дизельной техники.",
     ],
   "Maqsadimiz — qovushqoqlik, tarkib va standartlarni aniq ko‘rsatish, mahsulotlarni oson solishtirish va tanlovni tushunarli qilish.":
     [
@@ -537,15 +530,11 @@ export const messages: Record<string, readonly [string, string]> = {
     "Восемь моторных масел для легковых автомобилей.",
   ],
   "Katalog haqida": ["About this catalogue", "Об этом каталоге"],
-  "Mahsulot tavsiflari REGOL katalogi va foydalanuvchi taqdim etgan yorliqlar asosida uch tilda berilgan. Qadoq rasmlarida REGOL nomi saqlangan. Narx, ombor qoldig‘i va rasmiy distribyutorlik maqomi ko‘rsatilmagan.":
+  "Mahsulot tavsiflari katalog va qadoqdagi ma’lumotlar asosida uch tilda berilgan. Narx, ombor qoldig‘i va rasmiy distribyutorlik maqomi ko‘rsatilmagan.":
     [
-      "Product descriptions are based on the REGOL catalogue and user-supplied labels, and are available in three languages. Packaging images retain the REGOL name. Prices, stock availability and official distributor status are not listed.",
-      "Описания основаны на каталоге REGOL и предоставленных пользователем этикетках и доступны на трёх языках. На упаковке сохранено название REGOL. Цены, наличие и статус официального дистрибьютора не указаны.",
+      "Product descriptions are available in three languages and draw on the catalogue and product labels. Prices, stock availability and official distributor status are not listed.",
+      "Описания товаров на трёх языках составлены по данным каталога и этикеток. Цены, наличие и статус официального дистрибьютора не указаны.",
     ],
-  "REGOL haqida asl ma’lumot": [
-    "Original information about REGOL",
-    "Исходная информация о REGOL",
-  ],
   "Qaysi moy mos keladi?": [
     "Which oil is right for you?",
     "Какое масло вам подходит?",

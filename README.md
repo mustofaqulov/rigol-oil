@@ -6,7 +6,7 @@ Sayt o‘zbek, ingliz va rus tillarida ishlaydi. Yuqoridagi til tanlagichi sahif
 
 Quyosh/oy tugmasi yorug‘ va qorong‘i mavzularni almashtiradi. Birinchi tashrifda qurilmaning mavzusi olinadi; keyingi til va mavzu tanlovlari `localStorage` orqali saqlanadi. Saqlashga ruxsat bo‘lmagan brauzerlarda boshqaruvlar joriy seans davomida ishlaydi.
 
-Tarjimalar: `src/i18n/messages.ts`. Mavzu uslublari: `src/theme.css`. Avtomatik tekshiruvlar: 12 ta test, jumladan tarjima qamrovi, ruscha son shakllari, filtrlarning barqarorligi va tarjima qilingan TXT fayllari.
+Tarjimalar: `src/i18n/messages.ts`. Mavzu uslublari: `src/theme.css`. Avtomatik testlar tarjimalar, ruscha son shakllari, filtrlar va TXT fayllari mazmunini tekshiradi.
 
 O‘zbek tilidagi motor moylari sayti. React, TypeScript va Vite asosida qurilgan. Katalogda 8 ta 4L yengil avtomobil moyi va foydalanuvchi taqdim etgan rasmlar asosidagi 4 ta 20L dizel moyi bor.
 
@@ -43,9 +43,9 @@ npm run preview
 
 ## Ma’lumot manbalari
 
-2026-12-15 kuni REGOL brendi, katalogi va mahsulot ma’lumotlari o‘rganildi. Manbalar tavsifi: [docs/SOURCES.md](docs/SOURCES.md).
+2026-12-15 kuni dastlabki katalog va mahsulot ma’lumotlari o‘rganildi. Manbalar tavsifi: [docs/SOURCES.md](docs/SOURCES.md).
 
-Sayt brendi buyurtma bo‘yicha **Rigol Oil**. Mahsulotlarning **REGOL** nomi saqlangan. Foydalanuvchi bergan qadoq rasmlari WebP formatida optimallashtirilgan; har bir 20L mahsulotda yangi kanistra rasmi, avvalgi fonsiz va fonli rasmlar galereyada ko‘rsatiladi. Bu repozitoriy uchinchi tomon tasvirlari yoki savdo belgilariga egalik huquqini da’vo qilmaydi.
+Sayt nomi **Rigol Oil**. Katalogdagi mahsulot nomlari qadoqlardagi **RIGOL** yozuviga mos. Foydalanuvchi bergan qadoq rasmlari WebP formatida optimallashtirilgan; har bir 20L mahsulotda yangi kanistra rasmi, avvalgi fonsiz va fonli rasmlar galereyada ko‘rsatiladi. Bu repozitoriy uchinchi tomon tasvirlari yoki savdo belgilariga egalik huquqini da’vo qilmaydi.
 
 4L mahsulot standartlari dastlabki katalogdagi holicha berilgan. 20L dizel mahsulotlaridagi API CI-4 va ACEA E7 yozuvlari foydalanuvchi taqdim etgan rasmlardan olindi; ular mustaqil tekshirilgan sertifikat yoki OEM tasdig‘i sifatida ko‘rsatilmaydi. Bir xil qovushqoqlikdagi 4L va 20L mahsulotlar katalogda alohida ko‘rsatiladi.
 

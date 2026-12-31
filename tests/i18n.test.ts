@@ -94,6 +94,20 @@ test("all product descriptions and feature labels have both translations", () =>
     }
   assert.ok(checked >= 40);
 });
+test("all product names keep the RIGOL brand and grade in every language", () => {
+  for (const file of ["source-products.json", "supplied-diesel-products.json"]) {
+    const products = JSON.parse(
+      readFileSync(new URL(`../src/data/${file}`, import.meta.url), "utf8"),
+    );
+    for (const { name, viscosity } of products) {
+      assert.ok(messages[name], `Missing product translation: ${name}`);
+      for (const language of ["uz", "en", "ru"] as const) {
+        const label = translate(language, name);
+        assert.ok(label.startsWith(`RIGOL ${viscosity}`), label);
+      }
+    }
+  }
+});
 test("translations preserve interpolation parameters and contain nonempty copy", () => {
   const parameters = (s: string) =>
     [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
@@ -103,8 +117,8 @@ test("translations preserve interpolation parameters and contain nonempty copy",
       assert.deepEqual(parameters(value), parameters(key), key);
     }
   assert.equal(
-    translate("en", "{name} haqida batafsil", { name: "REGOL 5W-30" }),
-    "More about REGOL 5W-30",
+    translate("en", "{name} haqida batafsil", { name: "RIGOL 5W-30" }),
+    "More about RIGOL 5W-30",
   );
   assert.equal(translate("uz", "Qovushqoqlik"), "Qovushqoqlik");
   assert.equal(translate("ru", "Qovushqoqlik"), "Вязкость");
@@ -123,7 +137,7 @@ test("product counts follow English and Russian plural rules", () => {
 test("translated search terms work while canonical filter values remain unchanged", () => {
   const items = [
     {
-      name: "REGOL 5W-30",
+      name: "RIGOL 5W-30",
       type: "passenger",
       viscosity: "5W-30",
       formulation: "To‘liq sintetik",
@@ -145,7 +159,7 @@ test("translated search terms work while canonical filter values remain unchange
 });
 test("downloaded specifications follow the selected language and preserve technical standards", () => {
   const p = {
-    name: "REGOL 5W-30",
+    name: "RIGOL 5W-30",
     description:
       "Zamonaviy dvigatellarda yonilg‘i tejamkorligi va toza ishlash uchun to‘liq sintetik moy.",
     viscosity: "5W-30",
@@ -154,7 +168,7 @@ test("downloaded specifications follow the selected language and preserve techni
     type: "passenger",
     standards: ["API SP", "ILSAC GF-6A"],
     features: ["Dvigatel tozaligi"],
-    source: "REGOL katalogi",
+    source: "Mahsulotlar katalogi",
   };
   const ru = buildSpecificationText(p, (key, values) =>
     translate("ru", key, values),
@@ -172,7 +186,7 @@ test("downloaded specifications follow the selected language and preserve techni
   assert.doesNotMatch(en, /https?:\/\//);
   assert.doesNotMatch(ru, /https?:\/\//);
   const diesel = buildSpecificationText(
-    { ...p, name: "REGOL 10W-40 Diesel", volume: "20L", source: "Taqdim etilgan mahsulot yorlig‘i" },
+    { ...p, name: "RIGOL 10W-40 Diesel", volume: "20L", source: "Taqdim etilgan mahsulot yorlig‘i" },
     (key, values) => translate("en", key, values),
   );
   assert.match(diesel, /Supplied product label/);

@@ -69,7 +69,7 @@ export const products: Product[] = [
     description: descriptions[i],
     image: `images/${p.id}.webp`,
     additive: "Germaniya",
-    source: "REGOL katalogi",
+    source: "Mahsulotlar katalogi",
     sourceDate: "2026-12-15",
     features: p.features.map((f) => featureTranslations[f] || f),
     formulation: i < 3 ? "Yarim sintetik" : "To‘liq sintetik",

@@ -1,7 +1,7 @@
 [
   {
     "id": "6798e1767556015e5b28c22d",
-    "name": "REGOL 20W-50 Semi-Synthetic Motor Oil",
+    "name": "RIGOL 20W-50 Semi-Synthetic Motor Oil",
     "type": "passenger",
     "volume": "4L",
     "description": "Semi-synthetic motor oil for gasoline and diesel engines. Ideal for older and high-mileage vehicles.",
@@ -24,7 +24,7 @@
   },
   {
     "id": "6798e84e7556015e5b28c296",
-    "name": "REGOL 15W-40 Semi-Synthetic Motor Oil",
+    "name": "RIGOL 15W-40 Semi-Synthetic Motor Oil",
     "type": "passenger",
     "volume": "4L",
     "description": "High-performance semi-synthetic oil for reliable engine protection.",
@@ -45,7 +45,7 @@
   },
   {
     "id": "6798ef737556015e5b28c307",
-    "name": "REGOL 10W-40 Semi-Synthetic Motor Oil",
+    "name": "RIGOL 10W-40 Semi-Synthetic Motor Oil",
     "type": "passenger",
     "volume": "4L",
     "description": "Reliable semi-synthetic oil for daily driving and long engine life.",
@@ -66,7 +66,7 @@
   },
   {
     "id": "6798f0787556015e5b28c32d",
-    "name": "REGOL 5W-40 Fully Synthetic Motor Oil",
+    "name": "RIGOL 5W-40 Fully Synthetic Motor Oil",
     "type": "passenger",
     "volume": "4L",
     "description": "Fully synthetic oil for modern high-performance engines.",
@@ -87,7 +87,7 @@
   },
   {
     "id": "6798f1397556015e5b28c348",
-    "name": "REGOL 5W-30 Fully Synthetic Motor Oil",
+    "name": "RIGOL 5W-30 Fully Synthetic Motor Oil",
     "type": "passenger",
     "volume": "4L",
     "description": "Fuel-saving fully synthetic oil for modern engines.",
@@ -107,7 +107,7 @@
   },
   {
     "id": "6798f2497556015e5b28c352",
-    "name": "REGOL 0W-20 Fully Synthetic Motor Oil",
+    "name": "RIGOL 0W-20 Fully Synthetic Motor Oil",
     "type": "passenger",
     "volume": "4L",
     "description": "Ultra-low viscosity synthetic oil for maximum efficiency.",
@@ -127,7 +127,7 @@
   },
   {
     "id": "67d9057d7556015e5b28c7df",
-    "name": "REGOL 5W-30 Premium",
+    "name": "RIGOL 5W-30 Premium",
     "type": "passenger",
     "volume": "4L",
     "description": "Premium synthetic oil with ACEA C5 and API SP.",
@@ -146,7 +146,7 @@
   },
   {
     "id": "67d906387556015e5b28c7e3",
-    "name": "REGOL 0W-20 Premium",
+    "name": "RIGOL 0W-20 Premium",
     "type": "passenger",
     "volume": "4L",
     "description": "Ultra-modern low-viscosity premium synthetic oil.",
