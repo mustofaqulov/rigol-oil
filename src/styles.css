@@ -2459,7 +2459,8 @@ html[data-theme="dark"] .detail-gallery-thumbs button.active {
     gap: 10px;
     padding-bottom: 12px;
   }
-  .filter-row label {
+  .filter-row .filter-select,
+  .filter-row .sort-select {
     min-width: 0;
   }
   .filter-row select {

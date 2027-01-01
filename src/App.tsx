@@ -188,7 +188,7 @@ function App() {
             </button>
           </nav>
           <div className="header-actions">
-            <label className="language-control">
+            <div className="language-control">
               <Globe size={15} />
               <Select
                 aria-label={t("Tilni tanlang")}
@@ -205,7 +205,7 @@ function App() {
                   Русский
                 </option>
               </Select>
-            </label>
+            </div>
             <button
               className="theme-toggle"
               aria-label={t(
@@ -815,7 +815,7 @@ function Catalog({ card }: { card: (p: Product) => ReactNode }) {
           <span className="filter-label">
             <SlidersHorizontal size={17} /> {t("Saralash")}{" "}
           </span>
-          <label>
+          <div className="filter-select">
             <span className="sr-only">{t("Qovushqoqlik")}</span>
             <Select
               aria-label={t("Qovushqoqlik")}
@@ -831,8 +831,8 @@ function Catalog({ card }: { card: (p: Product) => ReactNode }) {
                   </option>
                 ))}
             </Select>
-          </label>
-          <label>
+          </div>
+          <div className="filter-select">
             <span className="sr-only">{t("Tarkib")}</span>
             <Select
               aria-label={t("Tarkib")}
@@ -846,7 +846,7 @@ function Catalog({ card }: { card: (p: Product) => ReactNode }) {
                 </option>
               ))}
             </Select>
-          </label>
+          </div>
           <button
             className="clear-filters"
             onClick={() => {
@@ -856,7 +856,7 @@ function Catalog({ card }: { card: (p: Product) => ReactNode }) {
           >
             {t("Tozalash")}{" "}
           </button>
-          <label className="sort-select">
+          <div className="sort-select">
             <span className="sr-only">{t("Tartiblash")}</span>
             <Select
               aria-label={t("Tartiblash")}
@@ -866,7 +866,7 @@ function Catalog({ card }: { card: (p: Product) => ReactNode }) {
               <option value="default">{t("Katalog tartibida")}</option>
               <option value="viscosity">{t("Qovushqoqlik bo‘yicha")}</option>
             </Select>
-          </label>
+          </div>
         </div>
         <div className="results-caption">
           <span role="status">
@@ -1406,7 +1406,7 @@ function Finder({ onClose }: { onClose: () => void }) {
           "Texnika qo‘llanmasidagi ma’lumotlarga tayangan holda mahsulotlarni saralang.",
         )}{" "}
       </p>
-      <label className="finder-select">
+      <div className="finder-select">
         {t("Dvigatel turi")}
         <Select
           aria-label={t("Dvigatel turi")}
@@ -1417,8 +1417,8 @@ function Finder({ onClose }: { onClose: () => void }) {
           <option value="passenger">{t("Yengil avtomobillar")}</option>
           <option value="diesel">{t("Dizel texnikasi")}</option>
         </Select>
-      </label>
-      <label className="finder-select">
+      </div>
+      <div className="finder-select">
         {t("Qo‘llanmada ko‘rsatilgan qovushqoqlik")}{" "}
         <Select
           aria-label={t("Qo‘llanmada ko‘rsatilgan qovushqoqlik")}
@@ -1434,7 +1434,7 @@ function Finder({ onClose }: { onClose: () => void }) {
               </option>
             ))}
         </Select>
-      </label>
+      </div>
       <p className="finder-result" role="status">
         <Check size={17} />
         {t("{count} tanlovingizga mos", {

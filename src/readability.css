@@ -227,7 +227,8 @@ p {
   right: 0;
   left: auto;
 }
-.filter-row > label {
+.filter-row > .filter-select,
+.filter-row > .sort-select {
   min-width: 210px;
 }
 .filter-row {
@@ -440,7 +441,7 @@ html[data-theme="dark"] .volume-tag {
   .filter-row {
     grid-template-columns: 1fr;
   }
-  .filter-row > label,
+  .filter-row > .filter-select,
   .sort-select {
     min-width: 0 !important;
     width: 100%;

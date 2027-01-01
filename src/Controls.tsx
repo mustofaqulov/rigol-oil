@@ -38,6 +38,21 @@ export function Select({
     document.addEventListener("pointerdown", close);
     return () => document.removeEventListener("pointerdown", close);
   }, []);
+  // aria-activedescendant keeps focus on the trigger, so scroll the list
+  // itself when the keyboard highlights a row outside the visible area.
+  useEffect(() => {
+    if (!open) return;
+    const list = root.current?.querySelector<HTMLDivElement>(".select-options");
+    const option = list?.children.item(active);
+    if (!list || !option) return;
+    const listBounds = list.getBoundingClientRect();
+    const optionBounds = option.getBoundingClientRect();
+    const top = listBounds.top + list.clientTop;
+    const bottom = top + list.clientHeight;
+    if (optionBounds.top < top) list.scrollTop += optionBounds.top - top;
+    else if (optionBounds.bottom > bottom)
+      list.scrollTop += optionBounds.bottom - bottom;
+  }, [open, active]);
   const show = () => {
     setActive(
       Math.max(
